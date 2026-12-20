@@ -151,14 +151,9 @@
     var lessonCount = ((window.App.Data && window.App.Data.lessons) || []).length;
 
     return (
-      '<section data-img-card="1" aria-label="Lối tắt nhanh" ' +
-      'class="relative overflow-hidden rounded-2xl border border-slate-200/80 dark:border-cyan-500/25 bg-[#0B1120] text-white shadow-md">' +
-      '  <img data-safe-img="1" src="assets/hero_ebike.jpg" data-zoom-btn="[data-hero-zoom]" ' +
-      '    data-lightbox-src="assets/hero_ebike.jpg" data-lightbox-caption="Minh họa tổng thể xe điện — EV Cockpit" ' +
-      '    alt="Minh họa tổng thể xe điện tại xưởng" ' +
-      '    class="absolute inset-0 w-full h-full object-cover object-center opacity-35 pointer-events-none">' +
-      '  <div class="absolute inset-0 bg-gradient-to-r from-[#0B1120]/95 via-[#0B1120]/85 to-[#0B1120]/65 pointer-events-none" aria-hidden="true"></div>' +
-      '  <div class="relative z-10 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
+      '<section aria-label="Lối tắt nhanh" ' +
+      'class="rounded-2xl border border-slate-200/80 dark:border-cyan-500/25 bg-gradient-to-br from-[#0F172A] via-[#111C33] to-[#0E293D] text-white shadow-md">' +
+      '  <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
       '    <div class="space-y-1">' +
       '      <h2 class="text-lg sm:text-xl font-extrabold leading-snug text-white">Bắt bệnh chuẩn VOM — từng bước một</h2>' +
       '      <p class="text-sm sm:text-base text-slate-200 leading-relaxed">Chọn đúng tình trạng xe bên dưới, hoặc chụp ảnh bó dây gửi AI soi nhanh.</p>' +

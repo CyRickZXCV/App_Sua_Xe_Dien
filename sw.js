@@ -1,6 +1,6 @@
 'use strict';
 
-var CACHE_NAME = 'ev-workshop-v2.6-phase2';
+var CACHE_NAME = 'ev-workshop-v2.7-phase3';
 var CORE_ASSETS = [
   './',
   './index.html',
@@ -9,15 +9,13 @@ var CORE_ASSETS = [
   './assets/vendor/tailwindcss-3.4.17.js',
   './assets/vendor/lucide.min.js',
   './assets/vendor/driver.js.iife.js',
-  './assets/hero_ebike.jpg',
-  './assets/ic_battery.jpg',
-  './assets/vom_guide.jpg',
   './data/decision_tree.js',
   './data/common_issues.js',
   './data/wiring_data.js',
   './data/lessons.js',
   './data/quiz_data.js',
   './data/glossary.js',
+  './data/media_manifest.js',
   './modules/theme.js',
   './modules/ai_assistant.js',
   './modules/visuals.js',

@@ -266,6 +266,40 @@
             ]
           },
           {
+            id: 'converter_12v',
+            title: '7. Bó dây Cục đổi nguồn hạ áp 12V (DC-DC 3 dây)',
+            desc: 'Hạ áp từ nguồn bộ bình (48V/60V/72V) xuống đúng +12V để nuôi Đèn, Còi, Xi nhan.',
+            wires: [
+              {
+                colorName: 'Đỏ (Nguồn vào đổi nguồn)',
+                hex: '#ef4444',
+                function: 'Dương sau khóa cấp vào cục đổi nguồn (48V–72V)',
+                vomRange: 'V⎓ DC 200V',
+                normalSpec: 'Bật khóa ON: bằng đúng áp bộ bình (48V–72V)',
+                faultSpec: '0V khi đã bật khóa (đứt dây sau khóa hoặc cháy cầu chì nhánh)',
+                note: 'Đo so với dây Đen (Mass chung) của cục đổi nguồn.'
+              },
+              {
+                colorName: 'Đen (Mass chung 0V)',
+                hex: '#18181b',
+                function: 'Âm chung cho cả đầu vào và đầu ra 12V',
+                vomRange: 'Ω Thông mạch',
+                normalSpec: 'Thông mạch về cực âm (-) tổng của bộ bình (khi tắt điện)',
+                faultSpec: 'Đứt/lỏng dây Đen làm mất sạch đèn, còi, xi nhan',
+                note: 'Đặt cố định Que Đen (COM) vào dây này khi đo đầu vào lẫn đầu ra.'
+              },
+              {
+                colorName: 'Vàng (Đầu ra +12V)',
+                hex: '#eab308',
+                function: 'Nguồn +12V nuôi Đèn pha, Còi, Xi nhan, Đèn hậu',
+                vomRange: 'V⎓ DC 20V',
+                normalSpec: '11.8V – 12.6V ổn định',
+                faultSpec: '0V (chết đổi nguồn) hoặc vọt lên 48V–60V (chết thông thẳng làm cháy sạch đèn còi!)',
+                note: 'Cảnh báo: Nếu đo thấy >15V, tắt khóa ngay lập tức kẻo cháy bóng đèn và còi!'
+              }
+            ]
+          },
+          {
             id: 'self_learning',
             title: '7. Dây học lệnh IC đa năng (Cặp dây đơn)',
             desc: 'Chỉ có trên IC đa năng thay thế — giúp IC tự học góc pha và đảo chiều tiến/lùi.',

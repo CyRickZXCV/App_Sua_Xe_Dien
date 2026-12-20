@@ -1,4 +1,4 @@
-# ĐẶC TẢ DỰ ÁN: Sổ Tay Thợ Xe Điện (V2.6 - Tối Ưu Cho Thợ Mới & Chạy Offline)
+# ĐẶC TẢ DỰ ÁN: Sổ Tay Thợ Xe Điện (V2.7 - Hình Minh Họa Chính Xác & Chạy Offline)
 
 ## 1. Mục tiêu & Đối tượng sử dụng
 - Web app mobile-first dành cho **thợ mới (chưa biết gì về điện)** tại cửa hàng **Hồng Sơn** và **Xuân Nguyệt**, sử dụng trực tiếp trên điện thoại màn hình nhỏ (`360px`+) tại bàn sửa xe trong điều kiện tay dính dầu mỡ và sóng mạng yếu.
@@ -16,14 +16,15 @@ App_Sua_Xe_Dien/
 ├── SPEC.md                    # Bản đặc tả dự án khớp thực tế
 ├── assets/
 │   ├── vendor/                # Thư viện đã ghim phiên bản (Tailwind 3.4.17, Lucide 1.94.0, Driver.js 1.14.0)
-│   └── ...                    # Hình ảnh minh họa & thư mục ảnh chụp thực tế tại xưởng
+│   └── photos/                # Thư mục ảnh chụp thực tế tại xưởng (kèm README hướng dẫn chụp 6 ảnh ưu tiên)
 ├── data/                      # CHỈ CHỨA DỮ LIỆU (window.App.Data.*)
 │   ├── decision_tree.js       # 6 nhánh cây hỏi đáp loại trừ (A–F) kèm cấu trúc que đo VOM
 │   ├── common_issues.js       # 22 ca bệnh phổ biến kèm thông số đo VOM 5 giây & cờ Safety Gate
 │   ├── wiring_data.js         # 5 nhóm xe/hệ thống + bảng thông số ắc quy/sạc + bảng mã lỗi đồng hồ
-│   ├── lessons.js             # 10 bài học chia 3 Cấp độ kèm thông số đo VOM & tên widget SVG
+│   ├── lessons.js             # 10 bài học chia 3 Cấp độ kèm thông số đo VOM, widget SVG & mediaIds
 │   ├── quiz_data.js           # 20 tình huống giả lập thực chiến (Cơ bản / Thực hành VOM / Bẫy thợ mới)
-│   └── glossary.js            # 20 thuật ngữ thợ xe điện giải thích bình dân + từ khóa tự nhận diện
+│   ├── glossary.js            # 20 thuật ngữ thợ xe điện giải thích bình dân + từ khóa tự nhận diện
+│   └── media_manifest.js      # Kho mô tả ảnh thực tế (id, file, caption, vehicle, verified, annotations SVG)
 └── modules/                   # CHỈ CHỨA LOGIC & GIAO DIỆN (window.App.Modules.*)
     ├── theme.js               # Quản lý giao diện Sáng / Tối (mặc định Dark Mode)
     ├── onboarding.js          # Modal "Bắt đầu từ đây" (3 lựa chọn lớn) + Tour hướng dẫn Driver.js
@@ -47,6 +48,10 @@ App_Sua_Xe_Dien/
   - **Màn hình "Bắt đầu từ đây":** Khi mở lần đầu chỉ có 3 lựa chọn lớn: (1) *Xe hư cần bắt bệnh*, (2) *Học từ đầu*, (3) *Tra màu dây*.
   - **Tooltip thuật ngữ tự động:** Tự nhận diện 20 thuật ngữ từ `data/glossary.js` ngay trong phần Bắt bệnh, Sơ đồ dây, Bài học, Quiz; chạm vào mở modal giải thích bình dân (`≥16px`, nút đóng `≥48px`).
   - **Mẫu đo VOM 5 giây:** Mọi bước đo hiển thị cố định: Cảnh báo an toàn (nếu có) đặt **ở trên** → `[Thang đo]` → sơ đồ nhỏ vị trí que đo → `[Que Đen COM]` → `[Que Đỏ VΩmA]` → `[✓ CHUẨN]` / `[✕ LỖI]`.
+- **Quy tắc hình minh họa chính xác (không ảnh AI bịa kỹ thuật):**
+  - Chỉ dùng 2 nguồn: (1) Ảnh chụp thực tế tại xưởng khai báo trong `data/media_manifest.js` (`assets/photos/`) kèm lớp chú thích SVG từ data & Lightbox phóng to; (2) Sơ đồ SVG đọc trực tiếp màu dây & thông số từ `data/wiring_data.js`.
+  - Thiếu ảnh thật → hiện khung placeholder *"Chờ ảnh thực tế — chụp theo hướng dẫn"* kèm góc chụp cụ thể (0 lỗi 404).
+  - Mọi hình đều có huy hiệu phân loại rõ: *"Ảnh thực tế"* hoặc *"Sơ đồ minh họa (màu dây có thể khác tùy đời xe)"*.
 
 ## 4. Chi tiết các Module chức năng
 

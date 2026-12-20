@@ -43,8 +43,8 @@
       title: 'Làm quen bộ đồ nghề sửa xe điện cơ bản',
       duration: '4 phút đọc',
       visualWidget: 'renderToolkitSvg',
-      visualLabel: '6 món đồ nghề bấm xem công dụng',
-      realPhoto: 'assets/bai1.jpg',
+      visualLabel: 'Sơ đồ 6 món đồ nghề cơ bản',
+      mediaIds: ['photo_toolkit'],
       summary: 'Nhận biết 6 món đồ nghề không thể thiếu trên bàn sửa xe điện tại tiệm Hồng Sơn & Xuân Nguyệt và quy tắc cầm nắm an toàn khi đụng điện.',
       objectives: [
         'Gọi đúng tên và công dụng của 6 món đồ nghề cốt lõi.',
@@ -86,14 +86,8 @@
       title: 'Dùng đồng hồ VOM cơ bản cho thợ mới',
       duration: '5 phút đọc',
       visualWidget: 'renderVomSimulator',
-      visualLabel: 'Đồng hồ VOM ảo tự xoay núm',
-      illustration3d: {
-        src: 'assets/vom_guide.jpg',
-        fallbackSrc: 'assets/vom_guide.png',
-        title: 'Minh họa 3D: Đồng hồ VOM số & cách cắm que đo chuẩn',
-        caption: 'Quan sát trực quan mặt đồng hồ VOM, lỗ cắm que Đen (COM) / que Đỏ (VΩmA) và thang đo DC V / Thông mạch. Bấm ảnh để phóng to.'
-      },
-      realPhoto: 'assets/bai2.jpg',
+      visualLabel: 'Sơ đồ VOM lỗ COM / VΩmA tự xoay núm',
+      mediaIds: ['photo_vom_sockets'],
       summary: 'Làm chủ 2 thang đo dùng tới 95% thời gian ở tiệm (DC V và Thông mạch/Ohm), cách cắm que đo chuẩn và lỗi cấm kỵ làm nổ cầu chì VOM.',
       objectives: [
         'Cắm đúng lỗ que Đen (COM) và que Đỏ (VΩmA) ngay từ lần đầu.',
@@ -143,14 +137,8 @@
       title: 'Đấu bộ 4–5 bình ắc quy (48V/60V) & kiểm tra bộ sạc',
       duration: '6 phút đọc',
       visualWidget: 'renderBatteryWiringSvg',
-      visualLabel: 'Sơ đồ 4 bình 48V ↔ 5 bình 60V',
-      illustration3d: {
-        src: 'assets/ic_battery.jpg',
-        fallbackSrc: 'assets/ic_battery.png',
-        title: 'Minh họa 3D: Bộ bình ắc quy 48V/60V & kết nối nguồn IC',
-        caption: 'Cách bố trí bộ bình đấu nối tiếp cực (+ nối -) và cụm dây cấp nguồn vào IC điều tốc. Bấm ảnh để phóng to.'
-      },
-      realPhoto: 'assets/bai3.jpg',
+      visualLabel: 'Sơ đồ cực bình 48V ↔ 60V & CB tổng',
+      mediaIds: ['photo_battery_cb'],
       summary: 'Cách đấu nối tiếp 4 bình (48V) hoặc 5 bình (60V) theo quy tắc (+ nối -) không bị chập nổ, và cách dùng VOM kiểm tra bộ sạc.',
       objectives: [
         'Hiểu cách nối tiếp cực (+ nối -) để tạo ra 48V (4 bình) hoặc 60V (5 bình).',
@@ -204,8 +192,8 @@
       title: 'Nguyên lý & cách đo kiểm Tay ga 3 dây (0.8V – 4.2V)',
       duration: '5 phút đọc',
       visualWidget: 'renderThrottleSimSvg',
-      visualLabel: 'Thanh trượt vặn ga ảo xem VOM nhảy áp',
-      realPhoto: 'assets/bai4.jpg',
+      visualLabel: 'Sơ đồ giắc tay ga 3 dây & thanh trượt VOM',
+      mediaIds: ['photo_throttle_3pin'],
       summary: 'Hiểu bên trong tay ga xe điện hoạt động như thế nào, cách đo chuẩn 3 dây Đỏ–Đen–Xanh bằng VOM và cách nhận biết bệnh đứt dây âm làm xe tự vọt.',
       objectives: [
         'Nhận diện chức năng 3 dây tay ga: Đỏ (+5V), Đen (GND), Xanh lá/Trắng (Tín hiệu).',
@@ -253,8 +241,9 @@
       title: 'Cách đo 5 dây cảm biến Mắt Hall & 3 dây pha động cơ',
       duration: '7 phút đọc',
       visualWidget: 'renderHallSimSvg',
-      visualLabel: 'Bấm quay bánh xem 3 dây Hall nhảy 0V ↔ 5V',
-      realPhoto: 'assets/bai5.jpg',
+      extraVisualWidget: 'renderPhaseBoxSvg',
+      visualLabel: 'Sơ đồ giắc Hall 5 dây & Hộp chia 3 pha',
+      mediaIds: ['photo_hall_5pin', 'photo_phase_box'],
       summary: 'Cách phân biệt nhanh hỏng Mắt Hall, cháy cuộn dây động cơ hay chập MOSFET trong IC chỉ với 2 phép đo chuẩn tại bàn sửa.',
       objectives: [
         'Hiểu chức năng 3 dây pha to (tạo lực quay) và 5 dây mắt Hall nhỏ (báo vị trí rô-to).',
@@ -307,8 +296,8 @@
       title: 'Hệ thống Đèn, Còi, Xi nhan & Bộ đổi nguồn hạ áp 12V',
       duration: '5 phút đọc',
       visualWidget: 'renderConverter12vSvg',
-      visualLabel: 'Sơ đồ luồng điện 48V/60V → 12V',
-      realPhoto: 'assets/bai6.jpg',
+      visualLabel: 'Sơ đồ bó dây cục đổi nguồn 12V',
+      mediaIds: ['photo_converter_12v'],
       summary: 'Tại sao xe vẫn chạy bình thường nhưng mất sạch đèn, còi, xi nhan? Cách đo nhanh 3 dây của cục Đổi nguồn hạ áp 12V (DC-DC).',
       objectives: [
         'Hiểu vai trò của cục Đổi nguồn hạ áp (DC-DC) đổi 48V/60V/72V xuống 12V.',
@@ -363,8 +352,8 @@
       title: 'Đo tải ắc quy (tránh bẫy không tải) & An toàn Pin Lithium / BMS',
       duration: '8 phút đọc',
       visualWidget: 'renderLoadTestSvg',
-      visualLabel: 'Bấm kéo ga tải nặng xem bình chai tụt áp',
-      realPhoto: 'assets/bai7.jpg',
+      visualLabel: 'Sơ đồ đo tải ắc quy 50V tụt còn 39V',
+      mediaIds: ['photo_battery_cb'],
       summary: 'Phá giải cái bẫy "đo đứng yên vẫn đủ 50V" mà thợ mới hay mắc phải, kèm 4 nguyên tắc an toàn sống còn khi làm việc với Pin Lithium / LFP.',
       objectives: [
         'Hiểu tại sao đo ắc quy lúc xe đứng yên dễ bị đánh lừa bởi điện áp ảo.',
@@ -413,14 +402,8 @@
       title: 'Quy trình thay / độ IC đa năng chuẩn 6 bước (gồm dây học lệnh)',
       duration: '7 phút đọc',
       visualWidget: 'renderIcStepsSvg',
-      visualLabel: 'Bấm từng bước 1→6 làm sáng cụm dây IC',
-      illustration3d: {
-        src: 'assets/ic_battery.jpg',
-        fallbackSrc: 'assets/ic_battery.png',
-        title: 'Minh họa 3D: Cụm IC điều tốc đa năng & nguồn bộ bình',
-        caption: 'Nhận diện tổng thể hộp IC điều tốc và các cụm dây nguồn/pha kết nối với bộ bình ắc quy. Bấm ảnh để phóng to.'
-      },
-      realPhoto: 'assets/bai8.jpg',
+      visualLabel: 'Sơ đồ 6 bước đấu cụm dây IC đa năng',
+      mediaIds: ['photo_ic_universal'],
       summary: 'Trình tự 6 bước đấu IC đa năng an toàn, không cháy nổ, đảo chiều quay động cơ đúng bằng dây học lệnh và lưu ý sống còn để không quên rút dây học lệnh.',
       objectives: [
         'Thuộc lòng thứ tự đấu dây 6 bước từ Nguồn → Sau khóa → 3 Pha → Tay ga → Học lệnh → Hall & phụ kiện.',
@@ -475,8 +458,8 @@
       title: 'Xử lý xe điện ngập nước & Kỹ thuật bấm cốt / hàn thiếc chống cháy giắc',
       duration: '6 phút đọc',
       visualWidget: 'renderWireJointSvg',
-      visualLabel: 'So sánh trực quan Xoắn tay vs Bấm cốt/Hàn thiếc',
-      realPhoto: 'assets/bai9.jpg',
+      visualLabel: 'Sơ đồ Xoắn tay vs Bấm cốt / Hàn thiếc',
+      mediaIds: ['photo_wire_joint', 'photo_phase_box'],
       summary: 'Quy trình cấp cứu xe điện lội nước ngập bánh tránh chết IC/động cơ, và kỹ thuật nối dây chịu tải chuẩn xưởng loại bỏ nguy cơ mô-ve cháy xe.',
       objectives: [
         'Nắm đúng 4 bước sơ cứu xe điện bị ngập nước (tuyệt đối không vội bật khóa vặn ga!).',
@@ -513,8 +496,8 @@
       title: 'An toàn tháo lắp bánh sau & Đọc ký hiệu lỗi cơ bản YADEA / VinFast',
       duration: '6 phút đọc',
       visualWidget: 'renderRearWheelSvg',
-      visualLabel: 'Vị trí dễ đứt dây trục bánh & 4 mã lỗi taplo',
-      realPhoto: 'assets/bai10.jpg',
+      visualLabel: 'Sơ đồ cổ trục bánh sau & 4 mã lỗi taplo',
+      mediaIds: ['photo_rear_wheel_axle'],
       summary: 'Kỹ thuật tháo lắp bánh sau không bao giờ làm xoắn đứt bó dây động cơ ngay cốt trục, kèm bảng tra nhanh 4 biểu tượng lỗi thường gặp nhất trên mặt đồng hồ.',
       objectives: [
         'Biết rõ vị trí dây pha đi ra từ lỗ trục bánh sau và vai trò sống còn của long-đền chống xoay.',

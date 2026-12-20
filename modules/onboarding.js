@@ -50,8 +50,8 @@
       {
         element: '#app-header-brand',
         popover: {
-          title: 'Chào mừng tới Sổ Tay Thợ Xe Điện V2.6!',
-          description: 'Sổ tay thực chiến cho thợ mới tại Hồng Sơn & Xuân Nguyệt: hoạt động cả khi mất mạng ở xưởng, đo VOM 5 giây, có Từ điển thuật ngữ bấm là hiểu.',
+          title: 'Chào mừng tới Sổ Tay Thợ Xe Điện V2.7!',
+          description: 'Sổ tay thực chiến cho thợ mới tại Hồng Sơn & Xuân Nguyệt: hoạt động cả khi mất mạng ở xưởng, đo VOM 5 giây, sơ đồ SVG vẽ từ dữ liệu thật & kho ảnh xưởng.',
           side: 'bottom',
           align: 'start'
         }
@@ -69,7 +69,7 @@
         element: '#tab-btn-wiring',
         popover: {
           title: 'Tab 2: Bản đồ xe & Sơ đồ màu dây',
-          description: 'Xem hình xe điện 5 điểm bấm được + ảnh 3D IC & ắc quy, kèm bảng màu dây cho ' + wiringCount + ' nhóm xe (48V, YADEA, VinFast, Xmen/Vespa, Pin Lithium/BMS) và bảng tra áp sạc.',
+          description: 'Xem hình xe điện 5 điểm bấm được + kho 6 ảnh thực tế ưu tiên + sơ đồ Hộp chia 3 pha, kèm bảng màu dây cho ' + wiringCount + ' nhóm xe và bảng tra áp sạc.',
           side: 'top',
           align: 'center'
         }
@@ -155,7 +155,7 @@
       '      <i data-lucide="compass" aria-hidden="true" class="w-6 h-6"></i>' +
       '    </div>' +
       '    <div>' +
-      '      <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 dark:bg-emerald-500/20 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-500/40">Bắt đầu từ đây • V2.6</span>' +
+      '      <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 dark:bg-emerald-500/20 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-500/40">Bắt đầu từ đây • V2.7</span>' +
       '      <h2 id="welcome-modal-heading" class="text-lg sm:text-xl font-extrabold mt-1 leading-snug text-slate-900 dark:text-white">Bạn đang cần làm gì ngay lúc này?</h2>' +
       '    </div>' +
       '  </div>' +

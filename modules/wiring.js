@@ -85,31 +85,34 @@
     }
   }
 
-  function renderIcBatteryCard() {
+  function renderPriorityMediaSection() {
+    var visuals = window.App.Modules && window.App.Modules.visuals;
+    var mediaList = (window.App.Data && Array.isArray(window.App.Data.media)) ? window.App.Data.media : [];
+    var p1Items = mediaList.filter(function (m) { return m.priority === 'P1'; });
+    if (!visuals || typeof visuals.renderMediaGallery !== 'function' || p1Items.length === 0) return '';
+
+    var availableCount = p1Items.filter(function (m) { return Boolean(m.available); }).length;
+    var p1Ids = p1Items.map(function (m) { return m.id; });
+
     return (
-      '<figure data-img-card="1" class="rounded-2xl border border-slate-200/80 dark:border-cyan-500/20 bg-white dark:bg-[#111C33]/90 dark:backdrop-blur-md p-3.5 sm:p-4 shadow-sm space-y-2.5">' +
-      '  <div class="flex items-center justify-between gap-2 flex-wrap">' +
-      '    <div class="flex items-center gap-2">' +
-      '      <span class="w-8 h-8 rounded-xl bg-cyan-100 dark:bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 flex items-center justify-center shrink-0">' +
-      '        <i data-lucide="cpu" aria-hidden="true" class="w-4 h-4"></i>' +
+      '<details class="rounded-2xl border border-slate-200/80 dark:border-cyan-500/20 bg-white dark:bg-[#111C33]/90 dark:backdrop-blur-md shadow-sm overflow-hidden">' +
+      '  <summary class="min-h-[56px] px-4 py-3 cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden flex items-center justify-between gap-2 hover:bg-slate-50 dark:hover:bg-[#182744]/70">' +
+      '    <span class="flex items-center gap-2.5 min-w-0">' +
+      '      <span class="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 flex items-center justify-center shrink-0">' +
+      '        <i data-lucide="camera" aria-hidden="true" class="w-5 h-5"></i>' +
       '      </span>' +
-      '      <div>' +
-      '        <p class="text-sm font-extrabold text-slate-900 dark:text-white leading-tight">Minh họa 3D: IC điều tốc &amp; Bộ bình ắc quy</p>' +
-      '        <p class="text-xs text-slate-500 dark:text-slate-400">Chạm vào ảnh để phóng to soi rõ cụm dây trước khi đo VOM</p>' +
-      '      </div>' +
-      '    </div>' +
-      '    <button type="button" data-zoom-ic data-lightbox-src="assets/ic_battery.jpg" data-lightbox-caption="Minh họa 3D: IC điều tốc &amp; Bộ bình ắc quy xe điện" ' +
-      '      class="min-h-[48px] px-3.5 rounded-xl border border-cyan-400/50 dark:border-cyan-500/30 bg-cyan-50 hover:bg-cyan-100 dark:bg-cyan-500/15 dark:hover:bg-cyan-500/25 text-sky-800 dark:text-cyan-300 font-bold text-xs flex items-center gap-1.5">' +
-      '      <i data-lucide="maximize-2" aria-hidden="true" class="w-4 h-4"></i><span>Phóng to</span>' +
-      '    </button>' +
+      '      <span class="min-w-0">' +
+      '        <span class="block text-base font-extrabold text-slate-900 dark:text-white leading-snug">Kho 6 ảnh thực tế ưu tiên tại xưởng (' + availableCount + '/' + p1Items.length + ')</span>' +
+      '        <span class="block text-xs sm:text-sm text-slate-600 dark:text-slate-300">Bấm mở để xem ảnh thật hoặc hướng dẫn chụp bổ sung — tuyệt đối không dùng ảnh AI bịa dây</span>' +
+      '      </span>' +
+      '    </span>' +
+      '    <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-sky-700 text-white shrink-0">Mở xem</span>' +
+      '  </summary>' +
+      '  <div class="p-4 pt-2 border-t border-slate-200 dark:border-cyan-500/20 space-y-3">' +
+      '    <div id="wiring-phase-box-slot"></div>' +
+      visuals.renderMediaGallery(p1Ids, { columns: 2 }) +
       '  </div>' +
-      '  <div class="rounded-xl overflow-hidden border border-slate-200/80 dark:border-cyan-500/20 bg-slate-100 dark:bg-[#080E1A]">' +
-      '    <img data-safe-img="1" src="assets/ic_battery.jpg" data-fallback-src="assets/ic_battery.png" data-hide-target="[data-img-card]" data-zoom-btn="[data-zoom-ic]" ' +
-      '      data-lightbox-src="assets/ic_battery.jpg" data-lightbox-caption="Minh họa 3D: IC điều tốc &amp; Bộ bình ắc quy xe điện" ' +
-      '      alt="Hình minh họa 3D bộ bình ắc quy và IC điều tốc xe điện" loading="lazy" ' +
-      '      class="w-full max-h-72 object-cover cursor-zoom-in transition-transform duration-300 hover:scale-[1.01]">' +
-      '  </div>' +
-      '</figure>'
+      '</details>'
     );
   }
 
@@ -380,7 +383,7 @@
 
       '  <div id="wiring-bike-map-slot"></div>' +
 
-      renderIcBatteryCard() +
+      renderPriorityMediaSection() +
 
       '  <section aria-labelledby="wiring-group-heading" class="space-y-2">' +
       '    <h2 id="wiring-group-heading" class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Chọn nhóm xe / hệ thống cần tra cứu (' + data.groups.length + ' nhóm)</h2>' +
@@ -419,6 +422,9 @@
 
     if (window.App.Modules && window.App.Modules.visuals && typeof window.App.Modules.visuals.renderBikeMap === 'function') {
       window.App.Modules.visuals.renderBikeMap('wiring-bike-map-slot');
+    }
+    if (window.App.Modules && window.App.Modules.visuals && typeof window.App.Modules.visuals.renderPhaseBoxSvg === 'function') {
+      window.App.Modules.visuals.renderPhaseBoxSvg('wiring-phase-box-slot');
     }
     refreshIcons();
     bindSafeImages();
