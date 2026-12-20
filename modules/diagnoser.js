@@ -389,7 +389,11 @@
           diagramType: node.diagramType,
           safetyWarning: node.safetyWarning,
           normalSpec: node.normalSpec,
-          faultSpec: node.faultSpec
+          faultSpec: node.faultSpec,
+          confidence: node.confidence,
+          appliesTo: node.appliesTo,
+          source: node.source,
+          referenceNote: node.referenceNote
         })
       : '';
     var questionGlossaryText = [node.title, node.question, node.blackProbe || '', node.redProbe || '', node.normalSpec, node.faultSpec, node.hint || ''].join(' ');
@@ -556,7 +560,11 @@
               diagramType: chk.diagramType,
               safetyWarning: chk.safetyWarning,
               normalSpec: chk.normalSpec,
-              faultSpec: chk.faultSpec
+              faultSpec: chk.faultSpec,
+              confidence: chk.confidence,
+              appliesTo: chk.appliesTo,
+              source: chk.source,
+              referenceNote: chk.referenceNote
             })
           : '';
         return (

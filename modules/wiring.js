@@ -130,6 +130,13 @@
     return '';
   }
 
+  function confidenceBadge(meta) {
+    if (window.App.Utils && typeof window.App.Utils.renderConfidenceBadge === 'function') {
+      return window.App.Utils.renderConfidenceBadge(meta);
+    }
+    return '';
+  }
+
   function renderReferenceTables(data) {
     var specs = Array.isArray(data.batteryChargerSpecs) ? data.batteryChargerSpecs : [];
     var codes = Array.isArray(data.dashboardErrorCodes) ? data.dashboardErrorCodes : [];
@@ -162,6 +169,7 @@
             '      <span class="font-mono font-extrabold text-sky-800 dark:text-cyan-300">' + esc(row.chargerOutput) + '</span>' +
             '    </div>' +
             '  </div>' +
+            confidenceBadge({ confidence: row.confidence, appliesTo: row.appliesTo || row.vehicles, source: row.source, referenceNote: row.referenceNote }) +
             '</li>'
           );
         })
@@ -175,6 +183,7 @@
             '  <th scope="row" class="py-3 px-3 text-left font-extrabold text-slate-900 dark:text-white">' +
             '    <div class="text-base">' + esc(row.type) + '</div>' +
             '    <div class="text-xs font-normal text-slate-600 dark:text-slate-300">' + esc(row.vehicles) + '</div>' +
+            '    <div class="mt-1">' + confidenceBadge({ confidence: row.confidence, referenceNote: row.referenceNote }) + '</div>' +
             '  </th>' +
             '  <td class="py-3 px-2.5 text-sm text-slate-800 dark:text-slate-200 whitespace-nowrap">' + esc(row.batteryCount) + '</td>' +
             '  <td class="py-3 px-2.5 font-mono font-extrabold text-sm text-emerald-800 dark:text-emerald-300 whitespace-nowrap">' + esc(row.fullVoltage) + '</td>' +
@@ -239,6 +248,7 @@
             '  </div>' +
             '  <div class="text-base text-slate-800 dark:text-slate-200 leading-relaxed"><strong class="text-amber-800 dark:text-amber-300">Ý nghĩa: </strong>' + meaningFormatted + '</div>' +
             '  <p class="text-base text-slate-900 dark:text-slate-100 leading-relaxed"><strong class="text-emerald-800 dark:text-emerald-300">Kiểm tra ngay: </strong>' + rich(c.firstCheck) + '</p>' +
+            confidenceBadge({ confidence: c.confidence, appliesTo: c.appliesTo, source: c.source, referenceNote: c.referenceNote }) +
             '</li>'
           );
         })
@@ -300,6 +310,7 @@
               '<span>' + rich(wire.note) + '</span>' +
               '</p>'
             : '') +
+          confidenceBadge({ confidence: wire.confidence, appliesTo: wire.appliesTo, source: wire.source, referenceNote: wire.referenceNote }) +
           '</li>'
         );
       })
@@ -399,6 +410,7 @@
       '    <p class="text-base text-sky-950 dark:text-cyan-100 bg-sky-50 dark:bg-cyan-950/40 border border-sky-300 dark:border-cyan-500/30 rounded-xl p-3.5 leading-relaxed">' +
       '      <strong class="font-bold">Đặc điểm hệ điện:</strong> ' + rich(activeGroup.generalNote) +
       '    </p>' +
+      confidenceBadge({ confidence: activeGroup.confidence, appliesTo: activeGroup.appliesTo || activeGroup.subtitle, source: activeGroup.source, referenceNote: activeGroup.referenceNote }) +
       glossaryBar(activeGroup.generalNote) +
       '  </div>' +
 

@@ -114,7 +114,11 @@
           vomBox: {
             range: 'V⎓ DC 200V & DC 20V | Ω Thông mạch',
             normal: 'Đo áp bộ 4 bình (DC 200V): ~48V–54V | Đo dây liền (Thông mạch): kêu BÍP & báo ~0.0Ω',
-            fault: 'Màn hình hiện số 1 hoặc OL khi đo áp: chọn thang quá nhỏ (vd để 20V đo bình 48V) -> Chuyển ngay lên 200V!'
+            fault: 'Màn hình hiện số 1 hoặc OL khi đo áp: chọn thang quá nhỏ (vd để 20V đo bình 48V) -> Chuyển ngay lên 200V!',
+            confidence: 'unverified',
+            appliesTo: 'Xe đạp điện 48V / Xe máy điện phổ thông (tùy đời xe)',
+            source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
+            referenceNote: 'Tham khảo, tùy loại động cơ và sai số que đo VOM (~0.3–1.5Ω cần xác minh)'
           }
         },
         {
@@ -174,7 +178,11 @@
           vomBox: {
             range: 'V⎓ DC 200V',
             normal: 'Sạc 48V: ~55–59V | Sạc 60V: ~69–73.5V | Sạc 72V: ~83–88V',
-            fault: 'Áp vọt quá cao (làm phồng bình) hoặc 0V trên sạc phổ thông (cháy sạc)'
+            fault: 'Áp vọt quá cao (làm phồng bình) hoặc 0V trên sạc phổ thông (cháy sạc)',
+            confidence: 'unverified',
+            appliesTo: 'Xe đạp điện 48V / Xe máy điện phổ thông (tùy đời xe)',
+            source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
+            referenceNote: 'Tham khảo, tùy loại bình (chì / Graphene / LFP) và từng loại cục sạc (quy ước đèn & áp đầy có thể khác)'
           }
         }
       ],
@@ -218,7 +226,10 @@
           vomBox: {
             range: 'V⎓ DC 20V',
             normal: 'Thả ga: 0.8V–1.0V → Vặn hết ga: 3.6V–4.2V (tăng đều mượt)',
-            fault: 'Đứng im 0V (chết cảm biến/đứt dây) | Đứng sẵn ~4.5V (đứt dây Đen hoặc chập nước)'
+            fault: 'Đứng im 0V (chết cảm biến/đứt dây) | Đứng sẵn ~4.5V (đứt dây Đen hoặc chập nước)',
+            confidence: 'unverified',
+            appliesTo: 'Xe đạp điện 48V / Xe máy điện phổ thông (tùy đời xe)',
+            source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)'
           }
         },
         {
@@ -268,7 +279,11 @@
           vomBox: {
             range: 'Ω 200Ω / Thông mạch (ĐÃ TẮT CB)',
             normal: '3 cặp pha thông đều (~0.3–1.5Ω) | Đo ra trục sắt = OL (không chạm vỏ)',
-            fault: '1 cặp báo OL (đứt dây pha) hoặc thông ra trục sắt (cháy/rò cuộn dây)'
+            fault: '1 cặp báo OL (đứt dây pha) hoặc thông ra trục sắt (cháy/rò cuộn dây)',
+            confidence: 'unverified',
+            appliesTo: 'Xe đạp điện 48V / Xe máy điện phổ thông (tùy đời xe)',
+            source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
+            referenceNote: 'Tham khảo, tùy loại động cơ và sai số que đo VOM (~0.3–1.5Ω cần xác minh)'
           }
         },
         {
@@ -282,7 +297,10 @@
           vomBox: {
             range: 'V⎓ DC 20V (BẬT KHÓA ON)',
             normal: 'Nguồn Đỏ–Đen: ~4.8V | Cả 3 dây Vàng/Lá/Dương đều nhảy đều 0V ↔ ~4.8V',
-            fault: 'Có ít nhất 1 dây đứng im 0V hoặc 5V mãi khi xoay bánh -> Hỏng mắt Hall / đứt dây'
+            fault: 'Có ít nhất 1 dây đứng im 0V hoặc 5V mãi khi xoay bánh -> Hỏng mắt Hall / đứt dây',
+            confidence: 'unverified',
+            appliesTo: 'Xe đạp điện 48V / Xe máy điện phổ thông (tùy đời xe)',
+            source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)'
           }
         }
       ],
@@ -325,7 +343,11 @@
             redProbe: 'Dây Đỏ (đo nguồn vào 48V–72V) rồi chuyển sang dây Vàng (đo đầu ra 12V)',
             diagramType: 'converter_12v',
             normal: 'Đầu vào (Đỏ–Đen): 48V/60V/72V | Đầu ra (Vàng–Đen): 11.8V – 12.6V',
-            fault: 'Đầu ra 0V (chết đổi nguồn) hoặc vọt lên 48V–60V (chết thông thẳng làm cháy sạch đèn còi!)'
+            fault: 'Đầu ra 0V (chết đổi nguồn) hoặc vọt lên 48V–60V (chết thông thẳng làm cháy sạch đèn còi!)',
+            confidence: 'unverified',
+            appliesTo: 'Xe đạp điện 48V / Xe máy điện phổ thông (tùy đời xe)',
+            source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
+            referenceNote: 'Tham khảo, tùy loại bình (chì / Graphene / LFP) và từng loại cục sạc (quy ước đèn & áp đầy có thể khác)'
           }
         },
         {
@@ -378,18 +400,22 @@
           vomBox: {
             range: 'V⎓ DC 200V (Cả bộ) | DC 20V (Từng bình)',
             normal: 'Có tải: Bộ 48V giữ ≥ 45V | Từng bình 12V giữ ≥ 11.0V',
-            fault: 'Có tải tụt dưới 42V (bộ 48V) hoặc có bình lẻ tụt < 10.0V -> Bình chai!'
+            fault: 'Có tải tụt dưới 42V (bộ 48V) hoặc có bình lẻ tụt < 10.0V -> Bình chai!',
+            confidence: 'unverified',
+            appliesTo: 'Xe đạp điện 48V / Xe máy điện phổ thông (tùy đời xe)',
+            source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
+            referenceNote: 'Tham khảo, tùy loại bình và tải thực tế trên xe'
           }
         },
         {
           heading: '3. Quy tắc an toàn bắt buộc với Pin Lithium / LFP (VinFast, xe pin rời)',
           points: [
-            'TUYỆT ĐỐI KHÔNG CHẠM CHẬP: Pin Lithium/LFP có dòng xả tức thời hàng trăm Ampe. Chạm nhầm 2 cực phát tia lửa dữ dội, gây bỏng nặng và cháy rất khó dập.',
+            'TUYỆT ĐỐI KHÔNG CHẠM CHẬP: Pin Lithium/LFP có dòng xả tức thời hàng trăm Ampe. Chạm nhầm 2 cực phát tia lửa dữ dội, gây bỏng nặng và dễ kích hoạt thoát nhiệt (thermal runaway).',
             'KHÔNG DÙNG SẠC ẮC QUY CHÌ SẠC CHO PIN LITHIUM: Sai điện áp ngắt và sai thuật toán sạc sẽ làm hỏng BMS, phồng cell và gây cháy nổ.',
             'HIỂU MẠCH BMS NGẮT BẢO VỆ: Bên trong khối pin có mạch BMS quản lý. Khi pin cạn sâu, lệch cell hoặc chập tải, BMS tự khóa ngõ ra (đo ngoài giắc ra 0V hoặc áp ảo rất thấp) -> Không vội kết luận chết pin, cần cắm sạc zin đánh thức BMS hoặc báo thợ chính kiểm tra.',
-            'Giữ pin xa tia lửa máy hàn/máy mài và không tự ý chọc mở vỏ pin.'
+            'Giữ pin xa tia lửa máy hàn/máy mài, không tự ý chọc mở vỏ pin, và nếu thấy pin phồng, rít xì, nóng bất thường hay bốc khói phải rút sạc (nếu an toàn) rồi sơ tán ra xa ngay.'
           ],
-          dangerBox: 'Đám cháy Pin Lithium KHÔNG dập được bằng nước thông thường! Không chạm chập cực, không cắm nhầm sạc chì và không tự ý câu tắt bỏ qua mạch BMS.'
+          dangerBox: 'AN TOÀN KHI PIN LITHIUM BỐC KHÓI / CHÁY: Nếu pin đã ngắt khỏi điện lưới 220V và còn ở giai đoạn đầu, dùng NHIỀU NƯỚC phun liên tục từ xa để hạ nhiệt khối pin (ngăn cháy lan sang các cell kế cận). TUYỆT ĐỐI đứng xa, KHÔNG đứng xuôi chiều gió hít khói độc từ pin; nếu có khói dày, tiếng nổ hoặc cháy lan, sơ tán ngay và GỌI CỨU HỎA 114 (cảnh giác pin có thể bùng cháy lại sau khi dập). Nguồn: NFPA (National Fire Protection Association) & U.S. Fire Administration / FDNY.'
         }
       ],
       keyTakeaway: 'Muốn biết bình còn ngon hay đã chai, BẮT BUỘC đo lúc CÓ TẢI. Gặp Pin Lithium/LFP: Không chạm chập — Không cắm nhầm sạc chì — Tôn trọng mạch BMS!'
@@ -435,7 +461,10 @@
             redProbe: 'Dây dương (+) tổng từ CB xuống trước khi cắm vào dây Đỏ to của IC',
             diagramType: 'battery_pack',
             normal: 'Đỏ vào (+) | Đen vào (-) (VOM hiện số dương +48V/+60V) | Học lệnh xong rút rời hẳn 2 dây trắng',
-            fault: 'Đấu ngược cực (VOM hiện dấu trừ -) = Nổ tụ cháy IC ngay | Quên rút dây học lệnh = Xe tự quay bánh!'
+            fault: 'Đấu ngược cực (VOM hiện dấu trừ -) = Nổ tụ cháy IC ngay | Quên rút dây học lệnh = Xe tự quay bánh!',
+            confidence: 'unverified',
+            appliesTo: 'Xe đạp điện 48V / Xe máy điện phổ thông (tùy đời xe)',
+            source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)'
           }
         },
         {

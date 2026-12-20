@@ -1,6 +1,6 @@
 'use strict';
 
-var CACHE_NAME = 'ev-workshop-v2.7-phase3';
+var CACHE_NAME = 'ev-workshop-v2.8-phase4';
 var CORE_ASSETS = [
   './',
   './index.html',

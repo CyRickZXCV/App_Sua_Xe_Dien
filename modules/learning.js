@@ -514,8 +514,12 @@
               blackProbe: sec.vomBox.blackProbe,
               redProbe: sec.vomBox.redProbe,
               diagramType: sec.vomBox.diagramType,
-              normal: sec.vomBox.normal,
-              fault: sec.vomBox.fault
+              normalSpec: sec.vomBox.normal,
+              faultSpec: sec.vomBox.fault,
+              confidence: sec.vomBox.confidence,
+              appliesTo: sec.vomBox.appliesTo,
+              source: sec.vomBox.source,
+              referenceNote: sec.vomBox.referenceNote
             }) +
             '</div>'
           : '';

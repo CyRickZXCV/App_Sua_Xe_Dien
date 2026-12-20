@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#0B1120">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2306b6d4'/%3E%3Cstop offset='1' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M36 10L16 36h14l-2 18 20-26H34l2-18z' fill='%23fff'/%3E%3C/svg%3E">
-  <title>Sổ Tay Thợ Xe Điện — Hồng Sơn &amp; Xuân Nguyệt (V2.7)</title>
+  <title>Sổ Tay Thợ Xe Điện — Hồng Sơn &amp; Xuân Nguyệt (V2.8)</title>
 
   <!-- Vietnamese-optimized Google Font (gracefully falls back to system-ui offline) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -263,7 +263,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
             <h1 class="text-[15px] sm:text-lg font-extrabold text-slate-900 dark:text-white leading-tight whitespace-nowrap">Sổ Tay Thợ Xe Điện</h1>
-            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-xs font-extrabold tracking-wide bg-sky-100 text-sky-900 dark:bg-cyan-500/15 dark:text-cyan-300 border border-sky-300 dark:border-cyan-500/30">V2.7</span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-xs font-extrabold tracking-wide bg-sky-100 text-sky-900 dark:bg-cyan-500/15 dark:text-cyan-300 border border-sky-300 dark:border-cyan-500/30">V2.8</span>
           </div>
           <p class="text-xs font-medium text-slate-600 dark:text-slate-300 whitespace-nowrap">Hồng Sơn • Xuân Nguyệt</p>
         </div>
@@ -699,7 +699,47 @@
             dialog.scrollTop = 0;
           }
         },
-        // Standardized 5-second VOM step card: [Safety TOP] -> [Scale + Mini SVG] -> [Black Probe] -> [Red Probe] -> [NORMAL / FAULT]
+        // Data Reliability Badge: 'measured' | 'typical' | 'unverified' (defaults to 'unverified')
+        renderConfidenceBadge: function (meta) {
+          var m = meta || {};
+          var esc = window.App.Utils.escapeHtml;
+          var level = m.confidence === 'measured' || m.confidence === 'typical' ? m.confidence : 'unverified';
+          var cfg = level === 'measured'
+            ? {
+                label: 'Đã đo tại tiệm',
+                icon: 'badge-check',
+                cls: 'bg-emerald-100 text-emerald-950 border-emerald-400 dark:bg-emerald-950/70 dark:text-emerald-200 dark:border-emerald-600'
+              }
+            : level === 'typical'
+              ? {
+                  label: 'Giá trị phổ biến',
+                  icon: 'info',
+                  cls: 'bg-sky-100 text-sky-950 border-sky-400 dark:bg-sky-950/70 dark:text-sky-200 dark:border-sky-600'
+                }
+              : {
+                  label: 'Chưa kiểm chứng',
+                  icon: 'alert-circle',
+                  cls: 'bg-amber-100 text-amber-950 border-amber-400 dark:bg-amber-950/70 dark:text-amber-200 dark:border-amber-600'
+                };
+
+          var parts = [];
+          if (m.referenceNote) parts.push(m.referenceNote);
+          if (m.appliesTo) parts.push('Áp dụng: ' + m.appliesTo);
+          if (m.source) parts.push('Nguồn: ' + m.source);
+
+          return (
+            '<div class="flex flex-wrap items-center gap-1.5 text-xs leading-snug">' +
+            '  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-extrabold border ' + cfg.cls + '">' +
+            '    <i data-lucide="' + cfg.icon + '" aria-hidden="true" class="w-3.5 h-3.5 shrink-0"></i>' +
+            '    <span>' + cfg.label + '</span>' +
+            '  </span>' +
+            (parts.length > 0
+              ? '<span class="text-slate-600 dark:text-slate-300 font-medium">' + esc(parts.join(' • ')) + '</span>'
+              : '') +
+            '</div>'
+          );
+        },
+        // Standardized 5-second VOM step card: [Safety TOP] -> [Scale + Mini SVG] -> [Black Probe] -> [Red Probe] -> [NORMAL / FAULT] -> [Confidence Badge]
         renderVomStepCard: function (opts) {
           var esc = window.App.Utils.escapeHtml;
           var rich = window.App.Utils.renderGlossaryRichText;
@@ -773,6 +813,14 @@
             '      <p class="text-base font-semibold leading-relaxed">' + rich(opts.faultSpec || '') + '</p>' +
             '    </div>' +
             '  </div>' +
+            ((isDc || isOhm || opts.confidence || opts.referenceNote || opts.appliesTo || opts.source)
+              ? '<div class="pt-0.5">' + window.App.Utils.renderConfidenceBadge({
+                  confidence: opts.confidence,
+                  appliesTo: opts.appliesTo,
+                  source: opts.source,
+                  referenceNote: opts.referenceNote
+                }) + '</div>'
+              : '') +
             '</div>'
           );
         }

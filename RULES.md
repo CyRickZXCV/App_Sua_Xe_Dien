@@ -26,4 +26,5 @@
 5. **An toàn cú pháp, dữ liệu & hình ảnh:**
    - Kiểm tra kỹ không để lỗi thiếu ngoặc, lỗi trùng tên biến toàn cục hoặc lỗi thoát thẻ script.
    - Mọi truy cập `localStorage` phải bọc trong `try/catch` để không làm treo app nếu dữ liệu cũ lỗi hoặc trình duyệt chặn bộ nhớ.
+   - **Độ tin cậy số liệu kỹ thuật:** Không tự bịa hoặc tự sửa thông số điện khi chưa có căn cứ đo thực tế. Mọi mục có số đo trong `data/*.js` phải khai báo `confidence` (`'measured' | 'typical' | 'unverified'`, mặc định `'unverified'`), `appliesTo`, `source`; mọi điểm chưa chắc chắn phải ghi vào `TODO_XAC_MINH.md` để xác minh tại tiệm.
    - **Quy tắc hình minh họa kỹ thuật:** Tuyệt đối KHÔNG dùng ảnh AI sinh ra để minh họa màu dây, chân giắc, vị trí que đo hay linh kiện thật. Chỉ dùng (1) ảnh chụp thật tại xưởng quản lý trong `data/media_manifest.js` (`assets/photos/`) kèm lớp chú thích SVG từ data, hoặc (2) sơ đồ SVG đọc màu dây & thông số trực tiếp từ `data/*.js`. Khi thiếu ảnh thật, hiện khung *"Chờ ảnh thực tế — chụp theo hướng dẫn"* (không để lỗi 404). Mọi hình phải gắn huy hiệu *"Ảnh thực tế"* hoặc *"Sơ đồ minh họa (màu dây có thể khác tùy đời xe)"*.

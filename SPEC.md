@@ -1,4 +1,4 @@
-# ĐẶC TẢ DỰ ÁN: Sổ Tay Thợ Xe Điện (V2.7 - Hình Minh Họa Chính Xác & Chạy Offline)
+# ĐẶC TẢ DỰ ÁN: Sổ Tay Thợ Xe Điện (V2.8 - Chuẩn Thợ Mới, Hình Chính Xác & Độ Tin Cậy Dữ Liệu)
 
 ## 1. Mục tiêu & Đối tượng sử dụng
 - Web app mobile-first dành cho **thợ mới (chưa biết gì về điện)** tại cửa hàng **Hồng Sơn** và **Xuân Nguyệt**, sử dụng trực tiếp trên điện thoại màn hình nhỏ (`360px`+) tại bàn sửa xe trong điều kiện tay dính dầu mỡ và sóng mạng yếu.
@@ -14,6 +14,7 @@ App_Sua_Xe_Dien/
 ├── sw.js                      # Service Worker cache offline cho xưởng mất mạng
 ├── RULES.md                   # Luật kiến trúc & chuẩn UI/UX bắt buộc
 ├── SPEC.md                    # Bản đặc tả dự án khớp thực tế
+├── TODO_XAC_MINH.md           # Danh sách thông số chưa kiểm chứng & 6 ảnh cần chụp tại tiệm
 ├── assets/
 │   ├── vendor/                # Thư viện đã ghim phiên bản (Tailwind 3.4.17, Lucide 1.94.0, Driver.js 1.14.0)
 │   └── photos/                # Thư mục ảnh chụp thực tế tại xưởng (kèm README hướng dẫn chụp 6 ảnh ưu tiên)
@@ -52,6 +53,10 @@ App_Sua_Xe_Dien/
   - Chỉ dùng 2 nguồn: (1) Ảnh chụp thực tế tại xưởng khai báo trong `data/media_manifest.js` (`assets/photos/`) kèm lớp chú thích SVG từ data & Lightbox phóng to; (2) Sơ đồ SVG đọc trực tiếp màu dây & thông số từ `data/wiring_data.js`.
   - Thiếu ảnh thật → hiện khung placeholder *"Chờ ảnh thực tế — chụp theo hướng dẫn"* kèm góc chụp cụ thể (0 lỗi 404).
   - Mọi hình đều có huy hiệu phân loại rõ: *"Ảnh thực tế"* hoặc *"Sơ đồ minh họa (màu dây có thể khác tùy đời xe)"*.
+- **Độ tin cậy dữ liệu kỹ thuật (`confidence`):**
+  - Mọi mục có số đo trong `data/*.js` đều có `confidence` (`'measured' | 'typical' | 'unverified'`, mặc định `'unverified'`), `appliesTo`, `source` và ghi chú `referenceNote` (*"Tham khảo, tùy loại"*) cho các thông số cần đo xác minh (số nháy đèn IC, điện trở 3 pha, điện áp đầy bình, quy ước đèn sạc, đời xe YADEA/VinFast).
+  - Giao diện hiển thị huy hiệu nhỏ rõ ràng: **Đã đo tại tiệm** / **Giá trị phổ biến** / **Chưa kiểm chứng**.
+  - Các mục chưa xác minh thực tế được tập hợp trong `TODO_XAC_MINH.md` để đo kiểm trực tiếp tại tiệm.
 
 ## 4. Chi tiết các Module chức năng
 

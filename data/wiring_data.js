@@ -77,6 +77,9 @@
         subtitle: 'Asama, Hitasa, Martin 107, Nijia, 133S (4 bình 12V = 48V)',
         systemVoltage: '48V DC (Đầy: ~53–54V | Cắt áp thấp: ~42V)',
         generalNote: 'Đa số dùng IC phổ thông 350W–500W, bố trí dây khá chuẩn theo quy ước Trung Quốc. Hay gãy ngầm dây ở vùng cổ lái và trục bánh sau.',
+        confidence: 'unverified',
+        appliesTo: 'Xe đạp điện 48V phổ thông',
+        source: 'Sổ tay tổng hợp xưởng (chờ đo xác minh — xem TODO_XAC_MINH.md)',
         clusters: [
           {
             id: 'main_power',
@@ -89,6 +92,10 @@
                 function: 'Dương nguồn tổng (+48V)',
                 vomRange: 'V⎓ DC 200V',
                 normalSpec: '+48V đến +54V (so với dây Đen to)',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
+                referenceNote: 'Tham khảo, tùy loại bình (chì thường / Graphene / LFP) và thời điểm đo sau sạc',
                 faultSpec: '0V hoặc < 42V',
                 note: 'Dây tiết diện lớn nhất (2.5–4mm²). Tắt CB trước khi tháo lắp!'
               },
@@ -98,6 +105,9 @@
                 function: 'Âm nguồn tổng (GND / 0V)',
                 vomRange: 'Ω Thông mạch',
                 normalSpec: 'Thông mạch trực tiếp về cực (-) bình ắc quy',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Không thông / mô-ve nóng chảy giắc',
                 note: 'Làm điểm đặt Que Đen chuẩn khi đo tất cả các nguồn khác.'
               }
@@ -114,6 +124,10 @@
                 function: 'Dương sau ổ khóa (ACC / Lock)',
                 vomRange: 'V⎓ DC 200V',
                 normalSpec: 'Tắt khóa: 0V | Bật ON: 48V–54V',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
+                referenceNote: 'Tham khảo, tùy loại bình (chì thường / Graphene / LFP) và thời điểm đo sau sạc',
                 faultSpec: 'Bật khóa vẫn 0V (hỏng ổ khóa hoặc đứt dây)',
                 note: 'Trên IC đa năng thường là dây Đỏ nhỏ đi cặp cùng 2 dây nguồn to.'
               }
@@ -130,6 +144,10 @@
                 function: 'Pha A động cơ',
                 vomRange: 'Ω 200Ω',
                 normalSpec: 'Thông đều với Xanh lá & Xanh dương (~0.5–1.5Ω)',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
+                referenceNote: 'Tham khảo, tùy loại động cơ và điện trở que đo VOM (~0.3–1.5Ω cần đo xác minh)',
                 faultSpec: 'Đứt mạch (OL) hoặc chạm vỏ trục (0Ω ra sườn)',
                 note: 'Nối qua hộp chia pha 3 ốc; siết chặt tránh mô-ve nóng chảy.'
               },
@@ -139,6 +157,10 @@
                 function: 'Pha B động cơ',
                 vomRange: 'Ω 200Ω',
                 normalSpec: 'Thông đều với 2 pha còn lại (~0.5–1.5Ω)',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
+                referenceNote: 'Tham khảo, tùy loại động cơ và điện trở que đo VOM (~0.3–1.5Ω cần đo xác minh)',
                 faultSpec: 'Đứt mạch (OL) hoặc chạm vỏ trục',
                 note: 'Rút cả 3 dây khỏi IC rồi quay bánh để thử chập IC.'
               },
@@ -148,6 +170,10 @@
                 function: 'Pha C động cơ',
                 vomRange: 'Ω 200Ω',
                 normalSpec: 'Thông đều với 2 pha còn lại (~0.5–1.5Ω)',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
+                referenceNote: 'Tham khảo, tùy loại động cơ và điện trở que đo VOM (~0.3–1.5Ω cần đo xác minh)',
                 faultSpec: 'Đứt mạch (OL) hoặc chạm vỏ trục',
                 note: 'Không phân biệt màu khi chạy dây học lệnh trên IC đa năng.'
               }
@@ -164,6 +190,9 @@
                 function: 'Nguồn nuôi mắt Hall (+5V)',
                 vomRange: 'V⎓ DC 20V',
                 normalSpec: '4.3V – 5.0V (đo với dây Đen Hall)',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: '0V hoặc < 3.5V (chập Hall hoặc mất 5V IC)',
                 note: 'Dùng chung mạch 5V với tay ga.'
               },
@@ -173,6 +202,9 @@
                 function: 'Âm nguồn mắt Hall (GND 5V)',
                 vomRange: 'Ω Thông mạch',
                 normalSpec: 'Thông về âm tổng (khi tắt điện)',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Đứt dây mát làm cả 3 tín hiệu treo cao',
                 note: 'Đặt que Đen VOM tại đây khi kiểm tra 3 dây tín hiệu.'
               },
@@ -182,6 +214,9 @@
                 function: 'Tín hiệu mắt Hall pha A',
                 vomRange: 'V⎓ DC 20V',
                 normalSpec: 'Quay chậm bánh nhảy đều 0V ↔ ~4.8V',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Đứng im 0V hoặc 5V mãi',
                 note: 'Thường chết 1 con cũng làm xe giật cục kêu gừ.'
               },
@@ -191,6 +226,9 @@
                 function: 'Tín hiệu mắt Hall pha B',
                 vomRange: 'V⎓ DC 20V',
                 normalSpec: 'Quay chậm bánh nhảy đều 0V ↔ ~4.8V',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Đứng im 0V hoặc 5V mãi',
                 note: 'Kiểm tra kỹ đầu giắc xem có bị tụt chân đồng ra ngoài.'
               },
@@ -200,6 +238,9 @@
                 function: 'Tín hiệu mắt Hall pha C',
                 vomRange: 'V⎓ DC 20V',
                 normalSpec: 'Quay chậm bánh nhảy đều 0V ↔ ~4.8V',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Đứng im 0V hoặc 5V mãi',
                 note: 'Đo đủ cả 3 dây trước khi kết luận mô-tơ tốt.'
               }
@@ -216,6 +257,9 @@
                 function: 'Nguồn +5V cho tay ga',
                 vomRange: 'V⎓ DC 20V',
                 normalSpec: '4.3V – 5.0V',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: '0V (mất nguồn 5V hoặc chập)',
                 note: 'Tuyệt đối không để chạm dây Đỏ với Đen khi bật khóa.'
               },
@@ -225,6 +269,9 @@
                 function: 'Âm (GND) tay ga',
                 vomRange: 'Ω Thông mạch',
                 normalSpec: 'Thông về âm nguồn',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Đứt dây Đen sẽ làm xe tự vọt ga nguy hiểm!',
                 note: 'Kiểm tra đầu tiên nếu gặp bệnh xe tự chạy.'
               },
@@ -234,6 +281,9 @@
                 function: 'Tín hiệu tay ga về IC',
                 vomRange: 'V⎓ DC 20V',
                 normalSpec: 'Thả ga: 0.8V–1.0V | Hết ga: 3.6V–4.2V',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Đứng im 0V hoặc vọt sẵn >1.5V khi chưa vặn',
                 note: 'Một số xe Nijia/133S dùng màu Trắng hoặc Xám — nhớ đo VOM xác nhận.'
               }
@@ -251,6 +301,9 @@
                 function: 'Ngắt phanh mức thấp (nối xuống Âm để ngắt)',
                 vomRange: 'V⎓ DC 20V',
                 normalSpec: 'Thả phanh: ~4.5–5V | Bóp phanh: tụt về 0V',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Thả phanh vẫn 0V (kẹt công tắc phanh)',
                 note: 'Phổ biến nhất trên xe đạp điện 48V (giắc 2 dây: Tín hiệu + Đen).'
               },
@@ -260,6 +313,9 @@
                 function: 'Ngắt phanh mức cao (cấp +12V đèn hậu để ngắt)',
                 vomRange: 'V⎓ DC 20V',
                 normalSpec: 'Thả phanh: 0V | Bóp phanh: lên +12V',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Luôn có 12V (đèn hậu sáng trưng, kẹt công tắc)',
                 note: 'Thường đi chung đường đèn phanh sau (133S, xe có đèn hậu 12V).'
               }
@@ -276,6 +332,9 @@
                 function: 'Dương sau khóa cấp vào cục đổi nguồn (48V–72V)',
                 vomRange: 'V⎓ DC 200V',
                 normalSpec: 'Bật khóa ON: bằng đúng áp bộ bình (48V–72V)',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: '0V khi đã bật khóa (đứt dây sau khóa hoặc cháy cầu chì nhánh)',
                 note: 'Đo so với dây Đen (Mass chung) của cục đổi nguồn.'
               },
@@ -285,6 +344,9 @@
                 function: 'Âm chung cho cả đầu vào và đầu ra 12V',
                 vomRange: 'Ω Thông mạch',
                 normalSpec: 'Thông mạch về cực âm (-) tổng của bộ bình (khi tắt điện)',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Đứt/lỏng dây Đen làm mất sạch đèn, còi, xi nhan',
                 note: 'Đặt cố định Que Đen (COM) vào dây này khi đo đầu vào lẫn đầu ra.'
               },
@@ -294,6 +356,9 @@
                 function: 'Nguồn +12V nuôi Đèn pha, Còi, Xi nhan, Đèn hậu',
                 vomRange: 'V⎓ DC 20V',
                 normalSpec: '11.8V – 12.6V ổn định',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: '0V (chết đổi nguồn) hoặc vọt lên 48V–60V (chết thông thẳng làm cháy sạch đèn còi!)',
                 note: 'Cảnh báo: Nếu đo thấy >15V, tắt khóa ngay lập tức kẻo cháy bóng đèn và còi!'
               }
@@ -310,6 +375,9 @@
                 function: 'Kích chế độ học lệnh tự động của IC đa năng',
                 vomRange: 'Thao tác cắm / rút',
                 normalSpec: 'Cắm 3–5 giây cho bánh quay đúng chiều tiến → RÚT HẲN RA',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Quên rút ra: xe tự quay bánh khi bật khóa, dễ cháy IC',
                 note: 'Nếu quay ngược: rút ra cắm lại 1 lần để đảo chiều, rồi rút dứt điểm.'
               }
@@ -323,6 +391,10 @@
         subtitle: 'Xmen Neo, G5, Ulike, BuyE, Odora, Orla (60V / 72V TTFAR)',
         systemVoltage: '60V (5 bình) hoặc 72V (6 bình) — TTFAR Graphene',
         generalNote: 'YADEA có nút khóa P (Parking), nhiều đời dùng công tắc chân chống điện và màn hình truyền dữ liệu 1 dây (SIF/YXT). Luôn kiểm tra chữ P trước khi tháo IC!',
+        confidence: 'unverified',
+        appliesTo: 'YADEA (tùy từng đời xe: G5, Xmen Neo, Odora, Vekoo...)',
+        source: 'Sổ tay tổng hợp xưởng (chờ đo xác minh — xem TODO_XAC_MINH.md)',
+        referenceNote: 'Tham khảo, tùy loại / từng đời xe YADEA & VinFast (cấu hình bình/pin và màu dây khác nhau theo năm sản xuất)',
         clusters: [
           {
             id: 'main_power',
@@ -335,6 +407,10 @@
                 function: 'Dương nguồn tổng (+60V / +72V)',
                 vomRange: 'V⎓ DC 200V',
                 normalSpec: '60V: 58–67V | 72V: 70–81V',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
+                referenceNote: 'Tham khảo, tùy loại bình (chì thường / Graphene / LFP) và thời điểm đo sau sạc',
                 faultSpec: 'Dưới 52V (60V) / dưới 63V (72V) hoặc 0V',
                 note: 'Đầu cốt bắt ốc thẳng lên thanh đồng IC — siết chắc tay nhưng tránh chờn ren.'
               },
@@ -344,6 +420,9 @@
                 function: 'Âm nguồn tổng (GND)',
                 vomRange: 'Ω Thông mạch',
                 normalSpec: 'Thông về cực (-) tổng bộ bình',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Lỏng ốc gây nóng chảy hộp chia nguồn',
                 note: 'Xả tụ IC qua bóng đèn trước khi tháo nếu vừa bật khóa.'
               }
@@ -361,6 +440,9 @@
                 function: 'Dương sau khóa (+60V / +72V)',
                 vomRange: 'V⎓ DC 200V',
                 normalSpec: 'Tắt khóa: 0V | Bật ON/Quẹt thẻ: đủ 60V hoặc 72V',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: '0V khi đã mở khóa (lỗi ổ khóa hoặc hộp chống trộm/NFC)',
                 note: 'Xe có mở khóa NFC / Remote: kiểm tra cả giắc hộp chống trộm gần IC.'
               }
@@ -377,6 +459,9 @@
                 function: 'Pha A động cơ',
                 vomRange: 'Ω 200Ω',
                 normalSpec: 'Thông đều 2 pha kia (~0.2–1.0Ω), không chạm trục',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Đứt pha (OL) hoặc chạm vỏ',
                 note: 'Động cơ công suất lớn nên điện trở pha rất nhỏ (~0.3Ω).'
               },
@@ -386,6 +471,9 @@
                 function: 'Pha B động cơ',
                 vomRange: 'Ω 200Ω',
                 normalSpec: 'Thông đều 2 pha kia (~0.2–1.0Ω)',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Đứt pha (OL) hoặc chạm vỏ',
                 note: 'Bắt buộc siết đúng cực có chụp cao su cách điện kín nước.'
               },
@@ -395,6 +483,9 @@
                 function: 'Pha C động cơ',
                 vomRange: 'Ω 200Ω',
                 normalSpec: 'Thông đều 2 pha kia (~0.2–1.0Ω)',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Đứt pha (OL) hoặc chạm vỏ',
                 note: 'Khi thay IC zin YADEA phải đấu ĐÚNG màu 3 dây pha.'
               }
@@ -411,6 +502,9 @@
                 function: 'Nguồn +5V mắt Hall',
                 vomRange: 'V⎓ DC 20V',
                 normalSpec: '4.5V – 5.0V',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: '0V hoặc < 3.5V',
                 note: 'Nước đọng trong giắc chống nước rất hay gây báo lỗi M.'
               },
@@ -420,6 +514,9 @@
                 function: 'Âm (GND) mắt Hall',
                 vomRange: 'Ω Thông mạch',
                 normalSpec: 'Thông về âm IC',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Đứt / ô-xy hóa chân giắc',
                 note: 'Dùng kim nhỏ đo mặt sau gioăng, không chọc làm toét chân cái.'
               },
@@ -430,6 +527,9 @@
                 function: '3 dây tín hiệu Hall pha A – B – C',
                 vomRange: 'V⎓ DC 20V',
                 normalSpec: 'Cả 3 dây nhảy 0V ↔ ~4.8V khi quay chậm bánh sau',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: '1 dây chết im → Taplo báo lỗi chữ M / biểu tượng mô-tơ',
                 note: 'Màu tương ứng 3 dây pha; kiểm tra cả 3 dây đều phải nhảy.'
               }
@@ -446,6 +546,9 @@
                 function: 'Nguồn +5V tay ga',
                 vomRange: 'V⎓ DC 20V',
                 normalSpec: '4.5V – 5.0V',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: '0V (mất nguồn 5V)',
                 note: 'Một số dòng YADEA tắt 5V tay ga khi có lỗi nghiêm trọng.'
               },
@@ -455,6 +558,9 @@
                 function: 'Âm (GND) tay ga',
                 vomRange: 'Ω Thông mạch',
                 normalSpec: 'Thông âm nguồn',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Đứt dây âm → Báo lỗi tay ga trên đồng hồ',
                 note: 'IC zin YADEA có bảo vệ chống vọt ga khi đứt âm/lệch áp.'
               },
@@ -465,6 +571,9 @@
                 function: 'Tín hiệu tay ga về IC',
                 vomRange: 'V⎓ DC 20V',
                 normalSpec: 'Thả: 0.8V–0.9V | Hết ga: 3.6V–4.2V',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Đứng im 0V hoặc >1.2V khi chưa vặn ga',
                 note: 'Bật khóa mà tay ga bị kẹt >1.2V, IC YADEA sẽ khóa ga chống vọt.'
               }
@@ -482,6 +591,9 @@
                 function: 'Ngắt phanh mức cao (+12V từ công tắc phanh)',
                 vomRange: 'V⎓ DC 20V',
                 normalSpec: 'Thả phanh: 0V | Bóp phanh: +12V (đèn hậu sáng)',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Luôn 12V dù không bóp phanh -> Xe không chạy',
                 note: 'Bóp thả phanh 1 lần trên nhiều đời YADEA cũng dùng để thoát chế độ P.'
               },
@@ -491,6 +603,9 @@
                 function: 'Tín hiệu kích thoát P / Công tắc chân chống (mức thấp GND)',
                 vomRange: 'V⎓ DC 20V',
                 normalSpec: 'Chờ: ~4.5–5V | Bấm P hoặc hạ chống: kéo về 0V',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Công tắc chống kẹt 0V mãi -> Taplo hiện chữ P suốt',
                 note: 'Kiểm tra nút P & gạt chân chống đầu tiên khi xe lên điện không chạy.'
               }
@@ -507,6 +622,9 @@
                 function: 'Học lệnh chiều quay động cơ TTFAR',
                 vomRange: 'Thao tác cắm / rút',
                 normalSpec: 'Cắm 3–5 giây quay đúng chiều tiến → RÚT HẲN RA',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Quên rút → Tự quay bánh; Lưu ý mất màn hình báo tốc độ nếu IC không có dây SIF',
                 note: 'Lưu ý: Thay IC đa năng cho YADEA cần chọn loại có dây tốc độ 1 dây (YXT/SIF) để đồng hồ vẫn báo km/h và vạch pin.'
               }
@@ -520,6 +638,10 @@
         subtitle: 'Klara S, Feliz S, Evo200, Vento S, Ludo / Impes (48V–72V LFP/Ắc quy)',
         systemVoltage: '48V (Ludo/Impes) | 60V–72V (Klara/Feliz/Evo200 — LFP hoặc Ắc quy)',
         generalNote: 'VinFast đời mới (pin LFP) có mạch giao tiếp CAN-bus giữa Pin (BMS) – IC (MCU) – Đồng hồ (HMI). TUYỆT ĐỐI tuân thủ an toàn Pin Lithium và không cắt nối tùy tiện dây CAN!',
+        confidence: 'unverified',
+        appliesTo: 'VinFast (tùy từng đời xe: Feliz ắc quy vs Feliz S / Evo200 / Klara pin LFP)',
+        source: 'Sổ tay tổng hợp xưởng (chờ đo xác minh — xem TODO_XAC_MINH.md)',
+        referenceNote: 'Tham khảo, tùy loại / từng đời xe YADEA & VinFast (cấu hình bình/pin và màu dây khác nhau theo năm sản xuất)',
         clusters: [
           {
             id: 'main_power',
@@ -532,6 +654,9 @@
                 function: 'Dương nguồn chính (+48V / +60V / +72V)',
                 vomRange: 'V⎓ DC 200V',
                 normalSpec: 'Klara/Feliz ắc quy: 60–67V | LFP Evo/Feliz S: 64–73V',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: '0V (CB tắt, đứt cầu chì, hoặc BMS pin LFP đang khóa)',
                 note: 'Pin LFP dòng xả cực lớn: CẤM tuyệt đối làm chạm chập 2 cực!'
               },
@@ -541,6 +666,9 @@
                 function: 'Âm nguồn chính (GND)',
                 vomRange: 'Ω Thông mạch',
                 normalSpec: 'Thông về âm tổng hệ thống',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Cháy đầu giắc nguồn (lỗi hay gặp khi tiếp xúc lỏng)',
                 note: 'Kiểm tra chân giắc pin xem có bị đen cháy do lỏng chốt không.'
               }
@@ -558,6 +686,9 @@
                 function: 'Dương sau khóa (KL15 / Ignition)',
                 vomRange: 'V⎓ DC 200V',
                 normalSpec: 'Tắt khóa: 0V | Bật ON: bằng điện áp pin/bình',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: '0V khi bật khóa (hỏng ổ khóa hoặc đứt cầu chì điều khiển)',
                 note: 'Kiểm tra cầu chì nhánh điều khiển nhỏ (10A–15A) nếu ổ khóa vẫn tốt.'
               }
@@ -574,6 +705,9 @@
                 function: 'Pha U động cơ',
                 vomRange: 'Ω 200Ω',
                 normalSpec: 'Thông đều 3 cặp (~0.2–0.8Ω), không chạm trục',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Đứt mạch (OL) hoặc chạm vỏ trục',
                 note: 'Giữ nguyên thứ tự U–V–W khi tháo lắp với IC zin.'
               },
@@ -583,6 +717,9 @@
                 function: 'Pha V động cơ',
                 vomRange: 'Ω 200Ω',
                 normalSpec: 'Thông đều 3 cặp (~0.2–0.8Ω)',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Đứt mạch (OL) hoặc chạm vỏ trục',
                 note: 'Kiểm tra long-đền chống xoay trước khi tháo bánh sau!'
               },
@@ -592,6 +729,9 @@
                 function: 'Pha W động cơ',
                 vomRange: 'Ω 200Ω',
                 normalSpec: 'Thông đều 3 cặp (~0.2–0.8Ω)',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Đứt mạch (OL) hoặc chạm vỏ trục',
                 note: 'Tuyệt đối không xoắn dây tay; dùng cốt bắt ốc chuẩn hãng.'
               }
@@ -608,6 +748,9 @@
                 function: 'Nguồn +5V Hall',
                 vomRange: 'V⎓ DC 20V',
                 normalSpec: '4.8V – 5.0V chuẩn',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: '0V hoặc sụt áp',
                 note: 'Không chọc kim làm rách gioăng chống nước IP67.'
               },
@@ -617,6 +760,9 @@
                 function: 'Âm (GND) Hall',
                 vomRange: 'Ω Thông mạch',
                 normalSpec: 'Thông âm nguồn',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Đứt dây mát',
                 note: 'Điểm đo chuẩn cho 3 dây tín hiệu Hall.'
               },
@@ -627,6 +773,9 @@
                 function: '3 tín hiệu Hall pha U – V – W',
                 vomRange: 'V⎓ DC 20V',
                 normalSpec: 'Quay chậm bánh nhảy đều 0V ↔ ~4.8V',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Mất xung 1 dây → Báo lỗi động cơ / không chạy',
                 note: 'Nếu có thêm dây Trắng (cảm biến nhiệt NTC): đừng đấu nhầm vào dây pha Hall.'
               }
@@ -643,6 +792,9 @@
                 function: 'Nguồn +5V tay ga',
                 vomRange: 'V⎓ DC 20V',
                 normalSpec: '4.8V – 5.0V',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: '0V hoặc < 4.2V',
                 note: 'Đo tại giắc tay lái hoặc giắc cụm MCU.'
               },
@@ -652,6 +804,9 @@
                 function: 'Âm (GND) tay ga',
                 vomRange: 'Ω Thông mạch',
                 normalSpec: 'Thông âm nguồn',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Đứt dây âm → Báo lỗi tay ga ngay trên đồng hồ',
                 note: 'Kiểm tra đứt ngầm vùng bẻ cổ lái.'
               },
@@ -661,6 +816,9 @@
                 function: 'Tín hiệu tay ga về MCU',
                 vomRange: 'V⎓ DC 20V',
                 normalSpec: 'Thả: 0.8V–0.9V | Hết ga: 3.6V–4.2V',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Ngoài dải chuẩn (0V hoặc >4.5V) → Khóa ga báo lỗi',
                 note: 'Bật khóa mà lỡ tay vặn ga sẵn xe sẽ báo lỗi tạm -> Thả ga, tắt mở lại khóa.'
               }
@@ -678,6 +836,9 @@
                 function: 'Tín hiệu bóp phanh (+12V đèn hậu)',
                 vomRange: 'V⎓ DC 20V',
                 normalSpec: 'Thả phanh: 0V | Bóp phanh: +12V',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Kẹt +12V liên tục → Đèn phanh sáng suốt, không chạy',
                 note: 'Kiểm tra cả 2 công tắc phanh trái và phải.'
               },
@@ -688,6 +849,9 @@
                 function: 'Tín hiệu chân chống cạnh & Nút P',
                 vomRange: 'V⎓ DC 20V / Thông mạch',
                 normalSpec: 'Gạt hết chân chống và bấm P → Taplo sáng READY',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Lỗi công tắc chống (hay dính bùn nước gầm xe) → Không vào READY',
                 note: 'Vệ sinh bùn đất ở công tắc chân chống cạnh trước khi thay mới.'
               }
@@ -704,6 +868,9 @@
                 function: 'Học lệnh chiều quay (chỉ áp dụng xe VinFast chạy ắc quy chì đã độ IC đa năng)',
                 vomRange: 'Thao tác cắm / rút',
                 normalSpec: 'Đảo đúng chiều tiến → RÚT HẲN RA',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'KHÔNG độ IC đa năng bừa bãi lên xe Pin LFP có CAN-bus!',
                 note: 'CẢNH BÁO: Xe Pin LFP (Evo200, Feliz S, Klara S 2022+) cần giao tiếp CAN-bus giữa Pin và MCU — nếu tháo bỏ IC zin không có bộ giải mã CAN thì Pin sẽ tự ngắt nguồn!'
               }
@@ -717,6 +884,9 @@
         subtitle: 'Xmen, Vespa, Dibao, 133S (4–5 bình 20Ah: 48V / 60V)',
         systemVoltage: '48V (4 bình 20Ah) hoặc 60V (5 bình 20Ah) — IC 800W–1200W',
         generalNote: 'Dòng xe phổ biến nhất tại xưởng: hay dùng ngắt phanh mức cao (+12V chung đèn hậu), có nút 3 tốc độ (1–2–3), nút số lùi (R) và bộ chống trộm 5 dây. Dễ thay IC đa năng nếu chọn đúng công suất.',
+        confidence: 'unverified',
+        appliesTo: 'Xe máy điện phổ thông (Xmen, Vespa, Dibao, 133S)',
+        source: 'Sổ tay tổng hợp xưởng (chờ đo xác minh — xem TODO_XAC_MINH.md)',
         clusters: [
           {
             id: 'main_power',
@@ -729,6 +899,10 @@
                 function: 'Dương nguồn tổng (+48V / +60V)',
                 vomRange: 'V⎓ DC 200V',
                 normalSpec: '48V: 46–54V | 60V: 58–67V',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
+                referenceNote: 'Tham khảo, tùy loại bình (chì thường / Graphene / LFP) và thời điểm đo sau sạc',
                 faultSpec: '0V hoặc sụt dưới 42V (48V) / 52V (60V) khi tải',
                 note: 'Rất hay bị nóng chảy ở đầu CB tổng nếu ốc siết lỏng.'
               },
@@ -738,6 +912,9 @@
                 function: 'Âm nguồn tổng (GND)',
                 vomRange: 'Ω Thông mạch',
                 normalSpec: 'Thông mạch trực tiếp về cực (−) bộ bình',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Lỏng cốt gây sụt áp giả trên toàn xe',
                 note: 'Nơi kẹp que Đen chuẩn khi đo tất cả các dây còn lại.'
               }
@@ -754,6 +931,9 @@
                 function: 'Dương sau khóa (+48V / +60V)',
                 vomRange: 'V⎓ DC 200V',
                 normalSpec: 'Tắt khóa: 0V | Bật ON: đủ áp bình',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: '0V khi bật ON (hỏng ổ khóa cơ hoặc đứt cổ phốt)',
                 note: 'Nếu mở bằng remote được nhưng chìa cơ không lên → Hỏng ổ khóa cơ.'
               }
@@ -770,6 +950,10 @@
                 function: 'Pha A động cơ',
                 vomRange: 'Ω 200Ω',
                 normalSpec: 'Thông đều 2 pha còn lại (~0.3–1.0Ω), không chạm vỏ',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
+                referenceNote: 'Tham khảo, tùy loại động cơ và điện trở que đo VOM (~0.3–1.5Ω cần đo xác minh)',
                 faultSpec: 'Đứt pha (OL) hoặc chảy đen đầu cốt hộp chia',
                 note: 'Luôn dùng hộp chia sứ/nhựa chịu nhiệt có ốc siết chặt.'
               },
@@ -779,6 +963,10 @@
                 function: 'Pha B động cơ',
                 vomRange: 'Ω 200Ω',
                 normalSpec: 'Thông đều 2 pha còn lại (~0.3–1.0Ω)',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
+                referenceNote: 'Tham khảo, tùy loại động cơ và điện trở que đo VOM (~0.3–1.5Ω cần đo xác minh)',
                 faultSpec: 'Chập thẳng với nguồn IC (0Ω) → Chết MOSFET IC',
                 note: 'Rút rời 3 dây pha khỏi hộp chia để kiểm tra bánh khựng.'
               },
@@ -788,6 +976,10 @@
                 function: 'Pha C động cơ',
                 vomRange: 'Ω 200Ω',
                 normalSpec: 'Thông đều 2 pha còn lại (~0.3–1.0Ω)',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
+                referenceNote: 'Tham khảo, tùy loại động cơ và điện trở que đo VOM (~0.3–1.5Ω cần đo xác minh)',
                 faultSpec: 'Đứt ngay cổ trục bánh sau do thiếu long-đền chống xoay',
                 note: 'Cắt bỏ đoạn đồng cháy xỉn trước khi bấm đầu cốt mới.'
               }
@@ -805,6 +997,9 @@
                 function: 'Nguồn nuôi +5V và Âm (GND) mắt Hall',
                 vomRange: 'V⎓ DC 20V',
                 normalSpec: '4.3V – 5.0V ổn định',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: '0V hoặc tụt < 3.5V (chập Hall kéo mất 5V)',
                 note: 'Dùng chung mạch 5V với tay ga.'
               },
@@ -815,6 +1010,9 @@
                 function: '3 dây tín hiệu Hall pha A – B – C',
                 vomRange: 'V⎓ DC 20V',
                 normalSpec: 'Quay chậm bánh sau cả 3 dây nhảy đều 0V ↔ ~4.8V',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Có dây đứng im 0V hoặc 5V mãi → Giật cục kêu gừ',
                 note: 'Thay IC đa năng nếu Hall chết tạm vẫn chạy được nhưng nên thay Hall cho êm.'
               }
@@ -832,6 +1030,9 @@
                 function: 'Nguồn nuôi cảm biến tay ga',
                 vomRange: 'V⎓ DC 20V',
                 normalSpec: '4.3V – 5.0V',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Đứt dây Đen làm áp tín hiệu vọt ~4.5V → Xe tự chạy!',
                 note: 'Kiểm tra đứt dây Đen đầu tiên khi gặp xe tự quay bánh.'
               },
@@ -841,6 +1042,9 @@
                 function: 'Tín hiệu ga 0.8V → 4.2V về IC',
                 vomRange: 'V⎓ DC 20V',
                 normalSpec: 'Thả: 0.8V–1.0V | Hết ga: 3.6V–4.2V (tăng mượt)',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Đứng im 0V hoặc nhảy đứt quãng khi vặn',
                 note: 'Thử cắm tay ga sống dự phòng trực tiếp vào IC để chốt nhanh.'
               }
@@ -858,6 +1062,9 @@
                 function: 'Tín hiệu ngắt phanh mức cao (+12V đèn hậu)',
                 vomRange: 'V⎓ DC 20V',
                 normalSpec: 'Thả phanh: 0V | Bóp phanh: +12V (đèn hậu sáng)',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Luôn có +12V (kẹt công tắc phanh) → Xe mất ga hoàn toàn',
                 note: 'Kiểm tra cả 2 công tắc tay phanh trái và phải.'
               },
@@ -868,6 +1075,9 @@
                 function: 'Kích mức thấp (nối xuống Âm GND) để đổi tốc độ 1–2–3 hoặc chạy lùi',
                 vomRange: 'Ω Thông mạch (khi tắt khóa)',
                 normalSpec: 'Gạt công tắc thông mạch về dây Đen (GND)',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Công tắc ô-xy hóa không thông → Không chuyển tốc độ / không lùi',
                 note: 'Dựng chân chống giữa khi thử số lùi và tốc độ cao.'
               }
@@ -884,6 +1094,9 @@
                 function: 'Đảo chiều quay và học góc pha khi thay IC đa năng',
                 vomRange: 'Thao tác cắm / rút',
                 normalSpec: 'Quay đúng chiều tiến 3–5 giây → BẮT BUỘC RÚT HẲN RA',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Quên rút → Tự quay bánh gây tai nạn',
                 note: 'Quấn băng keo riêng từng đầu sau khi rút.'
               },
@@ -894,6 +1107,9 @@
                 function: 'Khóa bánh, báo động rung và mở khóa không chìa',
                 vomRange: 'Rút giắc loại trừ',
                 normalSpec: 'Rút hẳn giắc ra khỏi IC xe vẫn chạy bằng chìa cơ bình thường',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Chống trộm ẩm nước tự khóa cứng bánh hoặc hú còi liên tục',
                 note: 'Cách xử lý nhanh nhất khi lỗi chống trộm: rút 2 giắc bộ chống trộm.'
               }
@@ -907,6 +1123,9 @@
         subtitle: 'Khối Pin Lithium-ion (3.7V/cell) & LFP (3.2V/cell) có mạch bảo vệ BMS',
         systemVoltage: '48V (13S Li-ion / 15–16S LFP) | 60V (16–17S Li-ion / 20S LFP) | 72V (20S Li-ion / 24S LFP)',
         generalNote: 'AN TOÀN SỐ 1: Pin Lithium/LFP xả dòng tức thời hàng trăm Ampe! TUYỆT ĐỐI không chạm chập cực, không dùng sạc ắc quy chì, và hiểu rõ vai trò mạch BMS trước khi kết luận hỏng pin.',
+        confidence: 'unverified',
+        appliesTo: 'Hệ thống Pin Lithium / LFP có mạch BMS',
+        source: 'Sổ tay tổng hợp xưởng (chờ đo xác minh — xem TODO_XAC_MINH.md)',
         clusters: [
           {
             id: 'bms_main_discharge',
@@ -919,6 +1138,10 @@
                 function: 'Cực Dương xả chính cấp ra CB/xe',
                 vomRange: 'V⎓ DC 200V',
                 normalSpec: '48V: 44–54.6V | 60V: 55–67.2V | LFP 60V: 56–73V',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
+                referenceNote: 'Tham khảo, tùy loại bình (chì thường / Graphene / LFP) và thời điểm đo sau sạc',
                 faultSpec: 'Đo giữa B+ và P− ra 0V hoặc áp ảo rất thấp → BMS đang NGẮT BẢO VỆ!',
                 note: 'B+ nối thẳng cực dương chuỗi cell nên luôn có điện áp cao — CẤM chạm vỏ sắt!'
               },
@@ -929,6 +1152,9 @@
                 function: 'Cực Âm tổng đã qua dàn MOSFET ngắt bảo vệ của BMS',
                 vomRange: 'V⎓ DC 200V',
                 normalSpec: 'Áp (B+ tới P−) bằng đúng áp (B+ tới B−) khi BMS đang mở bình thường',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Áp (B+ tới B−) vẫn đủ 52V nhưng (B+ tới P−) = 0V → Mạch BMS đang khóa ngõ ra!',
                 note: 'Phép so sánh B− (trước BMS) và P− (sau BMS) giúp tách bạch ngay chết cell hay khóa BMS.'
               }
@@ -946,6 +1172,10 @@
                 function: 'Đường nhận dòng nạp từ Sạc Lithium / LFP chuyên dụng',
                 vomRange: 'V⎓ DC 200V',
                 normalSpec: 'Sạc đúng chuẩn điện áp ngắt: Li-ion 48V(13S)=54.6V | 60V(16S)=67.2V | LFP 20S=73V',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
+                referenceNote: 'Tham khảo, tùy loại bình (chì thường / Graphene / LFP) và thời điểm đo sau sạc',
                 faultSpec: 'Cắm nhầm sạc ắc quy chì (áp đẩy cao/khử sunfat) → Hỏng BMS, phồng nổ cell!',
                 note: 'Luôn đọc đúng nhãn điện áp sạc (vd 54.6V / 67.2V / 73V) in trên vỏ pin và cục sạc.'
               }
@@ -963,6 +1193,9 @@
                 function: 'Đo giám sát điện áp từng chuỗi cell & cân bằng áp giữa các hàng pin',
                 vomRange: 'V⎓ DC 20V (Đo từng cặp chân kề nhau)',
                 normalSpec: 'Li-ion: mỗi chuỗi 3.5V–4.2V | LFP: mỗi chuỗi 3.0V–3.65V (chênh giữa các chuỗi < 0.05V)',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Có 1 chuỗi tụt < 2.5V hoặc lệch > 0.3V → BMS lập tức khóa sạc/xả bảo vệ!',
                 note: 'Khi thay BMS mới PHẢI rút giắc cân bằng ra trước, đo thứ tự tăng dần từ B0→Bn đúng rồi mới cắm vào bo BMS!'
               }
@@ -979,6 +1212,9 @@
                 function: 'Báo nhiệt độ khối pin về mạch BMS',
                 vomRange: 'Ω 20kΩ (thường NTC 10kΩ ở 25°C)',
                 normalSpec: 'Ở nhiệt độ phòng (~25°C) đo được khoảng 8kΩ – 12kΩ',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Đứt dây (OL) hoặc chập (0Ω) → BMS báo lỗi quá nhiệt và khóa pin không cho chạy/sạc',
                 note: 'Kiểm tra kỹ đầu cảm biến NTC nếu pin nguội lạnh mà BMS vẫn báo lỗi nhiệt độ.'
               }
@@ -996,6 +1232,9 @@
                 function: 'Giao tiếp dữ liệu giữa Pin (BMS) – IC (MCU) – Đồng hồ (HMI)',
                 vomRange: 'V⎓ DC 20V / Kiểm tra giắc sạch khô',
                 normalSpec: 'Chân giắc sạch không ô-xy hóa; điện áp trung bình ~2.0V–3.0V khi bật khóa',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Lỏng/ẩm chân CAN → Xe báo lỗi ECU/Pin, không báo % pin hoặc khóa ga không chạy',
                 note: 'Không cắt nối tùy tiện cặp dây xoắn CAN; vệ sinh chân giắc bằng xịt mạch chuyên dụng.'
               }
@@ -1012,6 +1251,10 @@
                 function: 'Nhẹ, gọn (hay gặp trên pin độ, xe đạp điện pin rời, Klara đời đầu)',
                 vomRange: 'V⎓ DC 200V',
                 normalSpec: '48V (13S): đầy 54.6V | 60V (16S): đầy 67.2V',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
+                referenceNote: 'Tham khảo, tùy loại bình (chì thường / Graphene / LFP) và thời điểm đo sau sạc',
                 faultSpec: 'Quá áp >4.25V/cell cực dễ gây phồng cháy nổ!',
                 note: 'Bắt buộc dùng đúng mạch BMS hệ 3.7V và sạc đúng số S.'
               },
@@ -1021,6 +1264,10 @@
                 function: 'Siêu bền & an toàn cháy nổ cao (VinFast Evo200, Feliz S, Klara S 2022+)',
                 vomRange: 'V⎓ DC 200V',
                 normalSpec: '48V (15–16S): đầy ~54.8–58.4V | 60–64V (20S): đầy 73.0V',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
+                referenceNote: 'Tham khảo, tùy loại bình (chì thường / Graphene / LFP) và thời điểm đo sau sạc',
                 faultSpec: 'Không dùng chung BMS hay cục sạc của hệ Li-ion 3.7V!',
                 note: 'Độ bền 2000+ chu kỳ sạc nhưng rất nhạy với lệch áp nếu không có cân bằng chủ động.'
               }
@@ -1037,6 +1284,9 @@
                 function: 'Phòng chống tia lửa dòng cao & cháy nổ nhiệt (Thermal Runaway)',
                 vomRange: 'Kiểm tra an toàn trước khi đụng tay',
                 normalSpec: 'Bàn thao tác khô ráo, dụng cụ bọc cách điện, để xa máy hàn/máy mài',
+                confidence: 'unverified',
+                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
+                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Chập cực bằng cờ-lê, chọc vật nhọn vào cell, hoặc cắm sạc ắc quy chì',
                 note: 'Nếu phát hiện khối pin phồng to, nóng rát hoặc có mùi ngọt/khét lạ: lập tức ngắt sạc và đưa ra khu vực thông thoáng, cách ly vật dễ cháy!'
               }
@@ -1056,7 +1306,11 @@
         batteryCount: '4 bình (12V-12Ah)',
         fullVoltage: '52.8V – 54.4V',
         cutoffVoltage: '~42.0V',
-        chargerOutput: '55.5V – 59.0V (1.8A–2A)'
+        chargerOutput: '55.5V – 59.0V (1.8A–2A)',
+        confidence: 'unverified',
+        appliesTo: 'Ắc quy chì kín khí / Graphene (không áp dụng cho Pin Lithium/LFP)',
+        source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
+        referenceNote: 'Tham khảo, tùy loại bình và từng hãng cục sạc (áp đầy & màu đèn sạc khác nhau tùy loại)'
       },
       {
         type: '48V – 20Ah',
@@ -1064,7 +1318,11 @@
         batteryCount: '4 bình (12V-20Ah)',
         fullVoltage: '52.8V – 54.4V',
         cutoffVoltage: '~42.0V',
-        chargerOutput: '55.5V – 59.2V (2.5A–3A)'
+        chargerOutput: '55.5V – 59.2V (2.5A–3A)',
+        confidence: 'unverified',
+        appliesTo: 'Ắc quy chì kín khí / Graphene (không áp dụng cho Pin Lithium/LFP)',
+        source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
+        referenceNote: 'Tham khảo, tùy loại bình và từng hãng cục sạc (áp đầy & màu đèn sạc khác nhau tùy loại)'
       },
       {
         type: '60V – 20Ah',
@@ -1072,7 +1330,11 @@
         batteryCount: '5 bình (12V-20Ah)',
         fullVoltage: '66.0V – 68.0V',
         cutoffVoltage: '~52.5V',
-        chargerOutput: '69.5V – 73.8V (2.5A–3A)'
+        chargerOutput: '69.5V – 73.8V (2.5A–3A)',
+        confidence: 'unverified',
+        appliesTo: 'Ắc quy chì kín khí / Graphene (không áp dụng cho Pin Lithium/LFP)',
+        source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
+        referenceNote: 'Tham khảo, tùy loại bình và từng hãng cục sạc (áp đầy & màu đèn sạc khác nhau tùy loại)'
       },
       {
         type: '72V – 20Ah',
@@ -1080,7 +1342,11 @@
         batteryCount: '6 bình (12V-20Ah)',
         fullVoltage: '79.2V – 81.6V',
         cutoffVoltage: '~63.0V',
-        chargerOutput: '83.5V – 88.5V (2.5A–3A)'
+        chargerOutput: '83.5V – 88.5V (2.5A–3A)',
+        confidence: 'unverified',
+        appliesTo: 'Ắc quy chì kín khí / Graphene (không áp dụng cho Pin Lithium/LFP)',
+        source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
+        referenceNote: 'Tham khảo, tùy loại bình và từng hãng cục sạc (áp đầy & màu đèn sạc khác nhau tùy loại)'
       }
     ],
 
@@ -1093,42 +1359,60 @@
         name: 'Chữ P (Parking) trên đồng hồ',
         appliesTo: 'YADEA, VinFast, xe máy điện đời mới',
         meaning: 'Chế độ khóa ga an toàn khi đỗ xe (KHÔNG phải hỏng xe!).',
-        firstCheck: 'Gạt hết chân chống cạnh lên + bấm nút P (hoặc bóp thả tay phanh 1 lần) cho hiện READY.'
+        firstCheck: 'Gạt hết chân chống cạnh lên + bấm nút P (hoặc bóp thả tay phanh 1 lần) cho hiện READY.',
+        confidence: 'unverified',
+        source: 'Tổng hợp tham khảo ban đầu — chờ xác minh tại tiệm (TODO_XAC_MINH.md)',
+        referenceNote: 'Tham khảo, tùy loại đồng hồ & từng đời xe YADEA / VinFast'
       },
       {
         symbol: 'TAY GA',
         name: 'Biểu tượng Hình Tay ga',
         appliesTo: 'YADEA, VinFast, đồng hồ điện tử',
         meaning: 'Tín hiệu tay ga bất thường (thả ga >1.2V, đứt dây Đen/Đỏ tay ga, hoặc đang vặn ga lúc bật khóa).',
-        firstCheck: 'Thả hẳn tay ga rồi tắt mở lại khóa; đo VOM DC 20V giắc 3 dây tay ga (0.8V → 4.2V).'
+        firstCheck: 'Thả hẳn tay ga rồi tắt mở lại khóa; đo VOM DC 20V giắc 3 dây tay ga (0.8V → 4.2V).',
+        confidence: 'unverified',
+        source: 'Tổng hợp tham khảo ban đầu — chờ xác minh tại tiệm (TODO_XAC_MINH.md)',
+        referenceNote: 'Tham khảo, tùy loại đồng hồ & từng đời xe YADEA / VinFast'
       },
       {
         symbol: 'M / ĐỘNG CƠ',
         name: 'Chữ M hoặc Hình Mô-tơ / Động cơ',
         appliesTo: 'YADEA, VinFast, đồng hồ điện tử',
         meaning: 'Lỗi cảm biến Mắt Hall trong bánh sau hoặc nước mưa làm ẩm giắc 5 dây Hall dưới gầm.',
-        firstCheck: 'Rút xì khô giắc 5 dây Hall trước; đo DC 20V quay chậm bánh xem cả 3 dây Vàng/Lá/Dương có nhảy 0V↔4.8V không.'
+        firstCheck: 'Rút xì khô giắc 5 dây Hall trước; đo DC 20V quay chậm bánh xem cả 3 dây Vàng/Lá/Dương có nhảy 0V↔4.8V không.',
+        confidence: 'unverified',
+        source: 'Tổng hợp tham khảo ban đầu — chờ xác minh tại tiệm (TODO_XAC_MINH.md)',
+        referenceNote: 'Tham khảo, tùy loại đồng hồ & từng đời xe YADEA / VinFast'
       },
       {
         symbol: 'CỜ LÊ / ECU',
         name: 'Hình Cờ lê, Chữ ECU hoặc Biểu tượng IC',
         appliesTo: 'YADEA, VinFast, xe dùng IC giao tiếp',
         meaning: 'Lỗi IC điều tốc (MCU), mất tín hiệu dây truyền đồng hồ (SIF/CAN), hoặc chập MOSFET.',
-        firstCheck: 'Tắt CB 20 giây reset, kiểm tra vệ sinh giắc SIF/CAN, rút 3 dây pha kiểm tra chập IC.'
+        firstCheck: 'Tắt CB 20 giây reset, kiểm tra vệ sinh giắc SIF/CAN, rút 3 dây pha kiểm tra chập IC.',
+        confidence: 'unverified',
+        source: 'Tổng hợp tham khảo ban đầu — chờ xác minh tại tiệm (TODO_XAC_MINH.md)',
+        referenceNote: 'Tham khảo, tùy loại đồng hồ & từng đời xe YADEA / VinFast'
       },
       {
         symbol: 'BÌNH NHÁY',
         name: 'Biểu tượng Bình ắc quy / Pin nhấp nháy đỏ',
         appliesTo: 'Mọi xe đồng hồ điện tử',
         meaning: 'Điện áp bộ bình/pin tụt chạm ngưỡng cắt thấp (42V/52.5V/63V) hoặc pin quá nóng/BMS cảnh báo.',
-        firstCheck: 'Đo tải bộ bình (DC 200V) xem có bình chai sụt áp hay cọc bình lỏng mô-ve không.'
+        firstCheck: 'Đo tải bộ bình (DC 200V) xem có bình chai sụt áp hay cọc bình lỏng mô-ve không.',
+        confidence: 'unverified',
+        source: 'Tổng hợp tham khảo ban đầu — chờ xác minh tại tiệm (TODO_XAC_MINH.md)',
+        referenceNote: 'Tham khảo, tùy loại đồng hồ & từng đời xe YADEA / VinFast'
       },
       {
         symbol: 'ĐÈN IC NHÁY',
         name: 'Số lần nháy đèn LED đỏ trên thân IC (tùy dòng IC phổ thông / YADEA)',
         appliesTo: 'IC có đèn LED báo lỗi',
         meaning: '1 nháy: Quá dòng/chập pha • 2 nháy: Quá áp/thấp áp bình • 3 nháy: Lỗi mắt Hall động cơ • 4 nháy: Lỗi tay ga • 5 nháy: Kẹt ngắt phanh hoặc lỗi MOSFET IC.',
-        firstCheck: 'Đếm số nhịp nháy lặp lại giữa các khoảng nghỉ dài để khoanh vùng đo thẳng vào cụm lỗi tương ứng!'
+        firstCheck: 'Đếm số nhịp nháy lặp lại giữa các khoảng nghỉ dài để khoanh vùng đo thẳng vào cụm lỗi tương ứng!',
+        confidence: 'unverified',
+        source: 'Tổng hợp tham khảo ban đầu — chờ xác minh tại tiệm (TODO_XAC_MINH.md)',
+        referenceNote: 'Tham khảo, tùy loại IC (số lần nháy đèn LED khác nhau tùy hãng IC — cần đo kiểm thực tế tại tiệm)'
       }
     ]
   };
