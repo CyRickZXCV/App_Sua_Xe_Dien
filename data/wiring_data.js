@@ -1,0 +1,1101 @@
+(function () {
+  'use strict';
+
+  window.App = window.App || {};
+  window.App.Data = window.App.Data || {};
+
+  window.App.Data.bikeHotspots = [
+    {
+      id: 'throttle_brake',
+      number: 1,
+      shortLabel: 'Tay ga & Phanh',
+      title: '1. Tay ga & Công tắc ngắt phanh',
+      x: 472,
+      y: 94,
+      shape: 'Ống tay ga bên phải có bó 3 dây nhỏ đi ra; 2 công tắc ngắt phanh gắn sát khớp bóp tay phanh trái/phải.',
+      location: 'Nằm ngay trên cụm tay lái; giắc nối thường giấu trong đầu đèn/mặt nạ trước hoặc đi thẳng xuống cốp IC.',
+      vomRange: 'V⎓ DC 20V',
+      quickSpec: 'Nguồn tay ga: 4.3V–5.0V | Tín hiệu thả ga ~0.8V → hết ga 3.8V–4.2V | Bóp phanh ngắt IC (0V hoặc +12V).'
+    },
+    {
+      id: 'key_dash',
+      number: 2,
+      shortLabel: 'Ổ khóa & Đồng hồ',
+      title: '2. Ổ khóa điện & Màn hình đồng hồ',
+      x: 448,
+      y: 146,
+      shape: 'Ổ khóa cơ 2–3 dây (hoặc đầu đọc thẻ NFC/Smartkey) và mặt đồng hồ điện tử báo vạch pin, tốc độ, chữ P.',
+      location: 'Nằm ở cổ lái và đầu đèn; bó dây đi qua cổ phốt hay bị gập gãy ngầm khi bẻ lái nhiều năm.',
+      vomRange: 'V⎓ DC 200V',
+      quickSpec: 'Dây Đỏ vào ổ khóa luôn đủ áp bình (48V/60V/72V); bật ON dây Sau khóa (Cam/Tím) phải lên bằng đúng áp bình.'
+    },
+    {
+      id: 'battery_cb',
+      number: 3,
+      shortLabel: '4 Bình & CB tổng',
+      title: '3. Bộ 4 bình ắc quy & CB tổng (Aptomat)',
+      x: 342,
+      y: 236,
+      shape: '4–6 bình hộp chữ nhật đấu nối tiếp (+ nối -) thành 48V/60V/72V; CB tổng là công tắc gạt ON/OFF màu đen/trắng.',
+      location: 'Hay giấu dưới sàn để chân (xe đạp điện 48V, 133S) hoặc hộc đáy cốp dưới yên (YADEA, VinFast); CB tổng nằm ngay trong cốp yên.',
+      vomRange: 'V⎓ DC 200V',
+      quickSpec: '4 bình đầy ~53–54V (ngắt ở ~42V). Đo từng bình (DC 20V): ≥12.5V đứng yên và ≥11.0V khi kéo tải!'
+    },
+    {
+      id: 'ic_dcdc',
+      number: 4,
+      shortLabel: 'IC & Đổi nguồn 12V',
+      title: '4. IC điều tốc & Bộ đổi nguồn 12V (DC-DC)',
+      x: 222,
+      y: 162,
+      shape: 'IC là hộp nhôm chữ nhật có rãnh tản nhiệt kèm rất nhiều bó dây; Bộ đổi nguồn 12V là cục nhôm nhỏ có đúng 3 dây (Đỏ-Đen-Vàng).',
+      location: 'Giấu kín dưới yên sau, đáy cốp chứa đồ, hoặc trong ốp nhựa hông sườn sau (tránh nước mưa).',
+      vomRange: 'V⎓ DC 200V & 20V',
+      quickSpec: 'IC nhận nguồn tổng + dây sau khóa đủ áp bình và xuất +5V nuôi ga/Hall; Đổi nguồn 12V ra dây Vàng chuẩn 11.8V–12.6V.'
+    },
+    {
+      id: 'motor_hall',
+      number: 5,
+      shortLabel: 'Động cơ & Hall',
+      title: '5. Động cơ bánh sau & 5 dây Mắt Hall',
+      x: 136,
+      y: 248,
+      shape: 'Động cơ đùm tròn nằm kín giữa mâm bánh sau; 1 bó dây đen dày (3 dây pha to + 5 dây Hall nhỏ) chui ra từ lỗ giữa trục bánh.',
+      location: 'Nằm trong bánh sau; hộp chia 3 dây pha và giắc 5 chân Hall thường đặt ở đáy cốp yên hoặc dọc càng sau.',
+      vomRange: 'Ω 200Ω & DC 20V',
+      quickSpec: 'Tắt điện đo 3 cặp pha thông đều ~0.3–1.5Ω, không chạm trục; Bật điện quay chậm bánh 3 dây Hall nhảy đều 0V ↔ ~4.8V.'
+    }
+  ];
+
+  window.App.Data.wiringData = {
+    goldenRule: 'Không tin tuyệt đối vào màu dây - Luôn kiểm tra bằng đồng hồ VOM trước khi đấu nối',
+    goldenRuleSub: 'Xe qua nhiều đời hoặc đã từng sửa chữa có thể bị đổi màu dây. Luôn đo kiểm điện áp / thông mạch bằng đồng hồ VOM trước khi cắm giắc hay bật CB.',
+    groups: [
+      {
+        id: 'ebike48',
+        name: 'Xe đạp điện 48V',
+        subtitle: 'Asama, Hitasa, Martin 107, Nijia, 133S (4 bình 12V = 48V)',
+        systemVoltage: '48V DC (Đầy: ~53–54V | Cắt áp thấp: ~42V)',
+        generalNote: 'Đa số dùng IC phổ thông 350W–500W, bố trí dây khá chuẩn theo quy ước Trung Quốc. Hay gãy ngầm dây ở vùng cổ lái và trục bánh sau.',
+        clusters: [
+          {
+            id: 'main_power',
+            title: '1. Cụm Nguồn chính (2 dây to nhất vào IC)',
+            desc: 'Cấp dòng tải chính từ bộ 4 bình ắc quy (qua CB tổng) vào IC điều tốc.',
+            wires: [
+              {
+                colorName: 'Đỏ to',
+                hex: '#ef4444',
+                function: 'Dương nguồn tổng (+48V)',
+                vomRange: 'V⎓ DC 200V',
+                normalSpec: '+48V đến +54V (so với dây Đen to)',
+                faultSpec: '0V hoặc < 42V',
+                note: 'Dây tiết diện lớn nhất (2.5–4mm²). Tắt CB trước khi tháo lắp!'
+              },
+              {
+                colorName: 'Đen to',
+                hex: '#18181b',
+                function: 'Âm nguồn tổng (GND / 0V)',
+                vomRange: 'Ω Thông mạch',
+                normalSpec: 'Thông mạch trực tiếp về cực (-) bình ắc quy',
+                faultSpec: 'Không thông / mô-ve nóng chảy giắc',
+                note: 'Làm điểm đặt Que Đen chuẩn khi đo tất cả các nguồn khác.'
+              }
+            ]
+          },
+          {
+            id: 'ignition',
+            title: '2. Dây Sau ổ khóa (Dây kích mở IC)',
+            desc: 'Nhỏ hơn dây nguồn chính, cấp điện 48V khi bật chìa khóa để đánh thức IC.',
+            wires: [
+              {
+                colorName: 'Đỏ nhỏ / Cam',
+                hex: '#f97316',
+                function: 'Dương sau ổ khóa (ACC / Lock)',
+                vomRange: 'V⎓ DC 200V',
+                normalSpec: 'Tắt khóa: 0V | Bật ON: 48V–54V',
+                faultSpec: 'Bật khóa vẫn 0V (hỏng ổ khóa hoặc đứt dây)',
+                note: 'Trên IC đa năng thường là dây Đỏ nhỏ đi cặp cùng 2 dây nguồn to.'
+              }
+            ]
+          },
+          {
+            id: 'three_phase',
+            title: '3. Cụm 3 Dây pha động cơ (3 dây to ra bánh sau)',
+            desc: 'Dẫn dòng 3 pha xoay chiều từ IC xuống cuộn dây mô-tơ bánh sau.',
+            wires: [
+              {
+                colorName: 'Vàng to',
+                hex: '#eab308',
+                function: 'Pha A động cơ',
+                vomRange: 'Ω 200Ω',
+                normalSpec: 'Thông đều với Xanh lá & Xanh dương (~0.5–1.5Ω)',
+                faultSpec: 'Đứt mạch (OL) hoặc chạm vỏ trục (0Ω ra sườn)',
+                note: 'Nối qua hộp chia pha 3 ốc; siết chặt tránh mô-ve nóng chảy.'
+              },
+              {
+                colorName: 'Xanh lá to',
+                hex: '#22c55e',
+                function: 'Pha B động cơ',
+                vomRange: 'Ω 200Ω',
+                normalSpec: 'Thông đều với 2 pha còn lại (~0.5–1.5Ω)',
+                faultSpec: 'Đứt mạch (OL) hoặc chạm vỏ trục',
+                note: 'Rút cả 3 dây khỏi IC rồi quay bánh để thử chập IC.'
+              },
+              {
+                colorName: 'Xanh dương to',
+                hex: '#3b82f6',
+                function: 'Pha C động cơ',
+                vomRange: 'Ω 200Ω',
+                normalSpec: 'Thông đều với 2 pha còn lại (~0.5–1.5Ω)',
+                faultSpec: 'Đứt mạch (OL) hoặc chạm vỏ trục',
+                note: 'Không phân biệt màu khi chạy dây học lệnh trên IC đa năng.'
+              }
+            ]
+          },
+          {
+            id: 'hall_5',
+            title: '4. Cụm 5 Dây mắt Hall động cơ (Giắc 5 chân)',
+            desc: 'Báo vị trí rô-to bánh xe về cho IC để đóng mở pha êm ái.',
+            wires: [
+              {
+                colorName: 'Đỏ nhỏ',
+                hex: '#ef4444',
+                function: 'Nguồn nuôi mắt Hall (+5V)',
+                vomRange: 'V⎓ DC 20V',
+                normalSpec: '4.3V – 5.0V (đo với dây Đen Hall)',
+                faultSpec: '0V hoặc < 3.5V (chập Hall hoặc mất 5V IC)',
+                note: 'Dùng chung mạch 5V với tay ga.'
+              },
+              {
+                colorName: 'Đen nhỏ',
+                hex: '#18181b',
+                function: 'Âm nguồn mắt Hall (GND 5V)',
+                vomRange: 'Ω Thông mạch',
+                normalSpec: 'Thông về âm tổng (khi tắt điện)',
+                faultSpec: 'Đứt dây mát làm cả 3 tín hiệu treo cao',
+                note: 'Đặt que Đen VOM tại đây khi kiểm tra 3 dây tín hiệu.'
+              },
+              {
+                colorName: 'Vàng nhỏ',
+                hex: '#eab308',
+                function: 'Tín hiệu mắt Hall pha A',
+                vomRange: 'V⎓ DC 20V',
+                normalSpec: 'Quay chậm bánh nhảy đều 0V ↔ ~4.8V',
+                faultSpec: 'Đứng im 0V hoặc 5V mãi',
+                note: 'Thường chết 1 con cũng làm xe giật cục kêu gừ.'
+              },
+              {
+                colorName: 'Xanh lá nhỏ',
+                hex: '#22c55e',
+                function: 'Tín hiệu mắt Hall pha B',
+                vomRange: 'V⎓ DC 20V',
+                normalSpec: 'Quay chậm bánh nhảy đều 0V ↔ ~4.8V',
+                faultSpec: 'Đứng im 0V hoặc 5V mãi',
+                note: 'Kiểm tra kỹ đầu giắc xem có bị tụt chân đồng ra ngoài.'
+              },
+              {
+                colorName: 'Xanh dương nhỏ',
+                hex: '#3b82f6',
+                function: 'Tín hiệu mắt Hall pha C',
+                vomRange: 'V⎓ DC 20V',
+                normalSpec: 'Quay chậm bánh nhảy đều 0V ↔ ~4.8V',
+                faultSpec: 'Đứng im 0V hoặc 5V mãi',
+                note: 'Đo đủ cả 3 dây trước khi kết luận mô-tơ tốt.'
+              }
+            ]
+          },
+          {
+            id: 'throttle_3',
+            title: '5. Cụm 3 Dây tay ga (Giắc 3 chân)',
+            desc: 'Gửi mức điện áp tuyến tính từ tay ga về IC để điều chỉnh tốc độ.',
+            wires: [
+              {
+                colorName: 'Đỏ nhỏ',
+                hex: '#ef4444',
+                function: 'Nguồn +5V cho tay ga',
+                vomRange: 'V⎓ DC 20V',
+                normalSpec: '4.3V – 5.0V',
+                faultSpec: '0V (mất nguồn 5V hoặc chập)',
+                note: 'Tuyệt đối không để chạm dây Đỏ với Đen khi bật khóa.'
+              },
+              {
+                colorName: 'Đen nhỏ',
+                hex: '#18181b',
+                function: 'Âm (GND) tay ga',
+                vomRange: 'Ω Thông mạch',
+                normalSpec: 'Thông về âm nguồn',
+                faultSpec: 'Đứt dây Đen sẽ làm xe tự vọt ga nguy hiểm!',
+                note: 'Kiểm tra đầu tiên nếu gặp bệnh xe tự chạy.'
+              },
+              {
+                colorName: 'Xanh lá (hoặc Trắng/Xanh dương)',
+                hex: '#22c55e',
+                function: 'Tín hiệu tay ga về IC',
+                vomRange: 'V⎓ DC 20V',
+                normalSpec: 'Thả ga: 0.8V–1.0V | Hết ga: 3.6V–4.2V',
+                faultSpec: 'Đứng im 0V hoặc vọt sẵn >1.5V khi chưa vặn',
+                note: 'Một số xe Nijia/133S dùng màu Trắng hoặc Xám — nhớ đo VOM xác nhận.'
+              }
+            ]
+          },
+          {
+            id: 'brake_cutoff',
+            title: '6. Cụm Ngắt phanh (Mức thấp & Mức cao)',
+            desc: 'Báo về IC ngắt động cơ ngay khi người lái bóp tay phanh.',
+            wires: [
+              {
+                colorName: 'Trắng / Vàng sọc đen (Phanh mức thấp)',
+                hex: '#f8fafc',
+                stripeHex: '#18181b',
+                function: 'Ngắt phanh mức thấp (nối xuống Âm để ngắt)',
+                vomRange: 'V⎓ DC 20V',
+                normalSpec: 'Thả phanh: ~4.5–5V | Bóp phanh: tụt về 0V',
+                faultSpec: 'Thả phanh vẫn 0V (kẹt công tắc phanh)',
+                note: 'Phổ biến nhất trên xe đạp điện 48V (giắc 2 dây: Tín hiệu + Đen).'
+              },
+              {
+                colorName: 'Tím / Vàng (Phanh mức cao 12V)',
+                hex: '#a855f7',
+                function: 'Ngắt phanh mức cao (cấp +12V đèn hậu để ngắt)',
+                vomRange: 'V⎓ DC 20V',
+                normalSpec: 'Thả phanh: 0V | Bóp phanh: lên +12V',
+                faultSpec: 'Luôn có 12V (đèn hậu sáng trưng, kẹt công tắc)',
+                note: 'Thường đi chung đường đèn phanh sau (133S, xe có đèn hậu 12V).'
+              }
+            ]
+          },
+          {
+            id: 'self_learning',
+            title: '7. Dây học lệnh IC đa năng (Cặp dây đơn)',
+            desc: 'Chỉ có trên IC đa năng thay thế — giúp IC tự học góc pha và đảo chiều tiến/lùi.',
+            wires: [
+              {
+                colorName: 'Trắng đơn (1 cặp đực – cái)',
+                hex: '#f1f5f9',
+                function: 'Kích chế độ học lệnh tự động của IC đa năng',
+                vomRange: 'Thao tác cắm / rút',
+                normalSpec: 'Cắm 3–5 giây cho bánh quay đúng chiều tiến → RÚT HẲN RA',
+                faultSpec: 'Quên rút ra: xe tự quay bánh khi bật khóa, dễ cháy IC',
+                note: 'Nếu quay ngược: rút ra cắm lại 1 lần để đảo chiều, rồi rút dứt điểm.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'yadea',
+        name: 'Xe máy điện YADEA',
+        subtitle: 'Xmen Neo, G5, Ulike, BuyE, Odora, Orla (60V / 72V TTFAR)',
+        systemVoltage: '60V (5 bình) hoặc 72V (6 bình) — TTFAR Graphene',
+        generalNote: 'YADEA có nút khóa P (Parking), nhiều đời dùng công tắc chân chống điện và màn hình truyền dữ liệu 1 dây (SIF/YXT). Luôn kiểm tra chữ P trước khi tháo IC!',
+        clusters: [
+          {
+            id: 'main_power',
+            title: '1. Cụm Nguồn chính (60V / 72V)',
+            desc: 'Dây chịu dòng lớn (IC 800W–1500W TTFAR) đi qua Aptomat cốp yên.',
+            wires: [
+              {
+                colorName: 'Đỏ to (cốt vòng bắt ốc)',
+                hex: '#dc2626',
+                function: 'Dương nguồn tổng (+60V / +72V)',
+                vomRange: 'V⎓ DC 200V',
+                normalSpec: '60V: 58–67V | 72V: 70–81V',
+                faultSpec: 'Dưới 52V (60V) / dưới 63V (72V) hoặc 0V',
+                note: 'Đầu cốt bắt ốc thẳng lên thanh đồng IC — siết chắc tay nhưng tránh chờn ren.'
+              },
+              {
+                colorName: 'Đen to (hoặc Xanh lá đậm trên vài đời)',
+                hex: '#18181b',
+                function: 'Âm nguồn tổng (GND)',
+                vomRange: 'Ω Thông mạch',
+                normalSpec: 'Thông về cực (-) tổng bộ bình',
+                faultSpec: 'Lỏng ốc gây nóng chảy hộp chia nguồn',
+                note: 'Xả tụ IC qua bóng đèn trước khi tháo nếu vừa bật khóa.'
+              }
+            ]
+          },
+          {
+            id: 'ignition',
+            title: '2. Dây Sau ổ khóa (Khóa cơ hoặc Smartkey NFC)',
+            desc: 'Kích hoạt IC và màn hình taplo; một số dòng YADEA qua hộp chống trộm / NFC.',
+            wires: [
+              {
+                colorName: 'Cam (hoặc Đỏ sọc trắng)',
+                hex: '#f97316',
+                stripeHex: '#ffffff',
+                function: 'Dương sau khóa (+60V / +72V)',
+                vomRange: 'V⎓ DC 200V',
+                normalSpec: 'Tắt khóa: 0V | Bật ON/Quẹt thẻ: đủ 60V hoặc 72V',
+                faultSpec: '0V khi đã mở khóa (lỗi ổ khóa hoặc hộp chống trộm/NFC)',
+                note: 'Xe có mở khóa NFC / Remote: kiểm tra cả giắc hộp chống trộm gần IC.'
+              }
+            ]
+          },
+          {
+            id: 'three_phase',
+            title: '3. Cụm 3 Dây pha động cơ TTFAR',
+            desc: 'Dây đồng to chịu tải cao, có chức năng thu hồi điện năng khi nhả ga/phanh.',
+            wires: [
+              {
+                colorName: 'Vàng to',
+                hex: '#eab308',
+                function: 'Pha A động cơ',
+                vomRange: 'Ω 200Ω',
+                normalSpec: 'Thông đều 2 pha kia (~0.2–1.0Ω), không chạm trục',
+                faultSpec: 'Đứt pha (OL) hoặc chạm vỏ',
+                note: 'Động cơ công suất lớn nên điện trở pha rất nhỏ (~0.3Ω).'
+              },
+              {
+                colorName: 'Xanh lá to',
+                hex: '#22c55e',
+                function: 'Pha B động cơ',
+                vomRange: 'Ω 200Ω',
+                normalSpec: 'Thông đều 2 pha kia (~0.2–1.0Ω)',
+                faultSpec: 'Đứt pha (OL) hoặc chạm vỏ',
+                note: 'Bắt buộc siết đúng cực có chụp cao su cách điện kín nước.'
+              },
+              {
+                colorName: 'Xanh dương to',
+                hex: '#2563eb',
+                function: 'Pha C động cơ',
+                vomRange: 'Ω 200Ω',
+                normalSpec: 'Thông đều 2 pha kia (~0.2–1.0Ω)',
+                faultSpec: 'Đứt pha (OL) hoặc chạm vỏ',
+                note: 'Khi thay IC zin YADEA phải đấu ĐÚNG màu 3 dây pha.'
+              }
+            ]
+          },
+          {
+            id: 'hall_5',
+            title: '4. Cụm 5 Dây mắt Hall (Giắc chống nước DJ7051)',
+            desc: 'Giắc nhựa kín có gioăng cao su vàng/đỏ chống nước dưới gầm cốp.',
+            wires: [
+              {
+                colorName: 'Đỏ nhỏ',
+                hex: '#ef4444',
+                function: 'Nguồn +5V mắt Hall',
+                vomRange: 'V⎓ DC 20V',
+                normalSpec: '4.5V – 5.0V',
+                faultSpec: '0V hoặc < 3.5V',
+                note: 'Nước đọng trong giắc chống nước rất hay gây báo lỗi M.'
+              },
+              {
+                colorName: 'Đen nhỏ',
+                hex: '#18181b',
+                function: 'Âm (GND) mắt Hall',
+                vomRange: 'Ω Thông mạch',
+                normalSpec: 'Thông về âm IC',
+                faultSpec: 'Đứt / ô-xy hóa chân giắc',
+                note: 'Dùng kim nhỏ đo mặt sau gioăng, không chọc làm toét chân cái.'
+              },
+              {
+                colorName: 'Vàng / Xanh lá / Xanh dương nhỏ',
+                hex: '#10b981',
+                stripeHex: '#eab308',
+                function: '3 dây tín hiệu Hall pha A – B – C',
+                vomRange: 'V⎓ DC 20V',
+                normalSpec: 'Cả 3 dây nhảy 0V ↔ ~4.8V khi quay chậm bánh sau',
+                faultSpec: '1 dây chết im → Taplo báo lỗi chữ M / biểu tượng mô-tơ',
+                note: 'Màu tương ứng 3 dây pha; kiểm tra cả 3 dây đều phải nhảy.'
+              }
+            ]
+          },
+          {
+            id: 'throttle_3',
+            title: '5. Cụm 3 Dây tay ga (kèm dây nút P / Chế độ lái)',
+            desc: 'Giắc tay ga chuẩn 3 dây, thường đi gần bó dây nút P và công tắc Eco/Sport.',
+            wires: [
+              {
+                colorName: 'Đỏ (hoặc Nâu đỏ)',
+                hex: '#ef4444',
+                function: 'Nguồn +5V tay ga',
+                vomRange: 'V⎓ DC 20V',
+                normalSpec: '4.5V – 5.0V',
+                faultSpec: '0V (mất nguồn 5V)',
+                note: 'Một số dòng YADEA tắt 5V tay ga khi có lỗi nghiêm trọng.'
+              },
+              {
+                colorName: 'Đen (hoặc Xanh lá sọc đen)',
+                hex: '#18181b',
+                function: 'Âm (GND) tay ga',
+                vomRange: 'Ω Thông mạch',
+                normalSpec: 'Thông âm nguồn',
+                faultSpec: 'Đứt dây âm → Báo lỗi tay ga trên đồng hồ',
+                note: 'IC zin YADEA có bảo vệ chống vọt ga khi đứt âm/lệch áp.'
+              },
+              {
+                colorName: 'Xanh lá (hoặc Trắng sọc xanh)',
+                hex: '#22c55e',
+                stripeHex: '#ffffff',
+                function: 'Tín hiệu tay ga về IC',
+                vomRange: 'V⎓ DC 20V',
+                normalSpec: 'Thả: 0.8V–0.9V | Hết ga: 3.6V–4.2V',
+                faultSpec: 'Đứng im 0V hoặc >1.2V khi chưa vặn ga',
+                note: 'Bật khóa mà tay ga bị kẹt >1.2V, IC YADEA sẽ khóa ga chống vọt.'
+              }
+            ]
+          },
+          {
+            id: 'brake_cutoff',
+            title: '6. Ngắt phanh & Nút P / Chân chống điện',
+            desc: 'YADEA dùng kết hợp ngắt phanh mức cao (+12V đèn hậu) và nút P / chân chống mức thấp.',
+            wires: [
+              {
+                colorName: 'Vàng sọc xanh / Tím (Ngắt phanh 12V)',
+                hex: '#a855f7',
+                stripeHex: '#eab308',
+                function: 'Ngắt phanh mức cao (+12V từ công tắc phanh)',
+                vomRange: 'V⎓ DC 20V',
+                normalSpec: 'Thả phanh: 0V | Bóp phanh: +12V (đèn hậu sáng)',
+                faultSpec: 'Luôn 12V dù không bóp phanh -> Xe không chạy',
+                note: 'Bóp thả phanh 1 lần trên nhiều đời YADEA cũng dùng để thoát chế độ P.'
+              },
+              {
+                colorName: 'Xám / Nâu (Nút P & Chân chống cạnh)',
+                hex: '#6b7280',
+                function: 'Tín hiệu kích thoát P / Công tắc chân chống (mức thấp GND)',
+                vomRange: 'V⎓ DC 20V',
+                normalSpec: 'Chờ: ~4.5–5V | Bấm P hoặc hạ chống: kéo về 0V',
+                faultSpec: 'Công tắc chống kẹt 0V mãi -> Taplo hiện chữ P suốt',
+                note: 'Kiểm tra nút P & gạt chân chống đầu tiên khi xe lên điện không chạy.'
+              }
+            ]
+          },
+          {
+            id: 'self_learning',
+            title: '7. Dây học lệnh (Khi thay IC đa năng cho YADEA)',
+            desc: 'IC zin YADEA KHÔNG có dây học lệnh; mục này áp dụng khi khách đồng ý độ/thay IC đa năng.',
+            wires: [
+              {
+                colorName: 'Trắng đơn (trên IC đa năng thay thế)',
+                hex: '#f1f5f9',
+                function: 'Học lệnh chiều quay động cơ TTFAR',
+                vomRange: 'Thao tác cắm / rút',
+                normalSpec: 'Cắm 3–5 giây quay đúng chiều tiến → RÚT HẲN RA',
+                faultSpec: 'Quên rút → Tự quay bánh; Lưu ý mất màn hình báo tốc độ nếu IC không có dây SIF',
+                note: 'Lưu ý: Thay IC đa năng cho YADEA cần chọn loại có dây tốc độ 1 dây (YXT/SIF) để đồng hồ vẫn báo km/h và vạch pin.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'vinfast',
+        name: 'Xe máy điện VinFast',
+        subtitle: 'Klara S, Feliz S, Evo200, Vento S, Ludo / Impes (48V–72V LFP/Ắc quy)',
+        systemVoltage: '48V (Ludo/Impes) | 60V–72V (Klara/Feliz/Evo200 — LFP hoặc Ắc quy)',
+        generalNote: 'VinFast đời mới (pin LFP) có mạch giao tiếp CAN-bus giữa Pin (BMS) – IC (MCU) – Đồng hồ (HMI). TUYỆT ĐỐI tuân thủ an toàn Pin Lithium và không cắt nối tùy tiện dây CAN!',
+        clusters: [
+          {
+            id: 'main_power',
+            title: '1. Cụm Nguồn chính (Ắc quy chì hoặc Pin LFP/Lithium)',
+            desc: 'Giắc nguồn chịu dòng cao (chống nước / chống tia lửa), đi qua Aptomat cốp.',
+            wires: [
+              {
+                colorName: 'Đỏ to (Bọc ống chống cháy cam/đỏ)',
+                hex: '#dc2626',
+                function: 'Dương nguồn chính (+48V / +60V / +72V)',
+                vomRange: 'V⎓ DC 200V',
+                normalSpec: 'Klara/Feliz ắc quy: 60–67V | LFP Evo/Feliz S: 64–73V',
+                faultSpec: '0V (CB tắt, đứt cầu chì, hoặc BMS pin LFP đang khóa)',
+                note: 'Pin LFP dòng xả cực lớn: CẤM tuyệt đối làm chạm chập 2 cực!'
+              },
+              {
+                colorName: 'Đen to',
+                hex: '#18181b',
+                function: 'Âm nguồn chính (GND)',
+                vomRange: 'Ω Thông mạch',
+                normalSpec: 'Thông về âm tổng hệ thống',
+                faultSpec: 'Cháy đầu giắc nguồn (lỗi hay gặp khi tiếp xúc lỏng)',
+                note: 'Kiểm tra chân giắc pin xem có bị đen cháy do lỏng chốt không.'
+              }
+            ]
+          },
+          {
+            id: 'ignition',
+            title: '2. Dây Sau ổ khóa / Kích nguồn ECU',
+            desc: 'Đánh thức MCU (IC), màn hình HMI và gửi tín hiệu kích mở BMS (trên xe pin LFP).',
+            wires: [
+              {
+                colorName: 'Cam / Đỏ sọc vàng (tùy đời xe)',
+                hex: '#f97316',
+                stripeHex: '#eab308',
+                function: 'Dương sau khóa (KL15 / Ignition)',
+                vomRange: 'V⎓ DC 200V',
+                normalSpec: 'Tắt khóa: 0V | Bật ON: bằng điện áp pin/bình',
+                faultSpec: '0V khi bật khóa (hỏng ổ khóa hoặc đứt cầu chì điều khiển)',
+                note: 'Kiểm tra cầu chì nhánh điều khiển nhỏ (10A–15A) nếu ổ khóa vẫn tốt.'
+              }
+            ]
+          },
+          {
+            id: 'three_phase',
+            title: '3. Cụm 3 Dây pha động cơ (Bosch / Inhub VinFast)',
+            desc: 'Động cơ chất lượng cao (Bosch trên Klara/Ludo hoặc Inhub VinFast), bọc ống cách nhiệt dày.',
+            wires: [
+              {
+                colorName: 'Vàng to (Pha U)',
+                hex: '#eab308',
+                function: 'Pha U động cơ',
+                vomRange: 'Ω 200Ω',
+                normalSpec: 'Thông đều 3 cặp (~0.2–0.8Ω), không chạm trục',
+                faultSpec: 'Đứt mạch (OL) hoặc chạm vỏ trục',
+                note: 'Giữ nguyên thứ tự U–V–W khi tháo lắp với IC zin.'
+              },
+              {
+                colorName: 'Xanh lá to (Pha V)',
+                hex: '#22c55e',
+                function: 'Pha V động cơ',
+                vomRange: 'Ω 200Ω',
+                normalSpec: 'Thông đều 3 cặp (~0.2–0.8Ω)',
+                faultSpec: 'Đứt mạch (OL) hoặc chạm vỏ trục',
+                note: 'Kiểm tra long-đền chống xoay trước khi tháo bánh sau!'
+              },
+              {
+                colorName: 'Xanh dương to (Pha W)',
+                hex: '#2563eb',
+                function: 'Pha W động cơ',
+                vomRange: 'Ω 200Ω',
+                normalSpec: 'Thông đều 3 cặp (~0.2–0.8Ω)',
+                faultSpec: 'Đứt mạch (OL) hoặc chạm vỏ trục',
+                note: 'Tuyệt đối không xoắn dây tay; dùng cốt bắt ốc chuẩn hãng.'
+              }
+            ]
+          },
+          {
+            id: 'hall_5',
+            title: '4. Cụm 5 Dây mắt Hall (Giắc kín nước 6 lỗ / dùng 5–6 dây)',
+            desc: 'Một số động cơ VinFast có thêm dây thứ 6 (Trắng) là cảm biến nhiệt độ mô-tơ.',
+            wires: [
+              {
+                colorName: 'Đỏ nhỏ',
+                hex: '#ef4444',
+                function: 'Nguồn +5V Hall',
+                vomRange: 'V⎓ DC 20V',
+                normalSpec: '4.8V – 5.0V chuẩn',
+                faultSpec: '0V hoặc sụt áp',
+                note: 'Không chọc kim làm rách gioăng chống nước IP67.'
+              },
+              {
+                colorName: 'Đen nhỏ',
+                hex: '#18181b',
+                function: 'Âm (GND) Hall',
+                vomRange: 'Ω Thông mạch',
+                normalSpec: 'Thông âm nguồn',
+                faultSpec: 'Đứt dây mát',
+                note: 'Điểm đo chuẩn cho 3 dây tín hiệu Hall.'
+              },
+              {
+                colorName: 'Vàng / Xanh lá / Xanh dương nhỏ',
+                hex: '#3b82f6',
+                stripeHex: '#22c55e',
+                function: '3 tín hiệu Hall pha U – V – W',
+                vomRange: 'V⎓ DC 20V',
+                normalSpec: 'Quay chậm bánh nhảy đều 0V ↔ ~4.8V',
+                faultSpec: 'Mất xung 1 dây → Báo lỗi động cơ / không chạy',
+                note: 'Nếu có thêm dây Trắng (cảm biến nhiệt NTC): đừng đấu nhầm vào dây pha Hall.'
+              }
+            ]
+          },
+          {
+            id: 'throttle_3',
+            title: '5. Cụm 3 Dây tay ga (Cảm biến Hall độ chính xác cao)',
+            desc: 'MCU VinFast kiểm tra dải áp tay ga rất chặt để chống vọt ga.',
+            wires: [
+              {
+                colorName: 'Đỏ (hoặc Hồng/Đỏ)',
+                hex: '#f43f5e',
+                function: 'Nguồn +5V tay ga',
+                vomRange: 'V⎓ DC 20V',
+                normalSpec: '4.8V – 5.0V',
+                faultSpec: '0V hoặc < 4.2V',
+                note: 'Đo tại giắc tay lái hoặc giắc cụm MCU.'
+              },
+              {
+                colorName: 'Đen (hoặc Nâu đen)',
+                hex: '#18181b',
+                function: 'Âm (GND) tay ga',
+                vomRange: 'Ω Thông mạch',
+                normalSpec: 'Thông âm nguồn',
+                faultSpec: 'Đứt dây âm → Báo lỗi tay ga ngay trên đồng hồ',
+                note: 'Kiểm tra đứt ngầm vùng bẻ cổ lái.'
+              },
+              {
+                colorName: 'Xanh lá (hoặc Trắng/Xám)',
+                hex: '#22c55e',
+                function: 'Tín hiệu tay ga về MCU',
+                vomRange: 'V⎓ DC 20V',
+                normalSpec: 'Thả: 0.8V–0.9V | Hết ga: 3.6V–4.2V',
+                faultSpec: 'Ngoài dải chuẩn (0V hoặc >4.5V) → Khóa ga báo lỗi',
+                note: 'Bật khóa mà lỡ tay vặn ga sẵn xe sẽ báo lỗi tạm -> Thả ga, tắt mở lại khóa.'
+              }
+            ]
+          },
+          {
+            id: 'brake_cutoff',
+            title: '6. Ngắt phanh, Nút P & Chân chống điện',
+            desc: 'VinFast bắt buộc gạt chân chống cạnh + bấm nút P (màn hình hiện READY) mới cho vặn ga.',
+            wires: [
+              {
+                colorName: 'Vàng sọc xanh / Nâu (Ngắt phanh 12V)',
+                hex: '#eab308',
+                stripeHex: '#22c55e',
+                function: 'Tín hiệu bóp phanh (+12V đèn hậu)',
+                vomRange: 'V⎓ DC 20V',
+                normalSpec: 'Thả phanh: 0V | Bóp phanh: +12V',
+                faultSpec: 'Kẹt +12V liên tục → Đèn phanh sáng suốt, không chạy',
+                note: 'Kiểm tra cả 2 công tắc phanh trái và phải.'
+              },
+              {
+                colorName: 'Xanh dương sọc trắng / Xám (Chân chống & Nút P)',
+                hex: '#3b82f6',
+                stripeHex: '#ffffff',
+                function: 'Tín hiệu chân chống cạnh & Nút P',
+                vomRange: 'V⎓ DC 20V / Thông mạch',
+                normalSpec: 'Gạt hết chân chống và bấm P → Taplo sáng READY',
+                faultSpec: 'Lỗi công tắc chống (hay dính bùn nước gầm xe) → Không vào READY',
+                note: 'Vệ sinh bùn đất ở công tắc chân chống cạnh trước khi thay mới.'
+              }
+            ]
+          },
+          {
+            id: 'self_learning',
+            title: '7. Lưu ý IC zin (CAN-bus) & Dây học lệnh IC đa năng',
+            desc: 'Khác biệt quan trọng giữa xe VinFast chạy ắc quy chì và xe dùng Pin LFP/Lithium.',
+            wires: [
+              {
+                colorName: 'Trắng đơn (CHỈ có khi độ IC đa năng trên xe ắc quy)',
+                hex: '#f1f5f9',
+                function: 'Học lệnh chiều quay (chỉ áp dụng xe VinFast chạy ắc quy chì đã độ IC đa năng)',
+                vomRange: 'Thao tác cắm / rút',
+                normalSpec: 'Đảo đúng chiều tiến → RÚT HẲN RA',
+                faultSpec: 'KHÔNG độ IC đa năng bừa bãi lên xe Pin LFP có CAN-bus!',
+                note: 'CẢNH BÁO: Xe Pin LFP (Evo200, Feliz S, Klara S 2022+) cần giao tiếp CAN-bus giữa Pin và MCU — nếu tháo bỏ IC zin không có bộ giải mã CAN thì Pin sẽ tự ngắt nguồn!'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'scooter_common',
+        name: 'Xe máy điện phổ thông',
+        subtitle: 'Xmen, Vespa, Dibao, 133S (4–5 bình 20Ah: 48V / 60V)',
+        systemVoltage: '48V (4 bình 20Ah) hoặc 60V (5 bình 20Ah) — IC 800W–1200W',
+        generalNote: 'Dòng xe phổ biến nhất tại xưởng: hay dùng ngắt phanh mức cao (+12V chung đèn hậu), có nút 3 tốc độ (1–2–3), nút số lùi (R) và bộ chống trộm 5 dây. Dễ thay IC đa năng nếu chọn đúng công suất.',
+        clusters: [
+          {
+            id: 'main_power',
+            title: '1. Cụm Nguồn chính (48V / 60V — Cốt vòng bắt ốc)',
+            desc: 'Dây đồng to 4mm² từ 4–5 bình 20Ah qua CB tổng 40A–63A xuống IC.',
+            wires: [
+              {
+                colorName: 'Đỏ to',
+                hex: '#dc2626',
+                function: 'Dương nguồn tổng (+48V / +60V)',
+                vomRange: 'V⎓ DC 200V',
+                normalSpec: '48V: 46–54V | 60V: 58–67V',
+                faultSpec: '0V hoặc sụt dưới 42V (48V) / 52V (60V) khi tải',
+                note: 'Rất hay bị nóng chảy ở đầu CB tổng nếu ốc siết lỏng.'
+              },
+              {
+                colorName: 'Đen to',
+                hex: '#18181b',
+                function: 'Âm nguồn tổng (GND)',
+                vomRange: 'Ω Thông mạch',
+                normalSpec: 'Thông mạch trực tiếp về cực (−) bộ bình',
+                faultSpec: 'Lỏng cốt gây sụt áp giả trên toàn xe',
+                note: 'Nơi kẹp que Đen chuẩn khi đo tất cả các dây còn lại.'
+              }
+            ]
+          },
+          {
+            id: 'ignition',
+            title: '2. Dây Sau ổ khóa (Khóa cơ + Chống trộm remote)',
+            desc: 'Đi từ ổ khóa cơ (hoặc từ bộ chống trộm khi bấm mở khóa không cần chìa) về IC.',
+            wires: [
+              {
+                colorName: 'Cam / Đỏ nhỏ',
+                hex: '#f97316',
+                function: 'Dương sau khóa (+48V / +60V)',
+                vomRange: 'V⎓ DC 200V',
+                normalSpec: 'Tắt khóa: 0V | Bật ON: đủ áp bình',
+                faultSpec: '0V khi bật ON (hỏng ổ khóa cơ hoặc đứt cổ phốt)',
+                note: 'Nếu mở bằng remote được nhưng chìa cơ không lên → Hỏng ổ khóa cơ.'
+              }
+            ]
+          },
+          {
+            id: 'three_phase',
+            title: '3. Cụm 3 Dây pha động cơ (Hộp chia sứ 3 ốc)',
+            desc: 'Chịu dòng cao 35A–50A (động cơ 800W–1200W), rất dễ mô-ve nếu không bấm cốt chuẩn.',
+            wires: [
+              {
+                colorName: 'Vàng to',
+                hex: '#eab308',
+                function: 'Pha A động cơ',
+                vomRange: 'Ω 200Ω',
+                normalSpec: 'Thông đều 2 pha còn lại (~0.3–1.0Ω), không chạm vỏ',
+                faultSpec: 'Đứt pha (OL) hoặc chảy đen đầu cốt hộp chia',
+                note: 'Luôn dùng hộp chia sứ/nhựa chịu nhiệt có ốc siết chặt.'
+              },
+              {
+                colorName: 'Xanh lá to',
+                hex: '#22c55e',
+                function: 'Pha B động cơ',
+                vomRange: 'Ω 200Ω',
+                normalSpec: 'Thông đều 2 pha còn lại (~0.3–1.0Ω)',
+                faultSpec: 'Chập thẳng với nguồn IC (0Ω) → Chết MOSFET IC',
+                note: 'Rút rời 3 dây pha khỏi hộp chia để kiểm tra bánh khựng.'
+              },
+              {
+                colorName: 'Xanh dương to',
+                hex: '#2563eb',
+                function: 'Pha C động cơ',
+                vomRange: 'Ω 200Ω',
+                normalSpec: 'Thông đều 2 pha còn lại (~0.3–1.0Ω)',
+                faultSpec: 'Đứt ngay cổ trục bánh sau do thiếu long-đền chống xoay',
+                note: 'Cắt bỏ đoạn đồng cháy xỉn trước khi bấm đầu cốt mới.'
+              }
+            ]
+          },
+          {
+            id: 'hall_5',
+            title: '4. Cụm 5 Dây mắt Hall (Giắc nhựa 5 hoặc 6 lỗ)',
+            desc: 'Cấp tín hiệu đồng bộ cho động cơ 800W–1200W đề-pa khỏe không kêu rào.',
+            wires: [
+              {
+                colorName: 'Đỏ nhỏ & Đen nhỏ',
+                hex: '#ef4444',
+                stripeHex: '#18181b',
+                function: 'Nguồn nuôi +5V và Âm (GND) mắt Hall',
+                vomRange: 'V⎓ DC 20V',
+                normalSpec: '4.3V – 5.0V ổn định',
+                faultSpec: '0V hoặc tụt < 3.5V (chập Hall kéo mất 5V)',
+                note: 'Dùng chung mạch 5V với tay ga.'
+              },
+              {
+                colorName: 'Vàng / Xanh lá / Xanh dương nhỏ',
+                hex: '#eab308',
+                stripeHex: '#3b82f6',
+                function: '3 dây tín hiệu Hall pha A – B – C',
+                vomRange: 'V⎓ DC 20V',
+                normalSpec: 'Quay chậm bánh sau cả 3 dây nhảy đều 0V ↔ ~4.8V',
+                faultSpec: 'Có dây đứng im 0V hoặc 5V mãi → Giật cục kêu gừ',
+                note: 'Thay IC đa năng nếu Hall chết tạm vẫn chạy được nhưng nên thay Hall cho êm.'
+              }
+            ]
+          },
+          {
+            id: 'throttle_3',
+            title: '5. Cụm 3 Dây tay ga (kèm bó dây 3 tốc độ & số lùi)',
+            desc: 'Giắc tay ga chuẩn 3 dây; cùm phải thường đi kèm dây 3 tốc độ (1–2–3) và nút số lùi (R).',
+            wires: [
+              {
+                colorName: 'Đỏ (+5V) & Đen (GND)',
+                hex: '#ef4444',
+                stripeHex: '#18181b',
+                function: 'Nguồn nuôi cảm biến tay ga',
+                vomRange: 'V⎓ DC 20V',
+                normalSpec: '4.3V – 5.0V',
+                faultSpec: 'Đứt dây Đen làm áp tín hiệu vọt ~4.5V → Xe tự chạy!',
+                note: 'Kiểm tra đứt dây Đen đầu tiên khi gặp xe tự quay bánh.'
+              },
+              {
+                colorName: 'Xanh lá (Tín hiệu tay ga)',
+                hex: '#22c55e',
+                function: 'Tín hiệu ga 0.8V → 4.2V về IC',
+                vomRange: 'V⎓ DC 20V',
+                normalSpec: 'Thả: 0.8V–1.0V | Hết ga: 3.6V–4.2V (tăng mượt)',
+                faultSpec: 'Đứng im 0V hoặc nhảy đứt quãng khi vặn',
+                note: 'Thử cắm tay ga sống dự phòng trực tiếp vào IC để chốt nhanh.'
+              }
+            ]
+          },
+          {
+            id: 'brake_speed_reverse',
+            title: '6. Ngắt phanh mức cao (+12V), 3 Tốc độ & Số lùi (R)',
+            desc: 'Xmen, Vespa, Dibao hầu hết dùng phanh dương +12V đi chung dây đèn phanh sau.',
+            wires: [
+              {
+                colorName: 'Tím / Vàng sọc xanh (Ngắt phanh +12V)',
+                hex: '#a855f7',
+                stripeHex: '#eab308',
+                function: 'Tín hiệu ngắt phanh mức cao (+12V đèn hậu)',
+                vomRange: 'V⎓ DC 20V',
+                normalSpec: 'Thả phanh: 0V | Bóp phanh: +12V (đèn hậu sáng)',
+                faultSpec: 'Luôn có +12V (kẹt công tắc phanh) → Xe mất ga hoàn toàn',
+                note: 'Kiểm tra cả 2 công tắc tay phanh trái và phải.'
+              },
+              {
+                colorName: 'Xám / Xanh dương / Nâu (3 tốc độ & Số lùi R)',
+                hex: '#6b7280',
+                stripeHex: '#3b82f6',
+                function: 'Kích mức thấp (nối xuống Âm GND) để đổi tốc độ 1–2–3 hoặc chạy lùi',
+                vomRange: 'Ω Thông mạch (khi tắt khóa)',
+                normalSpec: 'Gạt công tắc thông mạch về dây Đen (GND)',
+                faultSpec: 'Công tắc ô-xy hóa không thông → Không chuyển tốc độ / không lùi',
+                note: 'Dựng chân chống giữa khi thử số lùi và tốc độ cao.'
+              }
+            ]
+          },
+          {
+            id: 'self_learning_alarm',
+            title: '7. Dây học lệnh IC đa năng & Giắc chống trộm (2 + 3 dây)',
+            desc: 'Cặp dây học lệnh trên IC thay thế và 2 giắc chống trộm rời cực hay gặp trên Xmen/Vespa.',
+            wires: [
+              {
+                colorName: 'Trắng đơn (Học lệnh IC đa năng)',
+                hex: '#f1f5f9',
+                function: 'Đảo chiều quay và học góc pha khi thay IC đa năng',
+                vomRange: 'Thao tác cắm / rút',
+                normalSpec: 'Quay đúng chiều tiến 3–5 giây → BẮT BUỘC RÚT HẲN RA',
+                faultSpec: 'Quên rút → Tự quay bánh gây tai nạn',
+                note: 'Quấn băng keo riêng từng đầu sau khi rút.'
+              },
+              {
+                colorName: 'Giắc chống trộm (Đỏ/Đen nguồn + Cam/Xanh/Xám tín hiệu)',
+                hex: '#f97316',
+                stripeHex: '#6b7280',
+                function: 'Khóa bánh, báo động rung và mở khóa không chìa',
+                vomRange: 'Rút giắc loại trừ',
+                normalSpec: 'Rút hẳn giắc ra khỏi IC xe vẫn chạy bằng chìa cơ bình thường',
+                faultSpec: 'Chống trộm ẩm nước tự khóa cứng bánh hoặc hú còi liên tục',
+                note: 'Cách xử lý nhanh nhất khi lỗi chống trộm: rút 2 giắc bộ chống trộm.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'lithium_bms',
+        name: 'Pin Lithium / LFP (BMS)',
+        subtitle: 'Khối Pin Lithium-ion (3.7V/cell) & LFP (3.2V/cell) có mạch bảo vệ BMS',
+        systemVoltage: '48V (13S Li-ion / 15–16S LFP) | 60V (16–17S Li-ion / 20S LFP) | 72V (20S Li-ion / 24S LFP)',
+        generalNote: 'AN TOÀN SỐ 1: Pin Lithium/LFP xả dòng tức thời hàng trăm Ampe! TUYỆT ĐỐI không chạm chập cực, không dùng sạc ắc quy chì, và hiểu rõ vai trò mạch BMS trước khi kết luận hỏng pin.',
+        clusters: [
+          {
+            id: 'bms_main_discharge',
+            title: '1. Cực Xả chính (B+ / P−) ra xe (Giắc Anderson / XT90 / Chống nước)',
+            desc: 'Dương tổng (B+) đi trực tiếp từ đầu dương chuỗi cell; Âm tổng (P−) đi QUA mạch bảo vệ BMS.',
+            wires: [
+              {
+                colorName: 'Đỏ to (B+ Dương tổng khối pin)',
+                hex: '#dc2626',
+                function: 'Cực Dương xả chính cấp ra CB/xe',
+                vomRange: 'V⎓ DC 200V',
+                normalSpec: '48V: 44–54.6V | 60V: 55–67.2V | LFP 60V: 56–73V',
+                faultSpec: 'Đo giữa B+ và P− ra 0V hoặc áp ảo rất thấp → BMS đang NGẮT BẢO VỆ!',
+                note: 'B+ nối thẳng cực dương chuỗi cell nên luôn có điện áp cao — CẤM chạm vỏ sắt!'
+              },
+              {
+                colorName: 'Đen / Xanh dương to (P− Âm xả sau BMS)',
+                hex: '#18181b',
+                stripeHex: '#2563eb',
+                function: 'Cực Âm tổng đã qua dàn MOSFET ngắt bảo vệ của BMS',
+                vomRange: 'V⎓ DC 200V',
+                normalSpec: 'Áp (B+ tới P−) bằng đúng áp (B+ tới B−) khi BMS đang mở bình thường',
+                faultSpec: 'Áp (B+ tới B−) vẫn đủ 52V nhưng (B+ tới P−) = 0V → Mạch BMS đang khóa ngõ ra!',
+                note: 'Phép so sánh B− (trước BMS) và P− (sau BMS) giúp tách bạch ngay chết cell hay khóa BMS.'
+              }
+            ]
+          },
+          {
+            id: 'bms_charge_port',
+            title: '2. Đường Sạc Pin (Cổng chung P− hoặc Cổng riêng C−)',
+            desc: 'BMS cổng chung dùng chung dây P− cho sạc & xả; BMS cổng riêng có dây C− riêng (nhỏ hơn) cho đường sạc.',
+            wires: [
+              {
+                colorName: 'Đỏ sạc (+) & Đen/Vàng (C− Âm sạc BMS)',
+                hex: '#ef4444',
+                stripeHex: '#eab308',
+                function: 'Đường nhận dòng nạp từ Sạc Lithium / LFP chuyên dụng',
+                vomRange: 'V⎓ DC 200V',
+                normalSpec: 'Sạc đúng chuẩn điện áp ngắt: Li-ion 48V(13S)=54.6V | 60V(16S)=67.2V | LFP 20S=73V',
+                faultSpec: 'Cắm nhầm sạc ắc quy chì (áp đẩy cao/khử sunfat) → Hỏng BMS, phồng nổ cell!',
+                note: 'Luôn đọc đúng nhãn điện áp sạc (vd 54.6V / 67.2V / 73V) in trên vỏ pin và cục sạc.'
+              }
+            ]
+          },
+          {
+            id: 'bms_balance_wires',
+            title: '3. Bó dây cân bằng cell (Giắc trắng nhỏ B0 → Bn)',
+            desc: 'Gồm 1 dây Đen (B0) nối cực âm đầu tiên và lần lượt các dây Đỏ/Trắng (B1, B2... Bn) nối vào từng mối nối giữa các chuỗi cell để BMS đo áp từng hàng.',
+            wires: [
+              {
+                colorName: 'Đen (B0) + Bó dây Đỏ/Trắng (B1 → Bn)',
+                hex: '#f8fafc',
+                stripeHex: '#ef4444',
+                function: 'Đo giám sát điện áp từng chuỗi cell & cân bằng áp giữa các hàng pin',
+                vomRange: 'V⎓ DC 20V (Đo từng cặp chân kề nhau)',
+                normalSpec: 'Li-ion: mỗi chuỗi 3.5V–4.2V | LFP: mỗi chuỗi 3.0V–3.65V (chênh giữa các chuỗi < 0.05V)',
+                faultSpec: 'Có 1 chuỗi tụt < 2.5V hoặc lệch > 0.3V → BMS lập tức khóa sạc/xả bảo vệ!',
+                note: 'Khi thay BMS mới PHẢI rút giắc cân bằng ra trước, đo thứ tự tăng dần từ B0→Bn đúng rồi mới cắm vào bo BMS!'
+              }
+            ]
+          },
+          {
+            id: 'bms_ntc_temp',
+            title: '4. Dây cảm biến nhiệt độ (NTC — thường 2 dây Đen mảnh)',
+            desc: 'Đầu dò nhiệt dán trực tiếp lên thân khối cell giúp BMS tự cắt khi pin quá nóng (>60°C).',
+            wires: [
+              {
+                colorName: 'Cặp dây Đen mảnh có đầu cảm biến giọt nước',
+                hex: '#334155',
+                function: 'Báo nhiệt độ khối pin về mạch BMS',
+                vomRange: 'Ω 20kΩ (thường NTC 10kΩ ở 25°C)',
+                normalSpec: 'Ở nhiệt độ phòng (~25°C) đo được khoảng 8kΩ – 12kΩ',
+                faultSpec: 'Đứt dây (OL) hoặc chập (0Ω) → BMS báo lỗi quá nhiệt và khóa pin không cho chạy/sạc',
+                note: 'Kiểm tra kỹ đầu cảm biến NTC nếu pin nguội lạnh mà BMS vẫn báo lỗi nhiệt độ.'
+              }
+            ]
+          },
+          {
+            id: 'bms_can_wake',
+            title: '5. Giắc giao tiếp CAN / RS485 & Dây kích mở nguồn (VinFast / Pin thông minh)',
+            desc: 'Truyền % pin chính xác lên màn hình và nhận lệnh mở nguồn từ ổ khóa/MCU.',
+            wires: [
+              {
+                colorName: 'Xanh dương / Trắng (Cặp dây xoắn CAN-H / CAN-L)',
+                hex: '#3b82f6',
+                stripeHex: '#ffffff',
+                function: 'Giao tiếp dữ liệu giữa Pin (BMS) – IC (MCU) – Đồng hồ (HMI)',
+                vomRange: 'V⎓ DC 20V / Kiểm tra giắc sạch khô',
+                normalSpec: 'Chân giắc sạch không ô-xy hóa; điện áp trung bình ~2.0V–3.0V khi bật khóa',
+                faultSpec: 'Lỏng/ẩm chân CAN → Xe báo lỗi ECU/Pin, không báo % pin hoặc khóa ga không chạy',
+                note: 'Không cắt nối tùy tiện cặp dây xoắn CAN; vệ sinh chân giắc bằng xịt mạch chuyên dụng.'
+              }
+            ]
+          },
+          {
+            id: 'bms_chemistry',
+            title: '6. Phân biệt nhanh 2 hệ Pin phổ biến (Li-ion 3.7V vs LFP 3.2V)',
+            desc: 'Sai hệ pin sẽ dẫn đến chọn sai sạc và sai mạch BMS bảo vệ.',
+            wires: [
+              {
+                colorName: 'Hệ Li-ion / NMC (Danh định 3.7V • Đầy 4.2V • Cắt 2.8V)',
+                hex: '#f59e0b',
+                function: 'Nhẹ, gọn (hay gặp trên pin độ, xe đạp điện pin rời, Klara đời đầu)',
+                vomRange: 'V⎓ DC 200V',
+                normalSpec: '48V (13S): đầy 54.6V | 60V (16S): đầy 67.2V',
+                faultSpec: 'Quá áp >4.25V/cell cực dễ gây phồng cháy nổ!',
+                note: 'Bắt buộc dùng đúng mạch BMS hệ 3.7V và sạc đúng số S.'
+              },
+              {
+                colorName: 'Hệ LFP / LiFePO4 (Danh định 3.2V • Đầy 3.65V • Cắt 2.5V)',
+                hex: '#10b981',
+                function: 'Siêu bền & an toàn cháy nổ cao (VinFast Evo200, Feliz S, Klara S 2022+)',
+                vomRange: 'V⎓ DC 200V',
+                normalSpec: '48V (15–16S): đầy ~54.8–58.4V | 60–64V (20S): đầy 73.0V',
+                faultSpec: 'Không dùng chung BMS hay cục sạc của hệ Li-ion 3.7V!',
+                note: 'Độ bền 2000+ chu kỳ sạc nhưng rất nhạy với lệch áp nếu không có cân bằng chủ động.'
+              }
+            ]
+          },
+          {
+            id: 'bms_safety_rules',
+            title: '7. Quy tắc an toàn bắt buộc khi thao tác Pin Lithium tại xưởng',
+            desc: '4 nguyên tắc bảo vệ bản thân và cửa hàng khỏi sự cố cháy nổ pin.',
+            wires: [
+              {
+                colorName: 'Cảnh báo Đỏ — Không chạm chập / Không câu tắt BMS',
+                hex: '#ef4444',
+                function: 'Phòng chống tia lửa dòng cao & cháy nổ nhiệt (Thermal Runaway)',
+                vomRange: 'Kiểm tra an toàn trước khi đụng tay',
+                normalSpec: 'Bàn thao tác khô ráo, dụng cụ bọc cách điện, để xa máy hàn/máy mài',
+                faultSpec: 'Chập cực bằng cờ-lê, chọc vật nhọn vào cell, hoặc cắm sạc ắc quy chì',
+                note: 'Nếu phát hiện khối pin phồng to, nóng rát hoặc có mùi ngọt/khét lạ: lập tức ngắt sạc và đưa ra khu vực thông thoáng, cách ly vật dễ cháy!'
+              }
+            ]
+          }
+        ]
+      }
+    ],
+
+    // =========================================================================
+    // BẢNG TRA NHANH 1: THÔNG SỐ ẮC QUY & BỘ SẠC CHUẨN (48V / 60V / 72V)
+    // =========================================================================
+    batteryChargerSpecs: [
+      {
+        type: '48V – 12Ah',
+        vehicles: 'Xe đạp điện (Asama, Nijia, Hitasa, Martin 107)',
+        batteryCount: '4 bình (12V-12Ah)',
+        fullVoltage: '52.8V – 54.4V',
+        cutoffVoltage: '~42.0V',
+        chargerOutput: '55.5V – 59.0V (1.8A–2A)'
+      },
+      {
+        type: '48V – 20Ah',
+        vehicles: 'Xe đạp điện lớn (133S, Giant, M133)',
+        batteryCount: '4 bình (12V-20Ah)',
+        fullVoltage: '52.8V – 54.4V',
+        cutoffVoltage: '~42.0V',
+        chargerOutput: '55.5V – 59.2V (2.5A–3A)'
+      },
+      {
+        type: '60V – 20Ah',
+        vehicles: 'Xe máy điện (Xmen, Vespa, Dibao, YADEA 5 bình, Klara ắc quy)',
+        batteryCount: '5 bình (12V-20Ah)',
+        fullVoltage: '66.0V – 68.0V',
+        cutoffVoltage: '~52.5V',
+        chargerOutput: '69.5V – 73.8V (2.5A–3A)'
+      },
+      {
+        type: '72V – 20Ah',
+        vehicles: 'Xe máy điện công suất lớn (YADEA 6 bình, Xmen độ 72V)',
+        batteryCount: '6 bình (12V-20Ah)',
+        fullVoltage: '79.2V – 81.6V',
+        cutoffVoltage: '~63.0V',
+        chargerOutput: '83.5V – 88.5V (2.5A–3A)'
+      }
+    ],
+
+    // =========================================================================
+    // BẢNG TRA NHANH 2: MÃ LỖI, BIỂU TƯỢNG ĐỒNG HỒ & SỐ NHÁY ĐÈN IC
+    // =========================================================================
+    dashboardErrorCodes: [
+      {
+        symbol: 'P',
+        name: 'Chữ P (Parking) trên đồng hồ',
+        appliesTo: 'YADEA, VinFast, xe máy điện đời mới',
+        meaning: 'Chế độ khóa ga an toàn khi đỗ xe (KHÔNG phải hỏng xe!).',
+        firstCheck: 'Gạt hết chân chống cạnh lên + bấm nút P (hoặc bóp thả tay phanh 1 lần) cho hiện READY.'
+      },
+      {
+        symbol: 'TAY GA',
+        name: 'Biểu tượng Hình Tay ga',
+        appliesTo: 'YADEA, VinFast, đồng hồ điện tử',
+        meaning: 'Tín hiệu tay ga bất thường (thả ga >1.2V, đứt dây Đen/Đỏ tay ga, hoặc đang vặn ga lúc bật khóa).',
+        firstCheck: 'Thả hẳn tay ga rồi tắt mở lại khóa; đo VOM DC 20V giắc 3 dây tay ga (0.8V → 4.2V).'
+      },
+      {
+        symbol: 'M / ĐỘNG CƠ',
+        name: 'Chữ M hoặc Hình Mô-tơ / Động cơ',
+        appliesTo: 'YADEA, VinFast, đồng hồ điện tử',
+        meaning: 'Lỗi cảm biến Mắt Hall trong bánh sau hoặc nước mưa làm ẩm giắc 5 dây Hall dưới gầm.',
+        firstCheck: 'Rút xì khô giắc 5 dây Hall trước; đo DC 20V quay chậm bánh xem cả 3 dây Vàng/Lá/Dương có nhảy 0V↔4.8V không.'
+      },
+      {
+        symbol: 'CỜ LÊ / ECU',
+        name: 'Hình Cờ lê, Chữ ECU hoặc Biểu tượng IC',
+        appliesTo: 'YADEA, VinFast, xe dùng IC giao tiếp',
+        meaning: 'Lỗi IC điều tốc (MCU), mất tín hiệu dây truyền đồng hồ (SIF/CAN), hoặc chập MOSFET.',
+        firstCheck: 'Tắt CB 20 giây reset, kiểm tra vệ sinh giắc SIF/CAN, rút 3 dây pha kiểm tra chập IC.'
+      },
+      {
+        symbol: 'BÌNH NHÁY',
+        name: 'Biểu tượng Bình ắc quy / Pin nhấp nháy đỏ',
+        appliesTo: 'Mọi xe đồng hồ điện tử',
+        meaning: 'Điện áp bộ bình/pin tụt chạm ngưỡng cắt thấp (42V/52.5V/63V) hoặc pin quá nóng/BMS cảnh báo.',
+        firstCheck: 'Đo tải bộ bình (DC 200V) xem có bình chai sụt áp hay cọc bình lỏng mô-ve không.'
+      },
+      {
+        symbol: 'ĐÈN IC NHÁY',
+        name: 'Số lần nháy đèn LED đỏ trên thân IC (tùy dòng IC phổ thông / YADEA)',
+        appliesTo: 'IC có đèn LED báo lỗi',
+        meaning: '1 nháy: Quá dòng/chập pha • 2 nháy: Quá áp/thấp áp bình • 3 nháy: Lỗi mắt Hall động cơ • 4 nháy: Lỗi tay ga • 5 nháy: Kẹt ngắt phanh hoặc lỗi MOSFET IC.',
+        firstCheck: 'Đếm số nhịp nháy lặp lại giữa các khoảng nghỉ dài để khoanh vùng đo thẳng vào cụm lỗi tương ứng!'
+      }
+    ]
+  };
+})();

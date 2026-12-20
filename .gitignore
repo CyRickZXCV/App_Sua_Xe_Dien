@@ -1,0 +1,10 @@
+# Original uncompressed 5MB local source PNGs (optimized HD .jpg versions are deployed instead)
+assets/ebike1.png
+assets/acquy1.png
+assets/vom1.png
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

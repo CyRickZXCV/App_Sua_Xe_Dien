@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2306b6d4'/%3E%3Cstop offset='1' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M36 10L16 36h14l-2 18 20-26H34l2-18z' fill='%23fff'/%3E%3C/svg%3E">
+  <title>Sổ Tay Thợ Xe Điện — Hồng Sơn &amp; Xuân Nguyệt (V2.5)</title>
+
+  <!-- Vietnamese-optimized Google Font: Be Vietnam Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+
+  <!-- FOUC prevention: sync saved theme before first paint (defaults to Dark Mode) -->
+  <script>
+    (function () {
+      var theme = 'dark';
+      try {
+        var saved = window.localStorage.getItem('ev_app_theme');
+        if (saved === 'light' || saved === 'dark') theme = saved;
+      } catch (e) {}
+      var isDark = theme !== 'light';
+      document.documentElement.classList.toggle('dark', isDark);
+      var meta = document.querySelector('meta[name="color-scheme"]');
+      if (meta) meta.setAttribute('content', isDark ? 'dark' : 'light');
+    })();
+  </script>
+
+  <!-- Driver.js CSS CDN (Guided Onboarding Tour) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@latest/dist/driver.css">
+
+  <!-- Tailwind CSS CDN (No build step / Works directly via index.html) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif']
+          },
+          colors: {
+            cockpit: {
+              bg: '#0B1120',
+              surface: '#111C33',
+              elevated: '#182744',
+              border: '#1E3A5F',
+              muted: '#94A3B8'
+            },
+            vscode: {
+              bg: '#0B1120',
+              surface: '#111C33',
+              elevated: '#182744',
+              border: '#1E3A5F',
+              muted: '#94A3B8'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark light;
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    :root.dark {
+      color-scheme: dark;
+      background-color: #0B1120;
+    }
+    :root:not(.dark) {
+      color-scheme: light;
+      background-color: #F1F5F9;
+    }
+
+    body {
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .dark body {
+      background-color: #0B1120;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -15%, rgba(6, 182, 212, 0.14), transparent 60%),
+        radial-gradient(ellipse 60% 40% at 95% 10%, rgba(16, 185, 129, 0.08), transparent 55%);
+      background-attachment: fixed;
+    }
+
+    /* Native modal dialog scroll containment & backdrop */
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+    dialog::backdrop {
+      overflow: hidden;
+      overscroll-behavior: contain;
+      background-color: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(4px);
+    }
+
+    /* Driver.js Tour popover styling (EV Cockpit Dark & Light Mode + workshop touch sizes) */
+    .ev-driver-popover {
+      border-radius: 1rem !important;
+      padding: 1.15rem !important;
+      max-width: min(360px, calc(100vw - 2rem)) !important;
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+    }
+    .dark .ev-driver-popover {
+      background-color: #111C33 !important;
+      color: #f1f5f9 !important;
+      border: 1px solid rgba(34, 211, 238, 0.28) !important;
+      box-shadow: 0 24px 48px rgba(2, 6, 23, 0.75) !important;
+    }
+    .dark .ev-driver-popover .driver-popover-title {
+      color: #ffffff !important;
+    }
+    .dark .ev-driver-popover .driver-popover-description {
+      color: #cbd5e1 !important;
+    }
+    .dark .ev-driver-popover .driver-popover-progress-text {
+      color: #94a3b8 !important;
+    }
+    .dark .ev-driver-popover .driver-popover-arrow-side-left.driver-popover-arrow {
+      border-left-color: #111C33 !important;
+    }
+    .dark .ev-driver-popover .driver-popover-arrow-side-right.driver-popover-arrow {
+      border-right-color: #111C33 !important;
+    }
+    .dark .ev-driver-popover .driver-popover-arrow-side-top.driver-popover-arrow {
+      border-top-color: #111C33 !important;
+    }
+    .dark .ev-driver-popover .driver-popover-arrow-side-bottom.driver-popover-arrow {
+      border-bottom-color: #111C33 !important;
+    }
+    .ev-driver-popover .driver-popover-footer {
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    .ev-driver-popover .driver-popover-next-btn,
+    .ev-driver-popover .driver-popover-prev-btn {
+      min-height: 44px !important;
+      padding: 0.5rem 0.9rem !important;
+      border-radius: 0.75rem !important;
+      font-size: 0.85rem !important;
+      font-weight: 700 !important;
+      text-shadow: none !important;
+    }
+    .ev-driver-popover .driver-popover-next-btn {
+      background-color: #0284c7 !important;
+      color: #ffffff !important;
+      border: 1px solid #06b6d4 !important;
+    }
+    .dark .ev-driver-popover .driver-popover-prev-btn {
+      background-color: #182744 !important;
+      color: #e2e8f0 !important;
+      border: 1px solid rgba(34, 211, 238, 0.25) !important;
+    }
+    .ev-driver-popover .driver-popover-close-btn {
+      min-width: 36px;
+      min-height: 36px;
+      color: #94a3b8 !important;
+    }
+
+    /* Touch usability for workshop screens */
+    button, input, select, textarea, summary, label {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .safe-bottom-pad {
+      padding-bottom: calc(6.75rem + env(safe-area-inset-bottom, 0px));
+    }
+    .safe-nav-pad {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#F1F5F9] text-slate-900 dark:bg-[#0B1120] dark:text-slate-100 font-sans antialiased selection:bg-cyan-500/30">
+
+  <!-- Sticky Top Header (EV Cockpit Glass) -->
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-cyan-500/20 bg-white/90 dark:bg-[#0B1120]/85 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+      <div id="app-header-brand" class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-cyan-500/25" aria-hidden="true">
+          <i data-lucide="zap" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-lg font-extrabold text-slate-900 dark:text-white leading-tight truncate">Sổ Tay Thợ Xe Điện</h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-extrabold tracking-wide bg-cyan-100 text-cyan-900 dark:bg-cyan-500/15 dark:text-cyan-300 border border-cyan-300/70 dark:border-cyan-500/30">V2.5</span>
+          </div>
+          <p class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 truncate">Hồng Sơn • Xuân Nguyệt • EV Cockpit V2.5</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div id="onboarding-tour-slot"></div>
+        <div id="ai-assistant-slot"></div>
+        <div id="theme-toggle-slot"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace Container (Wide Bento Canvas) -->
+  <main id="app-main" class="max-w-5xl mx-auto px-3 sm:px-5 pt-4 sm:pt-5 safe-bottom-pad">
+
+    <!-- TAB 1: BẮT BỆNH -->
+    <section id="panel-diagnoser" role="tabpanel" aria-labelledby="tab-btn-diagnoser" data-tab-panel="diagnoser">
+      <div id="diagnoser-container"></div>
+    </section>
+
+    <!-- TAB 2: SƠ ĐỒ DÂY -->
+    <section id="panel-wiring" role="tabpanel" aria-labelledby="tab-btn-wiring" data-tab-panel="wiring" hidden>
+      <div id="wiring-container"></div>
+    </section>
+
+    <!-- TAB 3: HỌC & LUYỆN (2 Sub-tabs: Bài học & Thử tay nghề Quiz) -->
+    <section id="panel-learn" role="tabpanel" aria-labelledby="tab-btn-learn" data-tab-panel="learn" hidden>
+      <div class="space-y-4">
+        <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-slate-200/80 dark:bg-[#111C33]/90 dark:backdrop-blur-md border border-slate-200/80 dark:border-cyan-500/20 shadow-sm" role="tablist" aria-label="Chế độ Học và Luyện">
+          <button type="button" id="subtab-btn-lessons" role="tab" aria-selected="true" aria-controls="subpanel-lessons" data-subtab="lessons"
+            class="min-h-[48px] px-3 rounded-xl font-extrabold text-sm flex items-center justify-center gap-1.5 transition-colors bg-white dark:bg-gradient-to-r dark:from-cyan-600 dark:to-sky-600 text-sky-700 dark:text-white shadow-sm">
+            <i data-lucide="graduation-cap" aria-hidden="true" class="w-4 h-4 shrink-0"></i>
+            <span>Bài học (<span id="lessons-count-badge">10</span>)</span>
+          </button>
+          <button type="button" id="subtab-btn-quiz" role="tab" aria-selected="false" aria-controls="subpanel-quiz" data-subtab="quiz"
+            class="min-h-[48px] px-3 rounded-xl font-extrabold text-sm flex items-center justify-center gap-1.5 transition-colors text-slate-700 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-[#182744]">
+            <i data-lucide="award" aria-hidden="true" class="w-4 h-4 shrink-0"></i>
+            <span>Thử tay nghề (Quiz)</span>
+          </button>
+        </div>
+
+        <div id="subpanel-lessons" role="tabpanel" aria-labelledby="subtab-btn-lessons">
+          <div id="learning-container"></div>
+        </div>
+        <div id="subpanel-quiz" role="tabpanel" aria-labelledby="subtab-btn-quiz" hidden>
+          <div id="quiz-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: NHẬT KÝ -->
+    <section id="panel-caselog" role="tabpanel" aria-labelledby="tab-btn-caselog" data-tab-panel="caselog" hidden>
+      <div id="caselog-container"></div>
+    </section>
+
+    <!-- Accessible Live Announcer -->
+    <div id="app-live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  </main>
+
+  <!-- Floating Dock 4-Tab Bottom Navigation Bar -->
+  <nav aria-label="Điều hướng chính" class="fixed bottom-0 inset-x-0 z-30 pointer-events-none px-3 safe-nav-pad">
+    <div class="pointer-events-auto max-w-md mx-auto mb-3 rounded-2xl border border-slate-200/90 dark:border-cyan-500/25 bg-white/92 dark:bg-[#111C33]/92 backdrop-blur-xl shadow-xl shadow-slate-900/10 dark:shadow-black/50 p-1.5">
+      <div class="grid grid-cols-4 gap-1" role="tablist" aria-label="4 mục chính của ứng dụng">
+        <button type="button" id="tab-btn-diagnoser" role="tab" aria-selected="true" aria-controls="panel-diagnoser" data-tab="diagnoser"
+          class="relative min-h-[56px] rounded-xl px-1 py-1.5 flex flex-col items-center justify-center gap-0.5 text-xs font-bold transition-all text-sky-700 dark:text-cyan-300 bg-sky-50/90 dark:bg-cyan-500/15">
+          <i data-lucide="wrench" aria-hidden="true" class="w-5 h-5"></i>
+          <span class="leading-tight">Bắt bệnh</span>
+          <span data-tab-indicator class="w-7 h-1 rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 shadow-[0_0_8px_rgba(34,211,238,0.85)] mt-0.5" aria-hidden="true"></span>
+        </button>
+
+        <button type="button" id="tab-btn-wiring" role="tab" aria-selected="false" aria-controls="panel-wiring" data-tab="wiring"
+          class="relative min-h-[56px] rounded-xl px-1 py-1.5 flex flex-col items-center justify-center gap-0.5 text-xs font-bold transition-all text-slate-600 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-[#182744]/80">
+          <i data-lucide="git-branch" aria-hidden="true" class="w-5 h-5"></i>
+          <span class="leading-tight">Sơ đồ dây</span>
+          <span data-tab-indicator class="hidden w-7 h-1 rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 shadow-[0_0_8px_rgba(34,211,238,0.85)] mt-0.5" aria-hidden="true"></span>
+        </button>
+
+        <button type="button" id="tab-btn-learn" role="tab" aria-selected="false" aria-controls="panel-learn" data-tab="learn"
+          class="relative min-h-[56px] rounded-xl px-1 py-1.5 flex flex-col items-center justify-center gap-0.5 text-xs font-bold transition-all text-slate-600 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-[#182744]/80">
+          <i data-lucide="book-open" aria-hidden="true" class="w-5 h-5"></i>
+          <span class="leading-tight">Học &amp; Luyện</span>
+          <span data-tab-indicator class="hidden w-7 h-1 rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 shadow-[0_0_8px_rgba(34,211,238,0.85)] mt-0.5" aria-hidden="true"></span>
+        </button>
+
+        <button type="button" id="tab-btn-caselog" role="tab" aria-selected="false" aria-controls="panel-caselog" data-tab="caselog"
+          class="relative min-h-[56px] rounded-xl px-1 py-1.5 flex flex-col items-center justify-center gap-0.5 text-xs font-bold transition-all text-slate-600 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-[#182744]/80">
+          <i data-lucide="clipboard-list" aria-hidden="true" class="w-5 h-5"></i>
+          <span class="leading-tight">Nhật ký</span>
+          <span data-tab-indicator class="hidden w-7 h-1 rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 shadow-[0_0_8px_rgba(34,211,238,0.85)] mt-0.5" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- External Lightweight CDN Libraries (IIFE/UMD global builds, zero CORS issues) -->
+  <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/driver.js@latest/dist/driver.js.iife.js"></script>
+
+  <!-- 1. Namespace & Core Utilities -->
+  <script>
+    (function () {
+      'use strict';
+
+      window.App = window.App || {};
+      window.App.Data = window.App.Data || {};
+      window.App.Modules = window.App.Modules || {};
+      window.App.Utils = {
+        escapeHtml: function (value) {
+          return String(value == null ? '' : value)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        },
+        announce: function (message) {
+          var region = document.getElementById('app-live-announcer');
+          if (!region) return;
+          region.textContent = '';
+          window.setTimeout(function () {
+            region.textContent = String(message || '');
+          }, 30);
+        },
+        refreshIcons: function () {
+          if (!window.lucide || typeof window.lucide.createIcons !== 'function') return;
+          try {
+            window.lucide.createIcons();
+          } catch (e) {}
+        },
+        enableDialogLightDismissFallback: function (dialog) {
+          if (!dialog || ('closedBy' in HTMLDialogElement.prototype)) return;
+          var isOutside = function (e) {
+            var r = dialog.getBoundingClientRect();
+            return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+          };
+          var pressedOutside = false;
+          dialog.addEventListener('pointerdown', function (e) {
+            pressedOutside = isOutside(e);
+          });
+          dialog.addEventListener('pointerup', function (e) {
+            if (pressedOutside && isOutside(e)) {
+              dialog.close();
+            }
+          });
+        },
+        openImageLightbox: function (src, caption) {
+          if (!src) return;
+          var lbId = 'ev-image-lightbox-dialog';
+          var dialog = document.getElementById(lbId);
+          if (!dialog) {
+            dialog = document.createElement('dialog');
+            dialog.id = lbId;
+            dialog.setAttribute('closedby', 'any');
+            dialog.setAttribute('aria-labelledby', 'ev-lightbox-caption');
+            dialog.className =
+              'w-[calc(100%-1.5rem)] max-w-4xl max-h-[92dvh] rounded-2xl p-0 border border-slate-200/80 dark:border-cyan-500/30 ' +
+              'bg-white dark:bg-[#0B1120] text-slate-900 dark:text-slate-100 shadow-2xl overflow-hidden';
+            dialog.innerHTML =
+              '<div class="flex flex-col max-h-[92dvh]">' +
+              '  <div class="px-4 py-3 border-b border-slate-200/80 dark:border-cyan-500/20 bg-white/95 dark:bg-[#111C33]/95 flex items-center justify-between gap-3">' +
+              '    <p id="ev-lightbox-caption" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate"></p>' +
+              '    <form method="dialog">' +
+              '      <button type="submit" value="close" aria-label="Đóng ảnh phóng to" ' +
+              '        class="min-h-[48px] min-w-[48px] px-3.5 rounded-xl border border-slate-300 dark:border-cyan-500/30 bg-slate-100 hover:bg-slate-200 dark:bg-[#182744] dark:hover:bg-[#1f3256] text-slate-800 dark:text-slate-100 font-bold text-sm flex items-center justify-center gap-1.5">' +
+              '        <i data-lucide="x" aria-hidden="true" class="w-4 h-4"></i><span>Đóng</span>' +
+              '      </button>' +
+              '    </form>' +
+              '  </div>' +
+              '  <div class="p-3 sm:p-5 overflow-auto flex-1 flex items-center justify-center bg-slate-100 dark:bg-[#060A14]">' +
+              '    <img id="ev-lightbox-img" src="" alt="" class="max-w-full max-h-[75dvh] w-auto h-auto object-contain rounded-xl shadow-lg">' +
+              '  </div>' +
+              '</div>';
+            document.body.appendChild(dialog);
+            window.App.Utils.enableDialogLightDismissFallback(dialog);
+            window.App.Utils.refreshIcons();
+          }
+          var imgEl = dialog.querySelector('#ev-lightbox-img');
+          var capEl = dialog.querySelector('#ev-lightbox-caption');
+          if (imgEl) {
+            imgEl.src = src;
+            imgEl.alt = caption || 'Hình minh họa phóng to';
+          }
+          if (capEl) {
+            capEl.textContent = caption || 'Hình minh họa 3D — Sổ Tay Thợ Xe Điện';
+          }
+          if (typeof dialog.showModal === 'function' && !dialog.open) {
+            dialog.showModal();
+          }
+        },
+        bindSafeImages: function (rootEl) {
+          var scope = rootEl || document;
+          var imgs = scope.querySelectorAll('img[data-safe-img="1"]');
+          for (var i = 0; i < imgs.length; i++) {
+            (function (img) {
+              if (img.dataset.safeBound === '1') return;
+              img.dataset.safeBound = '1';
+
+              var fallbackSrc = img.getAttribute('data-fallback-src') || '';
+              var hideSelector = img.getAttribute('data-hide-target') || '';
+              var zoomBtnSelector = img.getAttribute('data-zoom-btn') || '';
+
+              var reveal = function () {
+                if (hideSelector) {
+                  var target = img.closest(hideSelector);
+                  if (target) target.classList.remove('hidden');
+                }
+                img.classList.remove('hidden');
+                if (zoomBtnSelector) {
+                  var parentCard = img.closest('[data-img-card]') || img.parentElement;
+                  var zb = parentCard ? parentCard.querySelector(zoomBtnSelector) : null;
+                  if (zb) {
+                    zb.hidden = false;
+                    zb.classList.remove('hidden');
+                    zb.setAttribute('data-lightbox-src', img.getAttribute('src') || '');
+                  }
+                }
+                if (img.hasAttribute('data-lightbox-src')) {
+                  img.setAttribute('data-lightbox-src', img.getAttribute('src') || '');
+                }
+              };
+
+              var handleFail = function () {
+                if (fallbackSrc && img.dataset.fallbackTried !== '1') {
+                  img.dataset.fallbackTried = '1';
+                  img.setAttribute('src', fallbackSrc);
+                  return;
+                }
+                if (hideSelector) {
+                  var hideTarget = img.closest(hideSelector);
+                  if (hideTarget) {
+                    hideTarget.hidden = true;
+                    hideTarget.classList.add('hidden');
+                  }
+                } else {
+                  img.hidden = true;
+                  img.classList.add('hidden');
+                }
+                if (zoomBtnSelector) {
+                  var pCard = img.closest('[data-img-card]') || img.parentElement;
+                  var zb2 = pCard ? pCard.querySelector(zoomBtnSelector) : null;
+                  if (zb2) {
+                    zb2.hidden = true;
+                    zb2.classList.add('hidden');
+                  }
+                }
+              };
+
+              img.addEventListener('load', function () {
+                if (img.naturalWidth > 0) reveal();
+                else handleFail();
+              });
+              img.addEventListener('error', handleFail);
+
+              if (img.complete) {
+                if (img.naturalWidth > 0) reveal();
+                else handleFail();
+              }
+            })(imgs[i]);
+          }
+        }
+      };
+
+      document.addEventListener('click', function (e) {
+        var trigger = e.target && e.target.closest ? e.target.closest('[data-lightbox-src]') : null;
+        if (!trigger) return;
+        var src = trigger.getAttribute('data-lightbox-src');
+        var caption = trigger.getAttribute('data-lightbox-caption') || trigger.getAttribute('alt') || '';
+        if (src && window.App.Utils && typeof window.App.Utils.openImageLightbox === 'function') {
+          window.App.Utils.openImageLightbox(src, caption);
+        }
+      });
+    })();
+  </script>
+
+  <!-- 2. Data Layer (6 separate pure JS files attaching to window.App.Data) -->
+  <script src="data/decision_tree.js"></script>
+  <script src="data/common_issues.js"></script>
+  <script src="data/wiring_data.js"></script>
+  <script src="data/lessons.js"></script>
+  <script src="data/quiz_data.js"></script>
+  <script src="data/glossary.js"></script>
+
+  <!-- 3. Feature Modules (9 separate pure JS files attaching to window.App.Modules) -->
+  <script src="modules/theme.js"></script>
+  <script src="modules/ai_assistant.js"></script>
+  <script src="modules/visuals.js"></script>
+  <script src="modules/onboarding.js"></script>
+  <script src="modules/diagnoser.js"></script>
+  <script src="modules/wiring.js"></script>
+  <script src="modules/learning.js"></script>
+  <script src="modules/quiz.js"></script>
+  <script src="modules/case_log.js"></script>
+
+  <!-- 4. App Shell Bootstrap & 4-Tab Navigation Controller -->
+  <script>
+    (function () {
+      'use strict';
+
+      var activeTab = 'diagnoser';
+      var activeLearnSubtab = 'lessons';
+      var TAB_STORAGE_KEY = 'ev_app_active_tab';
+
+      function saveLastTab(tab) {
+        try {
+          window.localStorage.setItem(TAB_STORAGE_KEY, tab);
+        } catch (e) {}
+      }
+
+      function readLastTab() {
+        try {
+          var t = window.localStorage.getItem(TAB_STORAGE_KEY);
+          if (t === 'diagnoser' || t === 'wiring' || t === 'learn' || t === 'caselog') {
+            return t;
+          }
+        } catch (e) {}
+        return 'diagnoser';
+      }
+
+      function switchMainTab(tabId, skipScroll) {
+        activeTab = tabId;
+        saveLastTab(tabId);
+
+        var panels = document.querySelectorAll('[data-tab-panel]');
+        for (var i = 0; i < panels.length; i++) {
+          var isMatch = panels[i].getAttribute('data-tab-panel') === tabId;
+          panels[i].hidden = !isMatch;
+        }
+
+        var buttons = document.querySelectorAll('[data-tab]');
+        for (var j = 0; j < buttons.length; j++) {
+          var btn = buttons[j];
+          var selected = btn.getAttribute('data-tab') === tabId;
+          btn.setAttribute('aria-selected', selected ? 'true' : 'false');
+          btn.className =
+            'relative min-h-[56px] rounded-xl px-1 py-1.5 flex flex-col items-center justify-center gap-0.5 text-xs font-bold transition-all ' +
+            (selected
+              ? 'text-sky-700 dark:text-cyan-300 bg-sky-50/90 dark:bg-cyan-500/15'
+              : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-[#182744]/80');
+          var indicator = btn.querySelector('[data-tab-indicator]');
+          if (indicator) {
+            indicator.classList.toggle('hidden', !selected);
+          }
+        }
+
+        if (!skipScroll) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      function switchLearnSubtab(subtabId) {
+        activeLearnSubtab = subtabId;
+        var lessonsPanel = document.getElementById('subpanel-lessons');
+        var quizPanel = document.getElementById('subpanel-quiz');
+        if (lessonsPanel) lessonsPanel.hidden = subtabId !== 'lessons';
+        if (quizPanel) quizPanel.hidden = subtabId !== 'quiz';
+
+        var subBtns = document.querySelectorAll('[data-subtab]');
+        for (var i = 0; i < subBtns.length; i++) {
+          var btn = subBtns[i];
+          var selected = btn.getAttribute('data-subtab') === subtabId;
+          btn.setAttribute('aria-selected', selected ? 'true' : 'false');
+          btn.className =
+            'min-h-[48px] px-3 rounded-xl font-extrabold text-sm flex items-center justify-center gap-1.5 transition-colors ' +
+            (selected
+              ? 'bg-white dark:bg-gradient-to-r dark:from-cyan-600 dark:to-sky-600 text-sky-700 dark:text-white shadow-sm'
+              : 'text-slate-700 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-[#182744]');
+        }
+      }
+
+      function bootstrap() {
+        var M = window.App && window.App.Modules ? window.App.Modules : {};
+
+        // Update dynamic lesson count badge in Tab 3 switcher
+        var lessonsBadge = document.getElementById('lessons-count-badge');
+        if (lessonsBadge && window.App.Data && Array.isArray(window.App.Data.lessons)) {
+          lessonsBadge.textContent = String(window.App.Data.lessons.length);
+        }
+
+        // Init Visuals SVG Helper Module first
+        if (M.visuals) {
+          M.visuals.init();
+        }
+
+        // Render & init Header Modules
+        if (M.theme) {
+          M.theme.render('theme-toggle-slot');
+          M.theme.init();
+        }
+        if (M.aiAssistant) {
+          M.aiAssistant.render('ai-assistant-slot');
+          M.aiAssistant.init();
+        }
+        if (M.onboarding) {
+          M.onboarding.render('onboarding-tour-slot');
+          M.onboarding.init();
+        }
+
+        // Render & init 4-Tab Content Modules
+        if (M.diagnoser) {
+          M.diagnoser.render('diagnoser-container');
+          M.diagnoser.init();
+        }
+        if (M.wiring) {
+          M.wiring.render('wiring-container');
+          M.wiring.init();
+        }
+        if (M.learning) {
+          M.learning.render('learning-container');
+          M.learning.init();
+        }
+        if (M.quiz) {
+          M.quiz.render('quiz-container');
+          M.quiz.init();
+        }
+        if (M.caseLog) {
+          M.caseLog.render('caselog-container');
+          M.caseLog.init();
+        }
+
+        // Bind Bottom 4-Tab Bar (click + keyboard arrows)
+        var tabButtons = Array.prototype.slice.call(document.querySelectorAll('[data-tab]'));
+        tabButtons.forEach(function (btn, idx) {
+          btn.addEventListener('click', function () {
+            switchMainTab(btn.getAttribute('data-tab'));
+          });
+          btn.addEventListener('keydown', function (e) {
+            var nextIdx = -1;
+            if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabButtons.length;
+            else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
+            else if (e.key === 'Home') nextIdx = 0;
+            else if (e.key === 'End') nextIdx = tabButtons.length - 1;
+            if (nextIdx !== -1) {
+              e.preventDefault();
+              tabButtons[nextIdx].focus();
+              switchMainTab(tabButtons[nextIdx].getAttribute('data-tab'));
+            }
+          });
+        });
+
+        // Bind Tab 3 Sub-tab Bar (click + keyboard arrows)
+        var subtabButtons = Array.prototype.slice.call(document.querySelectorAll('[data-subtab]'));
+        subtabButtons.forEach(function (btn, idx) {
+          btn.addEventListener('click', function () {
+            switchLearnSubtab(btn.getAttribute('data-subtab'));
+          });
+          btn.addEventListener('keydown', function (e) {
+            var nextIdx = -1;
+            if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') nextIdx = (idx + 1) % subtabButtons.length;
+            else if (e.key === 'Home') nextIdx = 0;
+            else if (e.key === 'End') nextIdx = subtabButtons.length - 1;
+            if (nextIdx !== -1) {
+              e.preventDefault();
+              subtabButtons[nextIdx].focus();
+              switchLearnSubtab(subtabButtons[nextIdx].getAttribute('data-subtab'));
+            }
+          });
+        });
+
+        // Plug & Play cross-tab navigation events
+        window.addEventListener('app:prefill-case', function () {
+          switchMainTab('caselog');
+        });
+        window.addEventListener('app:navigate', function (e) {
+          var detail = (e && e.detail) || {};
+          if (detail.tab) {
+            switchMainTab(detail.tab);
+          }
+          if (detail.subtab) {
+            switchLearnSubtab(detail.subtab);
+          }
+        });
+
+        // Restore last tab (default: diagnoser)
+        switchMainTab(readLastTab(), true);
+        switchLearnSubtab(activeLearnSubtab);
+
+        // Render all remaining Lucide icons in static shell
+        if (window.App.Utils && typeof window.App.Utils.refreshIcons === 'function') {
+          window.App.Utils.refreshIcons();
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bootstrap);
+      } else {
+        bootstrap();
+      }
+    })();
+  </script>
+</body>
+</html>
