@@ -1,85 +1,90 @@
-# ĐẶC TẢ DỰ ÁN: App Học & Chẩn Đoán Sửa Chữa Xe Điện (V2.1 - Full Module MVP)
+# ĐẶC TẢ DỰ ÁN: Sổ Tay Thợ Xe Điện (V2.6 - Tối Ưu Cho Thợ Mới & Chạy Offline)
 
 ## 1. Mục tiêu & Đối tượng sử dụng
-- Web app mobile-first dành cho **thợ mới (chưa biết gì về điện)** tại cửa hàng **Hồng Sơn** và **Xuân Nguyệt**.
-- Phục vụ 2 mục đích: (1) Đào tạo lý thuyết nền + luyện bắt bệnh giả lập để tránh làm hỏng xe khách; (2) Tra cứu bắt bệnh, đo VOM, màu dây và ghi nhật ký trực tiếp tại bàn sửa xe.
+- Web app mobile-first dành cho **thợ mới (chưa biết gì về điện)** tại cửa hàng **Hồng Sơn** và **Xuân Nguyệt**, sử dụng trực tiếp trên điện thoại màn hình nhỏ (`360px`+) tại bàn sửa xe trong điều kiện tay dính dầu mỡ và sóng mạng yếu.
+- Phục vụ 2 mục đích:
+  1. **Đào tạo nhập môn & luyện thực chiến:** Lộ trình 10 bài học theo 3 cấp độ + 11 mô phỏng SVG tương tác + Từ điển 20 thuật ngữ tự động giải thích + 20 tình huống Quiz thực tế.
+  2. **Tra cứu & bắt bệnh nhanh tại xưởng:** 6 nhánh cây hỏi đáp Có/Không + 22 ca bệnh phổ biến theo mẫu đo VOM 5 giây + Sơ đồ 5 nhóm xe + Trợ lý AI soi ảnh/VOM + Nhật ký ca bệnh có Export/Import JSON.
 
 ## 2. Cấu trúc thư mục (Plug & Play)
+```text
 App_Sua_Xe_Dien/
-├── index.html                 # Khung vỏ chính (Header, 4 Tab điều hướng, nạp script)
-├── RULES.md                   # Luật kiến trúc bắt buộc cho AI khi sửa/nâng cấp
-├── SPEC.md                    # Bản đặc tả dự án
-├── assets/                    # Thư mục chờ chứa ảnh chụp linh kiện thực tế (Giai đoạn 2)
-├── data/                      # CHỈ CHỨA DỮ LIỆU (Cập nhật bệnh/xe mới tại đây)
-│   ├── decision_tree.js       # Cây hỏi đáp loại trừ từng bước
-│   ├── common_issues.js       # 10 ca bệnh phổ biến & checklist đo VOM
-│   ├── wiring_data.js         # Sơ đồ màu dây & chân giắc các hãng xe
-│   ├── lessons.js             # 6 bài học nhập môn & thực chiến tại xưởng
-│   └── quiz_data.js           # 5 tình huống giả lập thử tay nghề cho thợ mới
-└── modules/                   # CHỈ CHỨA LOGIC & GIAO DIỆN TỪNG MODULE
-    ├── theme.js               # Quản lý giao diện Sáng / Tối
-    ├── diagnoser.js           # Tab 1: Bắt bệnh, Cây quyết định & Khóa an toàn VOM
-    ├── wiring.js              # Tab 2: Tra cứu sơ đồ dây & cách đo VOM
-    ├── learning.js            # Tab 3 (nhánh Bài học): 6 bài học + lưu tiến độ
-    ├── quiz.js                # Tab 3 (nhánh Thử tay nghề): Luyện bắt bệnh giả lập
-    ├── case_log.js            # Tab 4: Nhật ký ca bệnh + Export/Import JSON
-    └── ai_assistant.js        # Module chờ cho Giai đoạn 2 (Gemini API soi ảnh)
+├── index.html                 # Khung vỏ chính (Header, 4 Tab Dock, Glossary Tooltip, VOM 5s Card, Lightbox, SW)
+├── manifest.webmanifest       # Cấu hình PWA để thêm ra màn hình chính điện thoại
+├── sw.js                      # Service Worker cache offline cho xưởng mất mạng
+├── RULES.md                   # Luật kiến trúc & chuẩn UI/UX bắt buộc
+├── SPEC.md                    # Bản đặc tả dự án khớp thực tế
+├── assets/
+│   ├── vendor/                # Thư viện đã ghim phiên bản (Tailwind 3.4.17, Lucide 1.94.0, Driver.js 1.14.0)
+│   └── ...                    # Hình ảnh minh họa & thư mục ảnh chụp thực tế tại xưởng
+├── data/                      # CHỈ CHỨA DỮ LIỆU (window.App.Data.*)
+│   ├── decision_tree.js       # 6 nhánh cây hỏi đáp loại trừ (A–F) kèm cấu trúc que đo VOM
+│   ├── common_issues.js       # 22 ca bệnh phổ biến kèm thông số đo VOM 5 giây & cờ Safety Gate
+│   ├── wiring_data.js         # 5 nhóm xe/hệ thống + bảng thông số ắc quy/sạc + bảng mã lỗi đồng hồ
+│   ├── lessons.js             # 10 bài học chia 3 Cấp độ kèm thông số đo VOM & tên widget SVG
+│   ├── quiz_data.js           # 20 tình huống giả lập thực chiến (Cơ bản / Thực hành VOM / Bẫy thợ mới)
+│   └── glossary.js            # 20 thuật ngữ thợ xe điện giải thích bình dân + từ khóa tự nhận diện
+└── modules/                   # CHỈ CHỨA LOGIC & GIAO DIỆN (window.App.Modules.*)
+    ├── theme.js               # Quản lý giao diện Sáng / Tối (mặc định Dark Mode)
+    ├── onboarding.js          # Modal "Bắt đầu từ đây" (3 lựa chọn lớn) + Tour hướng dẫn Driver.js
+    ├── visuals.js             # 11 hình SVG tương tác + 10 sơ đồ mini vị trí que đo VOM
+    ├── diagnoser.js           # Tab 1: Bắt bệnh (6 nhánh Cây hỏi đáp + 22 Ca bệnh + Khóa an toàn VOM)
+    ├── wiring.js              # Tab 2: Bản đồ xe 5 điểm + Tra cứu 5 nhóm màu dây + 2 bảng tra cứu
+    ├── learning.js            # Tab 3 (Bài học): Lộ trình 10 bài / 3 cấp độ + Từ điển thuật ngữ
+    ├── quiz.js                # Tab 3 (Thử tay nghề): Chế độ 10 câu ngẫu nhiên / đủ 20 câu
+    ├── case_log.js            # Tab 4: Nhật ký ca bệnh + Export/Import JSON + nhận prefill từ Tab 1 & AI
+    └── ai_assistant.js        # Modal Trợ lý AI soi ảnh & VOM (Gemini REST API, nén ảnh 1024px)
+```
 
 ## 3. Chuẩn giao diện thực tế tại xưởng (Workshop-Friendly UI)
-- **Công nghệ:** HTML5 + Tailwind CSS (CDN) + Vanilla JS thuần gắn vào `window.App` (không dùng ES Modules `import/export` để mở trực tiếp `index.html` không lỗi CORS).
-- **Theme:** Mặc định Dark Mode dịu mắt (tông VS Code `#1e1e1e` / `#252526`), có nút đổi Sáng/Tối ở góc trên (lưu `localStorage`).
-- **Thao tác tay dính dầu mỡ:** Mọi nút bấm, thẻ chọn, tab điều hướng tối thiểu cao `48px` (`min-h-[48px]`), khoảng cách rộng, chữ dễ đọc.
-- **Thanh điều hướng cố định dưới đáy (`fixed bottom-0`):** 4 Tab: `Bắt bệnh` | `Sơ đồ dây` | `Học & Luyện` | `Nhật ký`.
-- **Hiển thị đo VOM trực quan:** Mỗi bước đo có huy hiệu (badge) thang đo nổi bật (ví dụ: `V⎓ DC 200V`, `Ω Thông mạch`), tô **Xanh lá** cho thông số chuẩn, **Đỏ/Cam** cho thông số lỗi.
+- **Kiến trúc không cần build:** HTML5 + Tailwind CSS (local pinned `assets/vendor/tailwindcss-3.4.17.js`) + Lucide Icons (`1.94.0`) + Driver.js (`1.14.0`) + Vanilla JS thuần trên `window.App`. Hoạt động tốt cả offline qua Service Worker.
+- **Theme & Độ tương phản:** Mặc định Dark Mode (`#0B1120` / `#111C33`) và Light Mode (`#F1F5F9` / `#FFFFFF`), đạt tương phản WCAG AA trên các nút chính và bảng cảnh báo.
+- **Chuẩn thao tác trên điện thoại nhỏ (`360px`):**
+  - Mọi nút bấm, ô tick, tab, link tối thiểu `48px` (`min-h-[48px]`).
+  - Nội dung chính cỡ chữ `≥ 16px` (`text-base`), không bảng nhiều cột bị tràn trên mobile (chuyển sang thẻ dọc).
+  - Thanh điều hướng Floating Dock 4 Tab dưới đáy: `Bắt bệnh` | `Sơ đồ dây` | `Học & Luyện` | `Nhật ký`.
+- **Trải nghiệm cho người chưa biết điện:**
+  - **Màn hình "Bắt đầu từ đây":** Khi mở lần đầu chỉ có 3 lựa chọn lớn: (1) *Xe hư cần bắt bệnh*, (2) *Học từ đầu*, (3) *Tra màu dây*.
+  - **Tooltip thuật ngữ tự động:** Tự nhận diện 20 thuật ngữ từ `data/glossary.js` ngay trong phần Bắt bệnh, Sơ đồ dây, Bài học, Quiz; chạm vào mở modal giải thích bình dân (`≥16px`, nút đóng `≥48px`).
+  - **Mẫu đo VOM 5 giây:** Mọi bước đo hiển thị cố định: Cảnh báo an toàn (nếu có) đặt **ở trên** → `[Thang đo]` → sơ đồ nhỏ vị trí que đo → `[Que Đen COM]` → `[Que Đỏ VΩmA]` → `[✓ CHUẨN]` / `[✕ LỖI]`.
 
 ## 4. Chi tiết các Module chức năng
 
 ### Module 1: `modules/diagnoser.js` (Tab Bắt bệnh)
-1. **Bộ lọc dòng xe:** `Tất cả` | `Xe đạp điện 48V` | `Xe máy điện YADEA` | `Xe máy điện VinFast`.
-2. **Chế độ Cây hỏi đáp loại trừ (`data/decision_tree.js`):**
-   - Hiển thị 1 câu hỏi lớn mỗi bước với nút bấm to `[Có]` / `[Không]` và nút Quay lại.
-   - 2 nhánh bắt buộc hoàn chỉnh:
-     - *Nhánh A - Bật khóa không lên điện (Mất nguồn toàn bộ):* Kiểm tra CB -> Đo áp cọc bình -> Kiểm tra cầu chì tổng -> Đo dây sau ổ khóa -> Chốt nguyên nhân.
-     - *Nhánh B - Lên điện nhưng vặn ga không chạy:* Kiểm tra chữ P / Chân chống điện -> Kiểm tra ngắt phanh -> Đo điện áp tay ga (0.8V - 4.2V) -> Đo nguồn 5V mắt Hall -> Chốt nguyên nhân.
-3. **Chế độ Tra cứu 10 ca bệnh phổ biến (`data/common_issues.js`):**
-   - Có ô tìm kiếm nhanh cho 10 bệnh: (1) Mất nguồn toàn bộ, (2) Lên điện không lên ga, (3) Vặn ga giật cục/kêu gừ, (4) Đẩy xe nặng/khựng bánh, (5) Xe tự chạy không vặn ga, (6) Sạc luôn xanh không vào, (7) Sạc nóng không ngắt, (8) Mất đèn/còi/xi nhan nhưng xe vẫn chạy, (9) Chạy 1 đoạn ngắt điện, (10) Báo lỗi M/E nhấp nháy.
-4. **Khóa xác nhận an toàn bắt buộc (Safety Gate):**
-   - Với các ca bệnh đụng tới nguồn tổng 48V/60V/72V hoặc IC, hiện khung cảnh báo đỏ kèm 2 ô tick bắt buộc trước khi mở khóa các bước đo:
-     - `[ ] Đã tắt CB tổng / Rút giắc nguồn (nếu tháo lắp)`
-     - `[ ] Đã gạt đồng hồ VOM đúng thang DC V (không để thang Ohm đo nguồn)`
+1. **Chế độ Cây hỏi đáp loại trừ (`data/decision_tree.js` — 6 nhánh):**
+   - *Nhánh A:* Bật khóa không lên điện (Mất nguồn toàn bộ).
+   - *Nhánh B:* Lên điện nhưng vặn ga không chạy.
+   - *Nhánh C:* Vặn ga giật cục, kêu gừ hoặc đẩy xe nặng/khựng bánh.
+   - *Nhánh D:* Sạc không vào, sạc mãi không đầy hoặc nhanh hết bình.
+   - *Nhánh E:* Mất đèn, còi, xi nhan nhưng xe vẫn chạy.
+   - *Nhánh F:* Xe tự chạy dù không vặn ga hoặc chạy đoạn ngắn tự ngắt.
+2. **Chế độ Tra cứu 22 ca bệnh phổ biến (`data/common_issues.js`):**
+   - Bộ lọc theo dòng xe (`Tất cả`, `Xe đạp điện 48V`, `YADEA`, `VinFast`) chỉ hiển thị trong chế độ Danh sách ca bệnh, kèm ô tìm kiếm nhanh.
+   - Mỗi ca có triệu chứng, lưu ý an toàn (đặt trên bước đo), checklist đo VOM theo mẫu 5 giây, nguyên nhân thường gặp và nút đẩy thẳng sang Nhật ký (`app:prefill-case`).
+3. **Khóa xác nhận an toàn bắt buộc (Safety Gate):**
+   - Với các nhánh/ca bệnh đụng nguồn tổng 48V–72V hoặc IC, bắt buộc tick 2 ô xác nhận trước khi mở khóa hướng dẫn đo.
 
 ### Module 2: `modules/wiring.js` (Tab Sơ đồ dây & VOM)
-- Ghim quy tắc vàng trên cùng: *"Không tin tuyệt đối vào màu dây - Luôn kiểm tra bằng đồng hồ VOM trước khi đấu nối"*.
-- Bộ lọc 3 nhóm xe (`data/wiring_data.js`): Xe đạp điện phổ thông (Asama, Hitasa, Martin 107, Nijia, 133S), Xe máy điện YADEA, Xe máy điện VinFast.
-- Hiển thị từng cụm dây (Nguồn chính, Sau khóa, 3 dây pha, 5 dây mắt Hall, 3 dây tay ga, Ngắt phanh, Dây học lệnh IC đa năng) kèm **chấm tròn đúng màu dây** + thông số đo VOM chuẩn.
+- Ghim **Quy tắc vàng** ở trên cùng: không tin tuyệt đối màu dây, luôn kiểm tra bằng VOM.
+- Nhúng **Bản đồ xe điện 5 điểm tương tác** (`renderBikeMap`).
+- Bộ lọc **5 nhóm xe / hệ thống** (`data/wiring_data.js`): Xe đạp điện 48V, Xe máy điện phổ thông (Xmen/Vespa/Dibao/133S), YADEA, VinFast, và Hệ thống Pin Lithium/LFP & BMS.
+- 2 bảng tra cứu nhanh bên dưới: **Thông số Ắc quy & Bộ sạc chuẩn** (thẻ dọc trên mobile, bảng trên desktop) và **Mã lỗi đồng hồ & số lần nháy đèn IC**.
 
-### Module 3A: `modules/learning.js` (Tab Học & Luyện -> Sub-tab "Bài học")
-- Nạp 6 bài học nhập môn & thực chiến từ `data/lessons.js`, có nút đánh dấu *"Đã nắm vững"* (lưu `localStorage`, hiện thanh % tiến độ):
-  1. **Bài 1 - Dùng đồng hồ VOM cơ bản:** Tập trung 2 thang `DC V` và `Thông mạch/Ohm`, cách cắm que Đen (COM) / Đỏ (VΩ), lỗi cấm kỵ gây nổ cầu chì.
-  2. **Bài 2 - Đấu nối bộ 4-5 bình ắc quy & kiểm tra sạc:** Cách nối tiếp cực (+ nối -) để đạt 48V/60V, đo điện áp đầu ra bộ sạc.
-  3. **Bài 3 - Phân biệt hỏng Tay ga, Mắt Hall hay IC/MOSFET:** Dấu hiệu nhận biết nhanh và phép đo loại trừ 3 cụm hay hỏng nhất.
-  4. **Bài 4 - Đo tải ắc quy & An toàn Pin Lithium:** Cảnh báo bẫy "đo không tải vẫn đủ 48V/60V" (hướng dẫn kẹp VOM theo dõi độ sụt áp khi dựng chân chống giữa và kéo ga, hoặc dùng máy đo tải); quy tắc an toàn riêng cho Pin Lithium/LFP (tuyệt đối không chạm chập, không dùng sạc ắc quy chì sạc cho pin, chú ý mạch BMS ngắt bảo vệ).
-  5. **Bài 5 - Quy trình độ/thay IC đa năng chuẩn:** Trình tự đấu an toàn (Nguồn chính -> Dây sau khóa -> 3 dây pha -> Tay ga -> Cắm dây học lệnh cho bánh quay đúng chiều rồi RÚT RA -> Cắm 5 dây Hall và phụ kiện sau cùng).
-  6. **Bài 6 - Thao tác tháo lắp an toàn tại xưởng:** Quy tắc tháo bánh sau không để xoắn đứt dây pha ngay trục động cơ; kỹ thuật nối dây điện chịu tải cao (phải bấm đầu cốt hoặc hàn thiếc + bọc ống gen co nhiệt, không xoắn tay sơ sài gây mô-ve nóng chảy giắc).
+### Module 3A: `modules/learning.js` (Tab Học & Luyện → Sub-tab "Bài học (10)")
+- Nút mở nhanh **Từ điển thuật ngữ (20)** + thanh tổng tiến độ % và 3 Cấp độ rõ ràng (`data/lessons.js`):
+  - **Cấp 1 (Nhập môn — Bài 1–3):** Đồ nghề cơ bản, Dùng đồng hồ VOM, Đấu bộ 4–5 bình ắc quy & kiểm tra sạc.
+  - **Cấp 2 (Điện cốt lõi — Bài 4–6):** Tay ga 3 dây (0.8V–4.2V), 5 dây Hall & 3 dây pha, Hệ thống 12V (Đèn/Còi/Xi nhan).
+  - **Cấp 3 (Thực chiến xưởng — Bài 7–10):** Đo tải ắc quy & Pin Lithium/BMS, Thay IC đa năng 6 bước, Xử lý xe ngập nước & nối dây chống cháy giắc, Tháo bánh sau an toàn & đọc ký hiệu lỗi.
+- Mỗi bài có hình SVG mô phỏng tương tác riêng (`modules/visuals.js`), cảnh báo an toàn đặt trên cùng và lưu tiến độ vào `localStorage`.
 
-### Module 3B: `modules/quiz.js` (Tab Học & Luyện -> Sub-tab "Thử tay nghề")
-- Giao diện trắc nghiệm tình huống thực tế nạp từ `data/quiz_data.js`.
-- Hiển thị từng câu hỏi (tình huống xe khách mang vào tiệm) + 3-4 phương án xử lý dạng nút bấm to (`min-h-[48px]`).
-- Khi chọn đáp án:
-  - **Nếu ĐÚNG:** Hiện khung xanh lá khen ngợi + giải thích ngắn gọn tại sao đúng.
-  - **Nếu SAI:** Hiện khung đỏ cảnh báo **Hậu quả thực tế nếu làm vậy trên xe thật** (ví dụ: nổ cầu chì VOM, chập cháy IC) + chỉ ra cách làm đúng.
-- Kết thúc 5 câu hiện tổng điểm, xếp loại tay nghề và nút *"Luyện lại"*.
-- **5 tình huống mẫu bắt buộc nạp sẵn trong `data/quiz_data.js`:**
-  1. *Tình huống 1 (Bẫy đồng hồ VOM):* Muốn đo bình ắc quy xe đạp điện 48V còn điện không, vặn đồng hồ VOM về thang nào? (Nhấn mạnh hậu quả khi để nhầm thang Ohm).
-  2. *Tình huống 2 (Đẩy xe nặng/khựng bánh):* Khách dắt xe vào báo tắt khóa rồi nhưng đẩy bánh sau vẫn rất nặng, khựng từng nấc. Bước kiểm tra đầu tiên là gì? (Đáp án đúng: Rút 3 dây pha khỏi IC rồi quay lại bánh để phân biệt chập IC hay kẹt/chập động cơ).
-  3. *Tình huống 3 (Bẫy đo không tải):* Đo bộ 4 bình ắc quy lúc xe đứng yên được 50V, nhưng khách chạy 1km là tụt hết vạch pin rồi tắt nguồn. Kết luận và cách kiểm tra đúng? (Đáp án đúng: Bình đã chai/sụt áp khi có tải, cần đo tải hoặc theo dõi áp khi kéo ga).
-  4. *Tình huống 4 (Nút P / Ngắt phanh):* Xe máy điện YADEA bật khóa màn hình sáng bình thường, còi đèn có đủ nhưng vặn ga không chạy, trên màn hình hiện chữ P. Làm gì đầu tiên? (Đáp án đúng: Kiểm tra nút P, gạt chân chống điện và công tắc tay phanh trước khi tháo IC).
-  5. *Tình huống 5 (Dây học lệnh IC đa năng):* Thay IC đa năng xong, cắm 2 dây học lệnh vào thấy bánh quay ngược chiều kim đồng hồ. Bước tiếp theo phải làm gì? (Đáp án đúng: Rút dây học lệnh ra rồi cắm lại 1 lần nữa để đảo chiều tiến, sau khi quay đúng chiều bắt buộc rút hẳn dây học lệnh ra).
+### Module 3B: `modules/quiz.js` (Tab Học & Luyện → Sub-tab "Thử tay nghề")
+- Kho **20 tình huống thực chiến** (`data/quiz_data.js`) chia 3 mức (`Cơ bản`, `Thực hành VOM`, `Bẫy thợ mới`), hỗ trợ 2 chế độ: **Luyện nhanh 10 câu ngẫu nhiên** và **Làm đủ 20 câu**.
+- Chấm điểm tức thì, chỉ rõ **hậu quả thực tế trên xe thật** khi chọn sai, lưu kỷ lục điểm cao nhất vào `localStorage`.
 
 ### Module 4: `modules/case_log.js` (Tab Nhật ký ca bệnh)
-- Form thêm ca bệnh thực tế tại tiệm (Dòng xe, Triệu chứng, Nguyên nhân thật, Linh kiện đã thay, Ghi chú, tự gắn ngày giờ).
-- Danh sách ca bệnh có tìm kiếm và nút xóa có xác nhận.
-- Lưu `localStorage` kèm 2 nút hoạt động thật: **Export JSON** (tải file `nhat_ky_xe_dien.json`) và **Import JSON** (đọc file `.json` để khôi phục/gộp dữ liệu).
+- Form thêm ca bệnh thực tế tại tiệm (nhận tự động điền từ Tab Bắt bệnh và Trợ lý AI qua `app:prefill-case`).
+- Tìm kiếm nhanh, xóa có hộp thoại xác nhận `<dialog>`, lưu `localStorage`, hỗ trợ **Export JSON** (`nhat_ky_xe_dien.json`) và **Import JSON** chống trùng lặp.
 
-### Module 5: `modules/ai_assistant.js` (Module chờ Giai đoạn 2)
-- Nút nhỏ trên Header mở modal thông báo *"Tính năng AI soi ảnh dây điện & đồng hồ VOM (Gemini API) sẽ được kích hoạt ở Giai đoạn 2"*.
+### Module 5: `modules/ai_assistant.js` (Trợ lý AI Soi Ảnh & VOM)
+- Mở bằng nút **AI** trên Header; cài đặt API Key Google AI Studio lưu cục bộ trên máy (`ev_app_gemini_key`).
+- Hỗ trợ chụp ảnh trực tiếp bằng camera điện thoại, nén ảnh Canvas tối đa `1024px` cho nhẹ 4G, 3 nút hỏi nhanh, gọi Gemini REST API và trả về chuẩn 4 mục (Cảnh báo an toàn → Nhận diện → Các bước đo VOM → Kết luận) kèm nút đẩy sang Nhật ký.

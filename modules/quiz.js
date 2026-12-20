@@ -33,6 +33,20 @@
     }
   }
 
+  function rich(str) {
+    if (window.App.Utils && typeof window.App.Utils.renderGlossaryRichText === 'function') {
+      return window.App.Utils.renderGlossaryRichText(str);
+    }
+    return esc(str);
+  }
+
+  function glossaryBar(texts) {
+    if (window.App.Utils && typeof window.App.Utils.renderGlossaryChipsBar === 'function') {
+      return window.App.Utils.renderGlossaryChipsBar(texts);
+    }
+    return '';
+  }
+
   function loadBestPct() {
     try {
       var val = parseInt(window.localStorage.getItem(BEST_PCT_KEY), 10);
@@ -122,19 +136,19 @@
       '  <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-vscode-muted">Chọn chế độ thử tay nghề (Kho ' + totalPool + ' tình huống)</p>' +
       '  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
       '    <button type="button" data-action="select-quiz-mode" data-quiz-mode="quick10" aria-pressed="' + (isQuick ? 'true' : 'false') + '" ' +
-      '      class="min-h-[48px] px-3.5 rounded-xl border-2 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors ' +
+      '      class="min-h-[48px] px-3.5 rounded-xl border-2 font-extrabold text-sm flex items-center justify-center gap-1.5 transition-colors ' +
       (isQuick
-        ? 'bg-sky-600 text-white border-sky-600 shadow-sm'
-        : 'bg-slate-50 dark:bg-vscode-bg text-slate-800 dark:text-slate-200 border-slate-300 dark:border-vscode-border hover:border-sky-500') +
+        ? 'bg-sky-700 text-white border-sky-700 shadow-sm'
+        : 'bg-slate-50 dark:bg-[#0B1120] text-slate-800 dark:text-slate-100 border-slate-300 dark:border-cyan-500/25 hover:border-sky-600') +
       '">' +
       '      <i data-lucide="shuffle" aria-hidden="true" class="w-4 h-4 shrink-0"></i>' +
       '      <span>Luyện nhanh 10 câu ngẫu nhiên</span>' +
       '    </button>' +
       '    <button type="button" data-action="select-quiz-mode" data-quiz-mode="full20" aria-pressed="' + (!isQuick ? 'true' : 'false') + '" ' +
-      '      class="min-h-[48px] px-3.5 rounded-xl border-2 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors ' +
+      '      class="min-h-[48px] px-3.5 rounded-xl border-2 font-extrabold text-sm flex items-center justify-center gap-1.5 transition-colors ' +
       (!isQuick
-        ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
-        : 'bg-slate-50 dark:bg-vscode-bg text-slate-800 dark:text-slate-200 border-slate-300 dark:border-vscode-border hover:border-emerald-500') +
+        ? 'bg-emerald-700 text-white border-emerald-700 shadow-sm'
+        : 'bg-slate-50 dark:bg-[#0B1120] text-slate-800 dark:text-slate-100 border-slate-300 dark:border-cyan-500/25 hover:border-emerald-600') +
       '">' +
       '      <i data-lucide="list-checks" aria-hidden="true" class="w-4 h-4 shrink-0"></i>' +
       '      <span>Làm đủ ' + totalPool + ' câu</span>' +
@@ -162,10 +176,10 @@
 
     var badgeClasses =
       rank.color === 'emerald'
-        ? 'bg-emerald-600 text-white'
+        ? 'bg-emerald-700 text-white'
         : rank.color === 'amber'
-        ? 'bg-amber-600 text-white'
-        : 'bg-red-600 text-white';
+        ? 'bg-amber-700 text-white'
+        : 'bg-red-700 text-white';
 
     var recapHtml = state.answers
       .map(function (ans, idx) {
@@ -205,7 +219,7 @@
 
       '  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
       '    <button type="button" data-action="restart-quiz" ' +
-      '      class="min-h-[52px] px-4 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-sm sm:text-base shadow-sm flex items-center justify-center gap-2">' +
+      '      class="min-h-[52px] px-4 rounded-2xl bg-sky-700 hover:bg-sky-800 text-white font-extrabold text-base shadow-sm flex items-center justify-center gap-2">' +
       '      <i data-lucide="rotate-ccw" aria-hidden="true" class="w-4 h-4"></i>' +
       '      <span>' + (state.mode === 'quick10' ? 'Rút bộ 10 câu ngẫu nhiên mới' : 'Luyện lại đủ ' + totalPool + ' câu') + '</span>' +
       '    </button>' +
@@ -246,13 +260,13 @@
 
         if (answered) {
           if (isRight) {
-            btnStyle = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-950 dark:text-emerald-100';
-            letterStyle = 'bg-emerald-600 text-white border-emerald-600';
+            btnStyle = 'border-emerald-600 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-950 dark:text-emerald-100';
+            letterStyle = 'bg-emerald-700 text-white border-emerald-700';
           } else if (isPicked && !isRight) {
-            btnStyle = 'border-red-500 bg-red-50 dark:bg-red-950/50 text-red-950 dark:text-red-100';
-            letterStyle = 'bg-red-600 text-white border-red-600';
+            btnStyle = 'border-red-600 bg-red-50 dark:bg-red-950/50 text-red-950 dark:text-red-100';
+            letterStyle = 'bg-red-700 text-white border-red-700';
           } else {
-            btnStyle = 'border-slate-200 dark:border-vscode-border bg-slate-50 dark:bg-vscode-bg/50 text-slate-500 dark:text-slate-400 opacity-75';
+            btnStyle = 'border-slate-200 dark:border-cyan-500/20 bg-slate-50 dark:bg-[#0B1120] text-slate-700 dark:text-slate-300';
           }
         }
 
@@ -261,7 +275,7 @@
           (answered ? 'disabled ' : '') +
           'class="w-full min-h-[56px] p-3.5 rounded-2xl border-2 text-left flex items-start gap-3 transition-colors ' + btnStyle + '">' +
           '  <span class="w-8 h-8 rounded-xl border font-extrabold text-sm flex items-center justify-center shrink-0 mt-0.5 ' + letterStyle + '">' + esc(opt.label) + '</span>' +
-          '  <span class="text-sm sm:text-base font-semibold leading-snug">' + esc(opt.text) + '</span>' +
+          '  <span class="text-base font-semibold leading-snug">' + esc(opt.text) + '</span>' +
           '</button>'
         );
       })
@@ -271,26 +285,28 @@
     if (answered && selectedOpt) {
       if (selectedOpt.isCorrect) {
         feedbackHtml =
-          '<section role="status" class="rounded-2xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 p-4 space-y-2">' +
-          '  <p class="text-sm font-extrabold text-emerald-800 dark:text-emerald-300">✓ CHÍNH XÁC! Xử lý đúng chuẩn thợ an toàn</p>' +
-          '  <p class="text-sm text-emerald-950 dark:text-emerald-100 leading-relaxed">' + esc(selectedOpt.explanation) + '</p>' +
-          (q.lessonRef ? '<p class="text-xs font-semibold text-emerald-700 dark:text-emerald-400">' + esc(q.lessonRef) + '</p>' : '') +
+          '<section role="status" class="rounded-2xl border-2 border-emerald-600 bg-emerald-50 dark:bg-emerald-950/50 p-4 space-y-2.5">' +
+          '  <p class="text-sm font-extrabold text-emerald-900 dark:text-emerald-300">✓ CHÍNH XÁC! Xử lý đúng chuẩn thợ an toàn</p>' +
+          '  <p class="text-base text-emerald-950 dark:text-emerald-100 leading-relaxed">' + rich(selectedOpt.explanation) + '</p>' +
+          glossaryBar(selectedOpt.explanation) +
+          (q.lessonRef ? '<p class="text-sm font-bold text-emerald-800 dark:text-emerald-300">' + esc(q.lessonRef) + '</p>' : '') +
           '</section>';
       } else {
         feedbackHtml =
-          '<section role="alert" class="rounded-2xl border-2 border-red-500 bg-red-50 dark:bg-red-950/50 p-4 space-y-3">' +
+          '<section role="alert" class="rounded-2xl border-2 border-red-600 bg-red-50 dark:bg-red-950/50 p-4 space-y-3">' +
           '  <div>' +
-          '    <p class="text-xs font-extrabold uppercase tracking-wider text-red-700 dark:text-red-300">✕ CHỌN SAI — HẬU QUẢ THỰC TẾ TRÊN XE THẬT:</p>' +
-          '    <p class="text-sm font-bold text-red-950 dark:text-red-100 mt-1 leading-relaxed">' + esc(selectedOpt.consequence) + '</p>' +
+          '    <p class="text-xs font-extrabold uppercase tracking-wider text-red-800 dark:text-red-300">✕ CHỌN SAI — HẬU QUẢ THỰC TẾ TRÊN XE THẬT:</p>' +
+          '    <p class="text-base font-bold text-red-950 dark:text-red-100 mt-1 leading-relaxed">' + rich(selectedOpt.consequence) + '</p>' +
           '  </div>' +
           (correctOpt
-            ? '<div class="p-3 rounded-xl border border-emerald-400 dark:border-emerald-700 bg-white dark:bg-vscode-surface text-sm space-y-1">' +
-              '  <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">✓ Cách làm đúng: Phương án ' + esc(correctOpt.label) + '</p>' +
-              '  <p class="font-semibold text-slate-900 dark:text-slate-100">' + esc(correctOpt.text) + '</p>' +
-              '  <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300">' + esc(correctOpt.explanation) + '</p>' +
+            ? '<div class="p-3.5 rounded-xl border border-emerald-500 dark:border-emerald-700 bg-white dark:bg-[#111C33] text-base space-y-1.5">' +
+              '  <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">✓ Cách làm đúng: Phương án ' + esc(correctOpt.label) + '</p>' +
+              '  <p class="font-bold text-slate-900 dark:text-white">' + esc(correctOpt.text) + '</p>' +
+              '  <p class="text-base text-slate-800 dark:text-slate-200 leading-relaxed">' + rich(correctOpt.explanation) + '</p>' +
               '</div>'
             : '') +
-          (q.lessonRef ? '<p class="text-xs font-semibold text-red-800 dark:text-red-300">' + esc(q.lessonRef) + '</p>' : '') +
+          glossaryBar([selectedOpt.consequence, correctOpt ? correctOpt.explanation : '']) +
+          (q.lessonRef ? '<p class="text-sm font-bold text-red-900 dark:text-red-300">' + esc(q.lessonRef) + '</p>' : '') +
           '</section>';
       }
     }
@@ -307,7 +323,7 @@
       (bestPct !== null ? ' <span class="text-xs font-normal text-slate-500 dark:text-slate-400">(Kỷ lục: ' + bestPct + '%)</span>' : '') +
       '</p>' +
       '    </div>' +
-      '    <button type="button" data-action="restart-quiz" class="min-h-[48px] px-3.5 rounded-xl border border-slate-300 dark:border-vscode-border bg-slate-100 dark:bg-vscode-elevated hover:bg-slate-200 dark:hover:bg-[#38383d] text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">' +
+      '    <button type="button" data-action="restart-quiz" class="min-h-[48px] px-3.5 rounded-xl border border-slate-300 dark:border-cyan-500/25 bg-slate-100 dark:bg-[#182744] hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">' +
       '      <i data-lucide="rotate-ccw" aria-hidden="true" class="w-3.5 h-3.5"></i><span>Làm lại</span>' +
       '    </button>' +
       '  </div>' +
@@ -317,10 +333,11 @@
       (q.level
         ? '<span class="text-xs font-extrabold px-2.5 py-1 rounded-lg border ' + getLevelBadgeClass(q.level) + '">' + esc(q.level) + '</span>'
         : '') +
-      '      <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 dark:bg-vscode-elevated dark:text-slate-200 border border-slate-200 dark:border-vscode-border">' + esc(q.tag) + '</span>' +
-      '      <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 dark:bg-vscode-bg dark:text-slate-400 border border-slate-200 dark:border-vscode-border">' + esc(q.vehicle) + '</span>' +
+      '      <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 dark:bg-[#182744] dark:text-slate-200 border border-slate-200 dark:border-cyan-500/25">' + esc(q.tag) + '</span>' +
+      '      <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 dark:bg-[#0B1120] dark:text-slate-300 border border-slate-200 dark:border-cyan-500/20">' + esc(q.vehicle) + '</span>' +
       '    </div>' +
-      '    <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-snug">' + esc(q.scenario) + '</h2>' +
+      '    <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-relaxed">' + rich(q.scenario) + '</h2>' +
+      glossaryBar(q.scenario) +
       '  </article>' +
 
       '  <div class="grid grid-cols-1 md:grid-cols-2 gap-3">' + optionsHtml + '</div>' +
@@ -329,7 +346,7 @@
 
       (answered
         ? '<button type="button" data-action="next-question" ' +
-          'class="w-full min-h-[52px] px-4 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-base shadow-sm transition-colors">' +
+          'class="w-full min-h-[52px] px-4 rounded-2xl bg-sky-700 hover:bg-sky-800 text-white font-extrabold text-base shadow-sm transition-colors">' +
           (isLast ? 'Xem kết quả xếp loại tay nghề →' : 'Tình huống tiếp theo (' + (state.currentIndex + 2) + '/' + total + ') →') +
           '</button>'
         : '') +

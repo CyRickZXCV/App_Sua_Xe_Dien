@@ -397,7 +397,7 @@
           action: 'Thay giắc chịu tải mới (giắc Anderson / cốt đồng bấm chặt), siết chặt ốc cọc bình, thay CB tổng mới nếu bị yếu.'
         }
       ],
-      workshopTip: 'Đừng bao giờ phán bình tốt chỉ bằng cách đo đứng yên thấy 50V! Luôn kẹp VOM đo lúc CÓ TẢI (xem kỹ Bài 4) trước khi kết luận cho khách.'
+      workshopTip: 'Đừng bao giờ phán bình tốt chỉ bằng cách đo đứng yên thấy 50V! Luôn kẹp VOM đo lúc CÓ TẢI (xem kỹ Bài 7) trước khi kết luận cho khách.'
     },
     {
       id: 'issue_10_error_code_m_e',
@@ -860,4 +860,114 @@
       workshopTip: 'Mẹo nhanh: 50% ca báo lỗi Hình Tay ga trên YADEA/VinFast là do tay ga bị kẹt không hồi hết về vị trí 0 (áp thả > 1.1V) hoặc nước mưa chui vào công tắc tay ga!'
     }
   ];
+
+  // Structured 5-second VOM step metadata (blackProbe, redProbe, diagramType, safetyWarning)
+  // Attached strictly inside data/common_issues.js per RULES.md #2
+  var ISSUE_VOM_META = {
+    'issue_01_no_power': [
+      { safetyWarning: 'Chuyển đúng thang DC 200V, giữ 2 đầu que đo tách nhau tránh chạm chập cực bình 48V–72V.', blackProbe: 'Cực ÂM tổng (−) màu Đen của bộ bình / giắc pin.', redProbe: 'Cực DƯƠNG tổng (+) màu Đỏ của bộ bình / giắc pin.', diagramType: 'battery_pack' },
+      { blackProbe: 'Dây ÂM tổng (−) màu Đen.', redProbe: 'Đầu RA của CB tổng (đang gạt ON) và đầu sau cầu chì tổng.', diagramType: 'fuse_cb' },
+      { blackProbe: 'Dây ÂM chung (−) ở đầu xe hoặc cọc âm bình.', redProbe: 'Đo dây VÀO ổ khóa (Đỏ), sau đó bật chìa ON đo dây SAU khóa (Cam/Tím).', diagramType: 'ignition_key' }
+    ],
+    'issue_02_no_throttle': [
+      { safetyWarning: 'Dựng chắc chân chống giữa trước khi thử rút giắc ngắt phanh.' },
+      { safetyWarning: 'Dựng chân chống giữa, cẩn thận không chập dây Đỏ (+5V) với dây Đen khi chọc que đo.', blackProbe: 'Dây ĐEN trên giắc 3 dây tay ga.', redProbe: 'Đo dây ĐỎ (+5V) trước, sau đó chuyển sang dây TÍN HIỆU (Xanh lá/Trắng) và vặn ga từ 0% lên 100%.', diagramType: 'throttle_3pin' },
+      { blackProbe: 'Dây ĐEN trên giắc 5 dây Mắt Hall.', redProbe: 'Lần lượt chọc vào 3 dây Vàng, Xanh lá, Xanh dương khi quay chậm bánh sau.', diagramType: 'hall_5pin' }
+    ],
+    'issue_03_jerky_motor': [
+      { safetyWarning: 'BẮT BUỘC tắt CB tổng + tháo rời 3 dây pha khỏi IC + chờ 30 giây xả tụ trước khi đo thang Ω!', blackProbe: '1 dây pha phía động cơ (Vàng / Xanh lá / Xanh dương).', redProbe: 'Lần lượt 2 dây pha còn lại phía động cơ để kiểm tra 3 cặp có đều nhau không.', diagramType: 'phase_3wire' },
+      { blackProbe: 'Dây ĐEN trên giắc 5 dây Mắt Hall (đang cắm IC, bật khóa ON).', redProbe: 'Lần lượt dây Vàng, Xanh lá, Xanh dương trong khi xoay chậm bánh sau.', diagramType: 'hall_5pin' },
+      { safetyWarning: 'Tắt CB và rút HẲN nguồn bình ra khỏi IC, chờ 30 giây xả tụ trước khi đo thang Diode/Ω!', blackProbe: 'Dây ĐỎ to (Dương nguồn IC) hoặc dây ĐEN to (Âm nguồn IC).', redProbe: 'Lần lượt chọc vào 3 dây pha (Vàng, Xanh lá, Xanh dương) phía cục IC.', diagramType: 'phase_3wire' }
+    ],
+    'issue_04_heavy_wheel': [
+      { safetyWarning: 'Gạt CB tổng OFF và chờ 30 giây xả tụ trước khi mở ốc tách 3 dây pha khỏi IC!' },
+      { safetyWarning: 'Đảm bảo IC đã ngắt nguồn hoàn toàn trước khi vặn VOM sang thang Thông mạch / Diode!', blackProbe: 'Dây nguồn to ĐỎ (+) hoặc ĐEN (−) của cục IC.', redProbe: 'Lần lượt 3 dây pha (Vàng, Xanh lá, Xanh dương) trên cục IC.', diagramType: 'phase_3wire' }
+    ],
+    'issue_05_auto_run': [
+      { safetyWarning: 'BẮT BUỘC dựng vững chân chống giữa cho bánh sau hổng đất trước khi bật khóa kiểm tra!' },
+      { safetyWarning: 'Giữ xe trên chân chống giữa, không chạm vào tay ga khi đo.', blackProbe: 'Dây ĐEN trên giắc 3 dây tay ga.', redProbe: 'Dây TÍN HIỆU (Xanh lá / Trắng) ở trạng thái THẢ HẾT GA.', diagramType: 'throttle_3pin' }
+    ],
+    'issue_06_charger_always_green': [
+      { safetyWarning: 'Đầu sạc có điện áp 55V–88V DC — giữ 2 mũi que đo tách xa nhau, không để chạm nhau!', blackProbe: 'Chân ÂM (−) trên đầu phích cắm của cục sạc (đang cắm ổ 220V).', redProbe: 'Chân DƯƠNG (+) trên đầu phích cắm của cục sạc.', diagramType: 'charger_port' },
+      { safetyWarning: 'Rút hẳn cục sạc ra trước khi đo cổng sạc trên xe.', blackProbe: 'Chân ÂM (−) bên trong cổng sạc trên thân xe.', redProbe: 'Chân DƯƠNG (+) bên trong cổng sạc trên thân xe.', diagramType: 'charger_port' }
+    ],
+    'issue_07_charger_hot_no_cutoff': [
+      { safetyWarning: 'Rút cục sạc khỏi xe ngay nếu thấy bình nóng rát hoặc có mùi lưu huỳnh (trứng thối)!', blackProbe: 'Chân ÂM (−) đầu cắm cục sạc.', redProbe: 'Chân DƯƠNG (+) đầu cắm cục sạc để kiểm tra xem sạc có vọt quá áp không.', diagramType: 'charger_port' },
+      { blackProbe: 'Cực ÂM (−) của từng bình ắc quy 12V lẻ.', redProbe: 'Cực DƯƠNG (+) của từng bình 12V lẻ để tìm bình chết/lệch áp.', diagramType: 'single_battery' }
+    ],
+    'issue_08_no_lights_horn': [
+      { safetyWarning: 'Đầu vào cục Đổi nguồn là điện áp cao 48V–72V — chọn đúng thang DC 200V!', blackProbe: 'Dây ĐEN (Âm chung) trên giắc 3 dây cục Đổi nguồn 12V.', redProbe: 'Dây ĐỎ (Đầu vào 48V–72V sau khóa) trên giắc cục Đổi nguồn.', diagramType: 'converter_12v' },
+      { safetyWarning: 'Nếu thấy áp ra > 15V (thông thẳng nguồn cao), rút giắc ngay tránh cháy dàn đèn LED!', blackProbe: 'Dây ĐEN (Âm chung) trên giắc cục Đổi nguồn 12V.', redProbe: 'Dây VÀNG (Đầu ra 12V) trên giắc cục Đổi nguồn khi chìa khóa ON.', diagramType: 'converter_12v' },
+      { blackProbe: 'Dây ÂM chung (−) ở cụm đầu đèn.', redProbe: 'Dây nguồn +12V (Vàng/Nâu) sau cầu chì 12V tới cùm công tắc đèn/còi.', diagramType: 'converter_12v' }
+    ],
+    'issue_09_power_cut_riding': [
+      { safetyWarning: 'Dựng vững chân chống giữa; chỉ kéo ga + rà nhẹ phanh sau 3–5 giây tránh nóng động cơ.', blackProbe: 'Cực ÂM tổng (−) bộ bình ắc quy.', redProbe: 'Cực DƯƠNG tổng (+) bộ bình, nhìn số V tụt xuống bao nhiêu lúc kéo ga.', diagramType: 'battery_pack' },
+      { safetyWarning: 'Cẩn thận bỏng tay nếu giắc nguồn tổng hoặc CB đang nóng chảy!', blackProbe: 'Cực ÂM tổng (−) bộ bình.', redProbe: 'Đo áp trước và sau giắc nguồn / CB khi kéo ga để kiểm tra sụt áp mô-ve.', diagramType: 'fuse_cb' }
+    ],
+    'issue_10_error_code_m_e': [
+      {},
+      { blackProbe: 'Dây ĐEN trên giắc 5 dây Hall (lỗi M) hoặc giắc 3 dây tay ga (lỗi tay ga).', redProbe: '3 dây tín hiệu Hall (khi xoay bánh) hoặc dây tín hiệu tay ga (0.8V→4.2V).', diagramType: 'hall_5pin' },
+      { blackProbe: 'Dây ÂM tổng (−).', redProbe: 'Đo kiểm nguồn cấp đồng hồ & vệ sinh giắc 1 dây SIF / mạng CAN.', diagramType: 'ignition_key' }
+    ],
+    'issue_11_unbalanced_cell': [
+      { blackProbe: 'Cực ÂM (−) từng bình 12V lẻ trong bộ.', redProbe: 'Cực DƯƠNG (+) từng bình 12V lẻ (lúc xe đứng yên, chưa tải).', diagramType: 'single_battery' },
+      { safetyWarning: 'Dựng chắc chân chống giữa trước khi kéo ga đo tải từng bình lẻ!', blackProbe: 'Cực ÂM (−) từng bình 12V lẻ.', redProbe: 'Cực DƯƠNG (+) từng bình đó trong lúc kéo ga + rà nhẹ phanh 3–5 giây.', diagramType: 'single_battery' }
+    ],
+    'issue_12_alarm_lock': [
+      {},
+      { safetyWarning: 'Tắt CB tổng trước khi rút giắc hộp chống trộm ra khỏi IC.' }
+    ],
+    'issue_13_reverse_3speed': [
+      { safetyWarning: 'BẮT BUỘC tắt chìa khóa OFF trước khi vặn VOM sang thang Ω Thông mạch!', blackProbe: 'Dây chung (thường màu Đen) của cụm nút 3 tốc độ / nút R.', redProbe: 'Từng dây tín hiệu số 1 / số 3 / số lùi R khi bấm giữ nút.', diagramType: 'brake_switch' },
+      { safetyWarning: 'Dựng vững chân chống giữa cho bánh sau hổng đất trước khi kích thử chân số lùi tại IC!' }
+    ],
+    'issue_14_brake_light_switch': [
+      { safetyWarning: 'Tắt chìa khóa OFF và rút giắc công tắc tay phanh trước khi đo thang Ω Thông mạch!', blackProbe: '1 trong 2 chân của công tắc tay phanh (trái / phải).', redProbe: 'Chân còn lại của công tắc, bóp và nhả tay phanh để nghe còi BÍP đóng/ngắt.', diagramType: 'brake_switch' },
+      { blackProbe: 'Dây ÂM chung (−) tại đuôi đèn hậu.', redProbe: 'Dây dương đèn phanh hậu khi bóp tay phanh (chìa khóa ON).', diagramType: 'brake_switch' }
+    ],
+    'issue_15_brake_drag_drain': [
+      { safetyWarning: 'Cẩn thận bỏng tay nếu đĩa phanh vừa bị bó kẹt lâu!' },
+      { blackProbe: 'Cực ÂM tổng (−) bộ bình.', redProbe: 'Cực DƯƠNG tổng (+) bộ bình để kiểm tra áp ổn định sau khi xả kẹt phanh.', diagramType: 'battery_pack' }
+    ],
+    'issue_16_rain_wash_glitch': [
+      { safetyWarning: 'TẮT CB TỔNG NGAY! Không cố vặn ga khi xe vừa ngập nước kẻo chập chết IC!' },
+      { safetyWarning: 'Chỉ đo thang Ω 200Ω khi đã tắt CB và rút rời 3 dây pha khỏi IC!', blackProbe: 'Vỏ nhôm / trục thép động cơ (đo rò vỏ) hoặc dây ĐEN giắc Hall/tay ga (đo 5V).', redProbe: 'Lần lượt 3 dây pha (thang Ω) hoặc dây +5V/tín hiệu (thang DC 20V sau khi xì khô).', diagramType: 'phase_3wire' }
+    ],
+    'issue_17_full_bars_instant_drop': [
+      { safetyWarning: 'Dựng chắc chân chống giữa trước khi kéo ga đo sụt áp tải!', blackProbe: 'Cực ÂM tổng (−) bộ bình.', redProbe: 'Cực DƯƠNG tổng (+) bộ bình — so số V lúc đứng yên với lúc kéo ga.', diagramType: 'battery_pack' },
+      { blackProbe: 'Dây ÂM tổng (−) ngay trên giắc nguồn IC.', redProbe: 'Dây DƯƠNG tổng (+) ngay trên giắc nguồn IC (so với áp đo trực tiếp tại cọc bình).', diagramType: 'fuse_cb' }
+    ],
+    'issue_18_melted_connector': [
+      { safetyWarning: 'BẮT BUỘC tắt CB tổng + rút giắc nguồn bình + xả tụ 30 giây trước khi cắt dây bị cháy!' },
+      { safetyWarning: 'Giữ nguyên trạng thái TẮT CB trước khi đo kiểm thông mạch bằng thang Ω!', blackProbe: '1 dây pha (hoặc dây ÂM nguồn IC).', redProbe: 'Các dây còn lại để chắc chắn không còn chập trước khi bật lại CB tổng.', diagramType: 'phase_3wire' }
+    ],
+    'issue_19_ignition_nfc_glitch': [
+      { blackProbe: 'Dây ÂM chung (−) ở đầu xe.', redProbe: 'Dây SAU Ổ KHÓA khi bật ON và lắc nhẹ chìa khóa xem áp có chập chờn không.', diagramType: 'ignition_key' },
+      { blackProbe: 'Dây ÂM chung (−) tại giắc đầu đọc NFC / Smartkey.', redProbe: 'Dây DƯƠNG nguồn chờ 48V/60V cấp vào đầu đọc NFC.', diagramType: 'ignition_key' }
+    ],
+    'issue_20_motor_grinding_noise': [
+      { safetyWarning: 'Gạt CB tổng về OFF trước khi kiểm tra độ rơ trục bánh sau.' },
+      { safetyWarning: 'Ngắt nguồn hoàn toàn và rút rời 3 dây pha trước khi đo thang Ω!', blackProbe: 'Trục thép / vỏ động cơ (kiểm tra rò vỏ) và từng dây pha.', redProbe: 'Lần lượt 3 dây pha động cơ sau khi mở nắp kiểm tra bạc đạn & nam châm.', diagramType: 'phase_3wire' }
+    ],
+    'issue_21_charger_blinking_bms': [
+      { safetyWarning: 'TUYỆT ĐỐI không cắm nhầm sạc ắc quy chì sang Pin Lithium/LFP!', blackProbe: 'Chân ÂM (−) đầu cắm sạc chuẩn.', redProbe: 'Chân DƯƠNG (+) đầu cắm sạc chuẩn để đối chiếu điện áp.', diagramType: 'charger_port' },
+      { safetyWarning: 'Không chạm chập 2 cực giắc Pin Lithium/LFP (dòng ngắn mạch cực lớn!).', blackProbe: 'Cực ÂM (−) trên giắc ngõ ra Pin Lithium / LFP.', redProbe: 'Cực DƯƠNG (+) trên giắc ngõ ra Pin Lithium / LFP.', diagramType: 'battery_pack' }
+    ],
+    'issue_22_yadea_vinfast_dash_icons': [
+      { safetyWarning: 'Thả hoàn toàn tay ga và 2 tay phanh trước khi bật lại CB tổng.' },
+      { blackProbe: 'Dây ĐEN trên giắc cụm báo lỗi (Tay ga / Mắt Hall / Cọc âm bình).', redProbe: 'Dây tín hiệu tương ứng (Tay ga 0.8–4.2V / Hall nhảy 0–5V / Áp bình).', diagramType: 'hall_5pin' }
+    ]
+  };
+
+  (window.App.Data.commonIssues || []).forEach(function (issue) {
+    var list = ISSUE_VOM_META[issue.id];
+    if (!list || !Array.isArray(issue.vomChecks)) return;
+    issue.vomChecks.forEach(function (chk, idx) {
+      var meta = list[idx];
+      if (!meta) return;
+      Object.keys(meta).forEach(function (k) {
+        chk[k] = meta[k];
+      });
+    });
+  });
 })();

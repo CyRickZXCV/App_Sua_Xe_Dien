@@ -618,7 +618,7 @@
           content: result.sections.identify,
           wrapClass: 'border-sky-300 dark:border-sky-800/80 bg-sky-50/80 dark:bg-sky-950/30',
           titleClass: 'text-sky-900 dark:text-sky-300',
-          badgeClass: 'bg-sky-600 text-white'
+          badgeClass: 'bg-sky-700 text-white'
         },
         {
           num: '3',
@@ -627,7 +627,7 @@
           content: result.sections.vomSteps,
           wrapClass: 'border-emerald-300 dark:border-emerald-800/80 bg-emerald-50/80 dark:bg-emerald-950/30',
           titleClass: 'text-emerald-900 dark:text-emerald-300',
-          badgeClass: 'bg-emerald-600 text-white'
+          badgeClass: 'bg-emerald-700 text-white'
         },
         {
           num: '4',
@@ -636,7 +636,7 @@
           content: result.sections.conclusion,
           wrapClass: 'border-violet-300 dark:border-violet-800/80 bg-violet-50/80 dark:bg-violet-950/30',
           titleClass: 'text-violet-900 dark:text-violet-300',
-          badgeClass: 'bg-violet-600 text-white'
+          badgeClass: 'bg-violet-700 text-white'
         }
       ];
 
@@ -646,9 +646,9 @@
           '  <div class="flex items-center gap-2">' +
           '    <span class="w-6 h-6 rounded-full text-xs font-extrabold flex items-center justify-center shrink-0 ' + c.badgeClass + '">' + c.num + '</span>' +
           '    <i data-lucide="' + c.icon + '" aria-hidden="true" class="w-4 h-4 shrink-0 ' + c.titleClass + '"></i>' +
-          '    <h2 class="text-sm sm:text-base font-extrabold leading-snug ' + c.titleClass + '">' + esc(c.title) + '</h2>' +
+          '    <h3 class="text-base font-extrabold leading-snug ' + c.titleClass + '">' + esc(c.title) + '</h3>' +
           '  </div>' +
-          '  <div class="text-sm text-slate-800 dark:text-slate-200 space-y-1.5">' +
+          '  <div class="text-base text-slate-900 dark:text-slate-100 space-y-1.5 leading-relaxed">' +
           formatSafeMarkdown(c.content) +
           '  </div>' +
           '</article>'
@@ -656,11 +656,11 @@
       }).join('');
     } else {
       bodyHtml =
-        '<div class="rounded-xl border border-amber-300 dark:border-amber-700/80 bg-amber-50 dark:bg-amber-950/35 p-3 text-xs sm:text-sm font-semibold text-amber-900 dark:text-amber-200 flex items-start gap-2">' +
+        '<div class="rounded-xl border border-amber-300 dark:border-amber-700/80 bg-amber-50 dark:bg-amber-950/35 p-3 text-sm font-semibold text-amber-950 dark:text-amber-100 flex items-start gap-2">' +
         '  <i data-lucide="shield-alert" aria-hidden="true" class="w-4 h-4 shrink-0 mt-0.5"></i>' +
         '  <span>Nhớ tắt CB tổng trước khi tháo lắp dây và luôn kiểm tra lại bằng VOM đúng thang DC V / Ohm.</span>' +
         '</div>' +
-        '<article class="rounded-xl border border-slate-300 dark:border-vscode-border bg-slate-50 dark:bg-vscode-elevated p-4 text-sm text-slate-800 dark:text-slate-200 space-y-2">' +
+        '<article class="rounded-xl border border-slate-300 dark:border-cyan-500/20 bg-slate-50 dark:bg-[#0B1120] p-4 text-base text-slate-900 dark:text-slate-100 space-y-2 leading-relaxed">' +
         formatSafeMarkdown(result.rawText) +
         '</article>';
     }
@@ -679,14 +679,14 @@
       '  <div class="space-y-2.5">' + bodyHtml + '</div>' +
       '  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">' +
       '    <button type="button" data-action="save-ai-to-caselog" ' +
-      '      class="min-h-[52px] px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-sm transition-colors ' +
+      '      class="min-h-[52px] px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-sm transition-colors ' +
       '      focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500">' +
       '      <i data-lucide="clipboard-plus" aria-hidden="true" class="w-5 h-5 shrink-0"></i>' +
       '      <span>Lưu ca này sang Nhật ký</span>' +
       '    </button>' +
       '    <button type="button" data-action="reset-ai-case" ' +
-      '      class="min-h-[48px] px-4 rounded-xl border border-slate-300 dark:border-vscode-border bg-slate-100 hover:bg-slate-200 dark:bg-vscode-elevated dark:hover:bg-[#38383d] ' +
-      '      text-slate-800 dark:text-slate-100 font-bold text-sm flex items-center justify-center gap-2 transition-colors ' +
+      '      class="min-h-[48px] px-4 rounded-xl border border-slate-300 dark:border-cyan-500/25 bg-slate-100 hover:bg-slate-200 dark:bg-[#182744] dark:hover:bg-slate-700 ' +
+      '      text-slate-900 dark:text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors ' +
       '      focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-500">' +
       '      <i data-lucide="rotate-ccw" aria-hidden="true" class="w-4 h-4 shrink-0"></i>' +
       '      <span>Soi ca khác</span>' +
@@ -715,8 +715,8 @@
         'aria-pressed="' + (active ? 'true' : 'false') + '" ' +
         'class="min-h-[48px] px-3 py-2 rounded-xl border text-left text-xs sm:text-sm font-bold flex items-center gap-2 transition-colors ' +
         (active
-          ? 'border-sky-500 bg-sky-100 text-sky-900 dark:bg-sky-950/80 dark:text-sky-200 dark:border-sky-500'
-          : 'border-slate-300 dark:border-vscode-border bg-slate-50 hover:bg-slate-100 dark:bg-vscode-elevated dark:hover:bg-[#36363b] text-slate-800 dark:text-slate-200') +
+          ? 'border-sky-600 bg-sky-100 text-sky-950 dark:bg-sky-950/80 dark:text-sky-100 dark:border-sky-500'
+          : 'border-slate-300 dark:border-cyan-500/25 bg-slate-50 hover:bg-slate-100 dark:bg-[#182744] dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100') +
         ' focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-500">' +
         '<i data-lucide="' + esc(chip.icon) + '" aria-hidden="true" class="w-4 h-4 shrink-0 text-sky-600 dark:text-sky-400"></i>' +
         '<span class="leading-snug">' + esc(chip.label) + '</span>' +
@@ -783,25 +783,25 @@
       '  <!-- Sticky Modal Header -->' +
       '  <div class="sticky top-0 z-10 px-4 sm:px-5 py-3.5 border-b border-slate-200 dark:border-vscode-border bg-white/95 dark:bg-vscode-surface/95 backdrop-blur flex items-center justify-between gap-2">' +
       '    <div class="flex items-center gap-2.5 min-w-0">' +
-      '      <div class="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">' +
+      '      <div class="w-10 h-10 rounded-xl bg-sky-700 text-white flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">' +
       '        <i data-lucide="sparkles" class="w-5 h-5"></i>' +
       '      </div>' +
       '      <div class="min-w-0">' +
-      '        <h1 id="ai-modal-heading" class="text-base sm:text-lg font-extrabold leading-tight truncate">Trợ lý AI Soi Ảnh &amp; VOM</h1>' +
+      '        <h2 id="ai-modal-heading" class="text-base sm:text-lg font-extrabold leading-tight">AI Soi Ảnh &amp; VOM</h2>' +
       '        <div class="flex items-center gap-1.5 mt-0.5 flex-wrap">' +
-      '          <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full ' +
+      '          <span class="inline-flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-full ' +
       (hasKey
-        ? 'bg-emerald-100 text-emerald-900 dark:bg-emerald-950/80 dark:text-emerald-300'
-        : 'bg-amber-100 text-amber-900 dark:bg-amber-950/80 dark:text-amber-300') + '">' +
+        ? 'bg-emerald-100 text-emerald-950 dark:bg-emerald-950/80 dark:text-emerald-200'
+        : 'bg-amber-100 text-amber-950 dark:bg-amber-950/80 dark:text-amber-200') + '">' +
       (hasKey ? 'Đã cài API Key' : 'Chưa có API Key') +
       '          </span>' +
-      '          <span class="text-[11px] font-semibold text-slate-500 dark:text-vscode-muted truncate">' + esc(state.model) + '</span>' +
+      '          <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 truncate">' + esc(state.model) + '</span>' +
       '        </div>' +
       '      </div>' +
       '    </div>' +
       '    <button type="button" data-action="close-ai-modal" aria-label="Đóng cửa sổ Trợ lý AI" ' +
-      '      class="min-h-[48px] min-w-[48px] rounded-xl border border-slate-300 dark:border-vscode-border bg-slate-100 hover:bg-slate-200 dark:bg-vscode-elevated dark:hover:bg-[#38383d] ' +
-      '      text-slate-700 dark:text-slate-200 flex items-center justify-center shrink-0 transition-colors ' +
+      '      class="min-h-[48px] min-w-[48px] rounded-xl border border-slate-300 dark:border-cyan-500/25 bg-slate-100 hover:bg-slate-200 dark:bg-[#182744] dark:hover:bg-slate-700 ' +
+      '      text-slate-800 dark:text-slate-100 flex items-center justify-center shrink-0 transition-colors ' +
       '      focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-500">' +
       '      <i data-lucide="x" aria-hidden="true" class="w-5 h-5"></i>' +
       '    </button>' +
@@ -836,10 +836,14 @@
       '              <i data-lucide="' + (state.showApiKey ? 'eye-off' : 'eye') + '" aria-hidden="true" class="w-5 h-5"></i>' +
       '            </button>' +
       '          </div>' +
-      '          <p class="text-xs text-slate-600 dark:text-vscode-muted leading-relaxed">' +
-      '            Key chỉ lưu trực tiếp trên máy này (<code class="font-mono">localStorage</code>). Lấy key miễn phí tại ' +
-      '            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="font-bold text-sky-700 dark:text-sky-400 underline">aistudio.google.com/apikey</a>.' +
+      '          <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">' +
+      '            Key chỉ lưu trực tiếp trên máy này (<code class="font-mono">localStorage</code>). Chưa có Key? Bấm nút dưới để lấy miễn phí tại Google AI Studio (không cần Key vẫn dùng được toàn bộ 4 tab offline).' +
       '          </p>' +
+      '          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" ' +
+      '            class="inline-flex items-center justify-center gap-2 min-h-[48px] px-4 rounded-xl border border-sky-400 dark:border-cyan-500/40 bg-sky-50 hover:bg-sky-100 dark:bg-cyan-950/50 dark:hover:bg-cyan-950/80 font-bold text-sm text-sky-900 dark:text-cyan-200 transition-colors">' +
+      '            <i data-lucide="external-link" aria-hidden="true" class="w-4 h-4 shrink-0"></i>' +
+      '            <span>Mở Google AI Studio lấy API Key miễn phí</span>' +
+      '          </a>' +
       '        </div>' +
 
       '        <div class="space-y-1.5">' +
@@ -858,7 +862,7 @@
 
       '        <div class="grid grid-cols-2 gap-2.5 pt-0.5">' +
       '          <button type="button" data-action="save-api-key" ' +
-      '            class="min-h-[48px] px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-sm flex items-center justify-center gap-1.5 transition-colors ' +
+      '            class="min-h-[48px] px-4 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-extrabold text-sm flex items-center justify-center gap-1.5 transition-colors ' +
       '            focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500">' +
       '            <i data-lucide="save" aria-hidden="true" class="w-4 h-4 shrink-0"></i>' +
       '            <span>Lưu Key</span>' +
@@ -899,8 +903,8 @@
       '          <input id="ai-camera-input" name="cameraPhoto" type="file" accept="image/*" capture="environment" class="sr-only">' +
 
       '          <label for="ai-gallery-input" ' +
-      '            class="min-h-[52px] px-4 rounded-xl border border-slate-300 dark:border-vscode-border bg-slate-100 hover:bg-slate-200 dark:bg-vscode-elevated dark:hover:bg-[#38383d] ' +
-      '            text-slate-800 dark:text-slate-100 font-bold text-sm flex items-center justify-center gap-2 cursor-pointer transition-colors">' +
+      '            class="min-h-[52px] px-4 rounded-xl border border-slate-300 dark:border-cyan-500/25 bg-slate-100 hover:bg-slate-200 dark:bg-[#182744] dark:hover:bg-slate-700 ' +
+      '            text-slate-900 dark:text-white font-bold text-sm flex items-center justify-center gap-2 cursor-pointer transition-colors">' +
       '            <i data-lucide="image-plus" aria-hidden="true" class="w-5 h-5 shrink-0"></i>' +
       '            <span>Chọn ảnh có sẵn</span>' +
       '          </label>' +
@@ -934,8 +938,8 @@
       '        <button type="submit" ' + (state.loading || state.imageProcessing ? 'disabled ' : '') +
       '          class="flex-1 min-h-[52px] px-5 rounded-xl font-extrabold text-base flex items-center justify-center gap-2 shadow-sm transition-colors ' +
       (state.loading || state.imageProcessing
-        ? 'bg-sky-500/70 text-white cursor-wait'
-        : 'bg-sky-600 hover:bg-sky-700 text-white') +
+        ? 'bg-sky-700/75 text-white cursor-wait'
+        : 'bg-sky-700 hover:bg-sky-800 text-white') +
       '          focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500">' +
       (state.loading
         ? '<i data-lucide="loader-2" aria-hidden="true" class="w-5 h-5 animate-spin shrink-0"></i><span>Đang gửi AI phân tích...</span>'
@@ -943,8 +947,8 @@
       '        </button>' +
       (state.loading
         ? '<button type="button" data-action="cancel-ai-request" ' +
-          'class="min-h-[52px] px-4 rounded-xl border border-slate-300 dark:border-vscode-border bg-slate-100 hover:bg-slate-200 dark:bg-vscode-elevated dark:hover:bg-[#38383d] ' +
-          'text-slate-800 dark:text-slate-100 font-bold text-sm shrink-0">Hủy</button>'
+          'class="min-h-[52px] px-4 rounded-xl border border-slate-300 dark:border-cyan-500/25 bg-slate-100 hover:bg-slate-200 dark:bg-[#182744] dark:hover:bg-slate-700 ' +
+          'text-slate-900 dark:text-white font-bold text-sm shrink-0">Hủy</button>'
         : '') +
       '      </div>' +
 

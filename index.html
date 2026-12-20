@@ -4,10 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0B1120">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2306b6d4'/%3E%3Cstop offset='1' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M36 10L16 36h14l-2 18 20-26H34l2-18z' fill='%23fff'/%3E%3C/svg%3E">
-  <title>Sổ Tay Thợ Xe Điện — Hồng Sơn &amp; Xuân Nguyệt (V2.5)</title>
+  <title>Sổ Tay Thợ Xe Điện — Hồng Sơn &amp; Xuân Nguyệt (V2.6)</title>
 
-  <!-- Vietnamese-optimized Google Font: Be Vietnam Pro -->
+  <!-- Vietnamese-optimized Google Font (gracefully falls back to system-ui offline) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
@@ -27,11 +29,9 @@
     })();
   </script>
 
-  <!-- Driver.js CSS CDN (Guided Onboarding Tour) -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@latest/dist/driver.css">
-
-  <!-- Tailwind CSS CDN (No build step / Works directly via index.html) -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Pinned Local Vendor Assets (100% offline-ready in workshop, zero @latest CDN risk) -->
+  <link rel="stylesheet" href="assets/vendor/driver.css">
+  <script src="assets/vendor/tailwindcss-3.4.17.js"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -97,67 +97,145 @@
       backdrop-filter: blur(4px);
     }
 
-    /* Driver.js Tour popover styling (EV Cockpit Dark & Light Mode + workshop touch sizes) */
-    .ev-driver-popover {
+    /* Driver.js Tour popover styling (Opaque EV Cockpit Dark & Light Mode + >=48px workshop targets) */
+    .driver-popover.ev-driver-popover {
       border-radius: 1rem !important;
       padding: 1.15rem !important;
-      max-width: min(360px, calc(100vw - 2rem)) !important;
+      max-width: min(350px, calc(100vw - 1.5rem)) !important;
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+      border: 2px solid #0369a1 !important;
+      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.35) !important;
+      opacity: 1 !important;
       font-family: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
     }
-    .dark .ev-driver-popover {
-      background-color: #111C33 !important;
-      color: #f1f5f9 !important;
-      border: 1px solid rgba(34, 211, 238, 0.28) !important;
-      box-shadow: 0 24px 48px rgba(2, 6, 23, 0.75) !important;
+    .driver-popover.ev-driver-popover .driver-popover-title {
+      font-size: 1.05rem !important;
+      line-height: 1.35 !important;
+      padding-right: 2.5rem !important;
+      color: #0f172a !important;
     }
-    .dark .ev-driver-popover .driver-popover-title {
+    .driver-popover.ev-driver-popover .driver-popover-description {
+      font-size: 0.95rem !important;
+      line-height: 1.55 !important;
+      color: #1e293b !important;
+    }
+    .driver-popover.ev-driver-popover .driver-popover-progress-text {
+      font-size: 0.8rem !important;
+      font-weight: 700 !important;
+      color: #334155 !important;
+    }
+    .dark .driver-popover.ev-driver-popover {
+      background-color: #111C33 !important;
+      color: #f8fafc !important;
+      border: 2px solid #22d3ee !important;
+      box-shadow: 0 24px 48px rgba(2, 6, 23, 0.9) !important;
+      opacity: 1 !important;
+    }
+    .dark .driver-popover.ev-driver-popover .driver-popover-title {
       color: #ffffff !important;
     }
-    .dark .ev-driver-popover .driver-popover-description {
+    .dark .driver-popover.ev-driver-popover .driver-popover-description {
+      color: #e2e8f0 !important;
+    }
+    .dark .driver-popover.ev-driver-popover .driver-popover-progress-text {
       color: #cbd5e1 !important;
     }
-    .dark .ev-driver-popover .driver-popover-progress-text {
-      color: #94a3b8 !important;
-    }
-    .dark .ev-driver-popover .driver-popover-arrow-side-left.driver-popover-arrow {
+    .dark .driver-popover.ev-driver-popover .driver-popover-arrow-side-left.driver-popover-arrow {
       border-left-color: #111C33 !important;
     }
-    .dark .ev-driver-popover .driver-popover-arrow-side-right.driver-popover-arrow {
+    .dark .driver-popover.ev-driver-popover .driver-popover-arrow-side-right.driver-popover-arrow {
       border-right-color: #111C33 !important;
     }
-    .dark .ev-driver-popover .driver-popover-arrow-side-top.driver-popover-arrow {
+    .dark .driver-popover.ev-driver-popover .driver-popover-arrow-side-top.driver-popover-arrow {
       border-top-color: #111C33 !important;
     }
-    .dark .ev-driver-popover .driver-popover-arrow-side-bottom.driver-popover-arrow {
+    .dark .driver-popover.ev-driver-popover .driver-popover-arrow-side-bottom.driver-popover-arrow {
       border-bottom-color: #111C33 !important;
     }
-    .ev-driver-popover .driver-popover-footer {
+    .driver-popover.ev-driver-popover .driver-popover-footer {
       gap: 0.5rem;
       margin-top: 1rem;
+      align-items: center;
     }
-    .ev-driver-popover .driver-popover-next-btn,
-    .ev-driver-popover .driver-popover-prev-btn {
-      min-height: 44px !important;
-      padding: 0.5rem 0.9rem !important;
+    .driver-popover.ev-driver-popover .driver-popover-next-btn,
+    .driver-popover.ev-driver-popover .driver-popover-prev-btn {
+      min-height: 48px !important;
+      padding: 0.55rem 0.95rem !important;
       border-radius: 0.75rem !important;
-      font-size: 0.85rem !important;
+      font-size: 0.9rem !important;
       font-weight: 700 !important;
       text-shadow: none !important;
     }
-    .ev-driver-popover .driver-popover-next-btn {
-      background-color: #0284c7 !important;
+    .driver-popover.ev-driver-popover .driver-popover-next-btn {
+      background-color: #0369a1 !important;
       color: #ffffff !important;
-      border: 1px solid #06b6d4 !important;
+      border: 1px solid #0284c7 !important;
     }
-    .dark .ev-driver-popover .driver-popover-prev-btn {
+    .driver-popover.ev-driver-popover .driver-popover-prev-btn {
+      background-color: #f1f5f9 !important;
+      color: #0f172a !important;
+      border: 1px solid #cbd5e1 !important;
+    }
+    .dark .driver-popover.ev-driver-popover .driver-popover-prev-btn {
       background-color: #182744 !important;
-      color: #e2e8f0 !important;
-      border: 1px solid rgba(34, 211, 238, 0.25) !important;
+      color: #f1f5f9 !important;
+      border: 1px solid rgba(34, 211, 238, 0.35) !important;
     }
-    .ev-driver-popover .driver-popover-close-btn {
-      min-width: 36px;
-      min-height: 36px;
-      color: #94a3b8 !important;
+    .driver-popover.ev-driver-popover .driver-popover-prev-btn.driver-popover-btn-disabled {
+      opacity: 0.55 !important;
+      cursor: not-allowed !important;
+    }
+    .driver-popover.ev-driver-popover .driver-popover-close-btn {
+      min-width: 48px !important;
+      min-height: 48px !important;
+      width: 48px !important;
+      height: 48px !important;
+      font-size: 1.35rem !important;
+      color: #334155 !important;
+      top: 0.25rem !important;
+      right: 0.25rem !important;
+      border-radius: 0.75rem !important;
+    }
+    .dark .driver-popover.ev-driver-popover .driver-popover-close-btn {
+      color: #e2e8f0 !important;
+    }
+
+    /* Large touch-friendly slider thumb for oily hands (Lesson 4 Throttle Simulator) */
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 9999px;
+      background: #0369a1;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 32px;
+      height: 32px;
+      border-radius: 9999px;
+      background: #0369a1;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+    }
+
+    /* Inline glossary highlight mark */
+    mark.ev-term-mark {
+      background: transparent;
+      color: inherit;
+      font-weight: 700;
+      text-decoration: underline dotted 2px #0284c7;
+      text-underline-offset: 4px;
+      cursor: pointer;
+      border-radius: 0.25rem;
+      padding: 0 0.1rem;
+    }
+    .dark mark.ev-term-mark {
+      text-decoration-color: #22d3ee;
+      color: #a5f3fc;
     }
 
     /* Touch usability for workshop screens */
@@ -176,18 +254,18 @@
 <body class="min-h-screen bg-[#F1F5F9] text-slate-900 dark:bg-[#0B1120] dark:text-slate-100 font-sans antialiased selection:bg-cyan-500/30">
 
   <!-- Sticky Top Header (EV Cockpit Glass) -->
-  <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-cyan-500/20 bg-white/90 dark:bg-[#0B1120]/85 backdrop-blur-md">
-    <div class="max-w-5xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
-      <div id="app-header-brand" class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-cyan-500/25" aria-hidden="true">
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-cyan-500/20 bg-white/95 dark:bg-[#0B1120]/95 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-3 sm:px-5 py-2 flex items-center justify-between gap-2">
+      <div id="app-header-brand" class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <div class="hidden sm:flex w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-600 to-emerald-600 text-white items-center justify-center shrink-0 shadow-md shadow-cyan-500/20" aria-hidden="true">
           <i data-lucide="zap" class="w-5 h-5"></i>
         </div>
         <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <h1 class="text-sm sm:text-lg font-extrabold text-slate-900 dark:text-white leading-tight truncate">Sổ Tay Thợ Xe Điện</h1>
-            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-extrabold tracking-wide bg-cyan-100 text-cyan-900 dark:bg-cyan-500/15 dark:text-cyan-300 border border-cyan-300/70 dark:border-cyan-500/30">V2.5</span>
+          <div class="flex items-center gap-1.5">
+            <h1 class="text-[15px] sm:text-lg font-extrabold text-slate-900 dark:text-white leading-tight whitespace-nowrap">Sổ Tay Thợ Xe Điện</h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-xs font-extrabold tracking-wide bg-sky-100 text-sky-900 dark:bg-cyan-500/15 dark:text-cyan-300 border border-sky-300 dark:border-cyan-500/30">V2.6</span>
           </div>
-          <p class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 truncate">Hồng Sơn • Xuân Nguyệt • EV Cockpit V2.5</p>
+          <p class="text-xs font-medium text-slate-600 dark:text-slate-300 whitespace-nowrap">Hồng Sơn • Xuân Nguyệt</p>
         </div>
       </div>
 
@@ -198,6 +276,15 @@
       </div>
     </div>
   </header>
+
+  <!-- Friendly Offline Status Banner (auto-visible only when device loses network) -->
+  <div id="app-offline-banner" hidden role="status" aria-live="polite"
+    class="max-w-5xl mx-auto px-3 sm:px-5 pt-3">
+    <div class="rounded-2xl border-2 border-amber-500 bg-amber-50 dark:bg-amber-950/60 px-4 py-3 text-base font-semibold text-amber-950 dark:text-amber-100 flex items-start gap-2.5 shadow-sm">
+      <i data-lucide="wifi-off" aria-hidden="true" class="w-5 h-5 text-amber-700 dark:text-amber-300 shrink-0 mt-0.5"></i>
+      <span>Đang mất mạng ở xưởng — Bắt bệnh, Sơ đồ dây, Bài học, Quiz &amp; Nhật ký vẫn hoạt động bình thường (chỉ AI Soi Ảnh cần có mạng).</span>
+    </div>
+  </div>
 
   <!-- Main Workspace Container (Wide Bento Canvas) -->
   <main id="app-main" class="max-w-5xl mx-auto px-3 sm:px-5 pt-4 sm:pt-5 safe-bottom-pad">
@@ -217,12 +304,12 @@
       <div class="space-y-4">
         <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-slate-200/80 dark:bg-[#111C33]/90 dark:backdrop-blur-md border border-slate-200/80 dark:border-cyan-500/20 shadow-sm" role="tablist" aria-label="Chế độ Học và Luyện">
           <button type="button" id="subtab-btn-lessons" role="tab" aria-selected="true" aria-controls="subpanel-lessons" data-subtab="lessons"
-            class="min-h-[48px] px-3 rounded-xl font-extrabold text-sm flex items-center justify-center gap-1.5 transition-colors bg-white dark:bg-gradient-to-r dark:from-cyan-600 dark:to-sky-600 text-sky-700 dark:text-white shadow-sm">
+            class="min-h-[48px] px-3 rounded-xl font-extrabold text-sm sm:text-base flex items-center justify-center gap-1.5 transition-colors bg-white dark:bg-sky-700 text-sky-800 dark:text-white shadow-sm">
             <i data-lucide="graduation-cap" aria-hidden="true" class="w-4 h-4 shrink-0"></i>
             <span>Bài học (<span id="lessons-count-badge">10</span>)</span>
           </button>
           <button type="button" id="subtab-btn-quiz" role="tab" aria-selected="false" aria-controls="subpanel-quiz" data-subtab="quiz"
-            class="min-h-[48px] px-3 rounded-xl font-extrabold text-sm flex items-center justify-center gap-1.5 transition-colors text-slate-700 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-[#182744]">
+            class="min-h-[48px] px-3 rounded-xl font-extrabold text-sm sm:text-base flex items-center justify-center gap-1.5 transition-colors text-slate-700 dark:text-slate-200 hover:bg-white/70 dark:hover:bg-[#182744]">
             <i data-lucide="award" aria-hidden="true" class="w-4 h-4 shrink-0"></i>
             <span>Thử tay nghề (Quiz)</span>
           </button>
@@ -246,44 +333,44 @@
     <div id="app-live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
   </main>
 
-  <!-- Floating Dock 4-Tab Bottom Navigation Bar -->
+  <!-- Floating Dock 4-Tab Bottom Navigation Bar (Solid opaque frosted glass: /95) -->
   <nav aria-label="Điều hướng chính" class="fixed bottom-0 inset-x-0 z-30 pointer-events-none px-3 safe-nav-pad">
-    <div class="pointer-events-auto max-w-md mx-auto mb-3 rounded-2xl border border-slate-200/90 dark:border-cyan-500/25 bg-white/92 dark:bg-[#111C33]/92 backdrop-blur-xl shadow-xl shadow-slate-900/10 dark:shadow-black/50 p-1.5">
+    <div class="pointer-events-auto max-w-md mx-auto mb-3 rounded-2xl border border-slate-300 dark:border-cyan-500/35 bg-white/95 dark:bg-[#111C33]/95 backdrop-blur-xl shadow-2xl shadow-slate-900/15 dark:shadow-black/70 p-1.5">
       <div class="grid grid-cols-4 gap-1" role="tablist" aria-label="4 mục chính của ứng dụng">
         <button type="button" id="tab-btn-diagnoser" role="tab" aria-selected="true" aria-controls="panel-diagnoser" data-tab="diagnoser"
-          class="relative min-h-[56px] rounded-xl px-1 py-1.5 flex flex-col items-center justify-center gap-0.5 text-xs font-bold transition-all text-sky-700 dark:text-cyan-300 bg-sky-50/90 dark:bg-cyan-500/15">
+          class="relative min-h-[56px] rounded-xl px-1 py-1.5 flex flex-col items-center justify-center gap-0.5 text-xs font-bold transition-all text-sky-800 dark:text-cyan-300 bg-sky-100/90 dark:bg-cyan-500/20">
           <i data-lucide="wrench" aria-hidden="true" class="w-5 h-5"></i>
           <span class="leading-tight">Bắt bệnh</span>
-          <span data-tab-indicator class="w-7 h-1 rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 shadow-[0_0_8px_rgba(34,211,238,0.85)] mt-0.5" aria-hidden="true"></span>
+          <span data-tab-indicator class="w-7 h-1 rounded-full bg-gradient-to-r from-cyan-500 to-emerald-400 shadow-[0_0_8px_rgba(34,211,238,0.85)] mt-0.5" aria-hidden="true"></span>
         </button>
 
         <button type="button" id="tab-btn-wiring" role="tab" aria-selected="false" aria-controls="panel-wiring" data-tab="wiring"
-          class="relative min-h-[56px] rounded-xl px-1 py-1.5 flex flex-col items-center justify-center gap-0.5 text-xs font-bold transition-all text-slate-600 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-[#182744]/80">
+          class="relative min-h-[56px] rounded-xl px-1 py-1.5 flex flex-col items-center justify-center gap-0.5 text-xs font-bold transition-all text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#182744]">
           <i data-lucide="git-branch" aria-hidden="true" class="w-5 h-5"></i>
           <span class="leading-tight">Sơ đồ dây</span>
-          <span data-tab-indicator class="hidden w-7 h-1 rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 shadow-[0_0_8px_rgba(34,211,238,0.85)] mt-0.5" aria-hidden="true"></span>
+          <span data-tab-indicator class="hidden w-7 h-1 rounded-full bg-gradient-to-r from-cyan-500 to-emerald-400 shadow-[0_0_8px_rgba(34,211,238,0.85)] mt-0.5" aria-hidden="true"></span>
         </button>
 
         <button type="button" id="tab-btn-learn" role="tab" aria-selected="false" aria-controls="panel-learn" data-tab="learn"
-          class="relative min-h-[56px] rounded-xl px-1 py-1.5 flex flex-col items-center justify-center gap-0.5 text-xs font-bold transition-all text-slate-600 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-[#182744]/80">
+          class="relative min-h-[56px] rounded-xl px-1 py-1.5 flex flex-col items-center justify-center gap-0.5 text-xs font-bold transition-all text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#182744]">
           <i data-lucide="book-open" aria-hidden="true" class="w-5 h-5"></i>
           <span class="leading-tight">Học &amp; Luyện</span>
-          <span data-tab-indicator class="hidden w-7 h-1 rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 shadow-[0_0_8px_rgba(34,211,238,0.85)] mt-0.5" aria-hidden="true"></span>
+          <span data-tab-indicator class="hidden w-7 h-1 rounded-full bg-gradient-to-r from-cyan-500 to-emerald-400 shadow-[0_0_8px_rgba(34,211,238,0.85)] mt-0.5" aria-hidden="true"></span>
         </button>
 
         <button type="button" id="tab-btn-caselog" role="tab" aria-selected="false" aria-controls="panel-caselog" data-tab="caselog"
-          class="relative min-h-[56px] rounded-xl px-1 py-1.5 flex flex-col items-center justify-center gap-0.5 text-xs font-bold transition-all text-slate-600 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-[#182744]/80">
+          class="relative min-h-[56px] rounded-xl px-1 py-1.5 flex flex-col items-center justify-center gap-0.5 text-xs font-bold transition-all text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#182744]">
           <i data-lucide="clipboard-list" aria-hidden="true" class="w-5 h-5"></i>
           <span class="leading-tight">Nhật ký</span>
-          <span data-tab-indicator class="hidden w-7 h-1 rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 shadow-[0_0_8px_rgba(34,211,238,0.85)] mt-0.5" aria-hidden="true"></span>
+          <span data-tab-indicator class="hidden w-7 h-1 rounded-full bg-gradient-to-r from-cyan-500 to-emerald-400 shadow-[0_0_8px_rgba(34,211,238,0.85)] mt-0.5" aria-hidden="true"></span>
         </button>
       </div>
     </div>
   </nav>
 
-  <!-- External Lightweight CDN Libraries (IIFE/UMD global builds, zero CORS issues) -->
-  <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/driver.js@latest/dist/driver.js.iife.js"></script>
+  <!-- Pinned Local Vendor Libraries (UMD/IIFE, 100% offline-ready, zero CORS issues) -->
+  <script src="assets/vendor/lucide.min.js"></script>
+  <script src="assets/vendor/driver.js.iife.js"></script>
 
   <!-- 1. Namespace & Core Utilities -->
   <script>
@@ -446,10 +533,263 @@
               }
             })(imgs[i]);
           }
+        },
+        // Auto-detect glossary terms strictly from window.App.Data.glossary (never hardcoded)
+        findGlossaryMatches: function (plainText) {
+          var list = (window.App.Data && Array.isArray(window.App.Data.glossary)) ? window.App.Data.glossary : [];
+          var text = String(plainText || '');
+          if (!text || list.length === 0) return [];
+          var found = [];
+          var seen = {};
+          for (var i = 0; i < list.length; i++) {
+            var item = list[i];
+            if (!item || !item.id || seen[item.id]) continue;
+            var patterns = Array.isArray(item.matchTerms) && item.matchTerms.length > 0
+              ? item.matchTerms
+              : [item.term];
+            for (var p = 0; p < patterns.length; p++) {
+              var pat = String(patterns[p] || '').trim();
+              if (!pat || pat.length < 2) continue;
+              var escPat = pat.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+              var isAllCapsAcronym = /^[A-Z0-9\-/]{2,8}$/.test(pat);
+              var re = new RegExp('(^|[^\\p{L}\\p{N}_])(' + escPat + ')(?=$|[^\\p{L}\\p{N}_])', isAllCapsAcronym ? 'u' : 'iu');
+              if (re.test(text)) {
+                seen[item.id] = true;
+                found.push(item);
+                break;
+              }
+            }
+          }
+          return found;
+        },
+        renderGlossaryRichText: function (plainText) {
+          var raw = String(plainText == null ? '' : plainText);
+          var list = (window.App.Data && Array.isArray(window.App.Data.glossary)) ? window.App.Data.glossary : [];
+          if (!raw || list.length === 0) {
+            return window.App.Utils.escapeHtml(raw);
+          }
+
+          // Collect all candidate match patterns with longest-first priority
+          var pairs = [];
+          for (var i = 0; i < list.length; i++) {
+            var item = list[i];
+            if (!item || !item.id) continue;
+            var patterns = Array.isArray(item.matchTerms) && item.matchTerms.length > 0
+              ? item.matchTerms
+              : [item.term];
+            for (var p = 0; p < patterns.length; p++) {
+              var pat = String(patterns[p] || '').trim();
+              if (pat.length >= 2) {
+                pairs.push({ id: item.id, pat: pat, upperOnly: /^[A-Z0-9\-/]{2,8}$/.test(pat) });
+              }
+            }
+          }
+          pairs.sort(function (a, b) { return b.pat.length - a.pat.length; });
+
+          // Replace first match per unique glossary term in a single safe pass via placeholder tokens
+          var tokens = [];
+          var usedIds = {};
+          var working = raw;
+          for (var j = 0; j < pairs.length; j++) {
+            var entry = pairs[j];
+            if (usedIds[entry.id]) continue;
+            var escPat = entry.pat.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            var re = new RegExp('(^|[^\\p{L}\\p{N}_])(' + escPat + ')(?=$|[^\\p{L}\\p{N}_])', entry.upperOnly ? 'u' : 'iu');
+            var m = re.exec(working);
+            if (m) {
+              usedIds[entry.id] = true;
+              var tokenKey = '@@EVTERM_' + tokens.length + '@@';
+              tokens.push({ key: tokenKey, id: entry.id, text: m[2] });
+              working = working.slice(0, m.index) + m[1] + tokenKey + working.slice(m.index + m[0].length);
+            }
+          }
+
+          var escaped = window.App.Utils.escapeHtml(working);
+          for (var k = 0; k < tokens.length; k++) {
+            var t = tokens[k];
+            var markHtml =
+              '<mark class="ev-term-mark" data-glossary-term="' + window.App.Utils.escapeHtml(t.id) + '" title="Bấm để xem giải thích thuật ngữ">' +
+              window.App.Utils.escapeHtml(t.text) +
+              '</mark>';
+            escaped = escaped.replace(t.key, markHtml);
+          }
+          return escaped;
+        },
+        renderGlossaryChipsBar: function (plainText) {
+          var matches = window.App.Utils.findGlossaryMatches(plainText);
+          if (!matches || matches.length === 0) return '';
+          var chips = matches.slice(0, 6).map(function (item) {
+            return (
+              '<button type="button" data-glossary-term="' + window.App.Utils.escapeHtml(item.id) + '" ' +
+              'class="min-h-[48px] px-3.5 rounded-xl border border-violet-300 dark:border-violet-500/40 ' +
+              'bg-violet-50 hover:bg-violet-100 dark:bg-violet-950/50 dark:hover:bg-violet-900/60 ' +
+              'text-violet-900 dark:text-violet-200 font-bold text-sm inline-flex items-center gap-1.5 transition-colors">' +
+              '<i data-lucide="help-circle" aria-hidden="true" class="w-4 h-4 shrink-0 text-violet-700 dark:text-violet-300"></i>' +
+              '<span>' + window.App.Utils.escapeHtml(item.term) + ' là gì?</span>' +
+              '</button>'
+            );
+          }).join('');
+          return (
+            '<div class="pt-1 space-y-1.5" aria-label="Giải thích thuật ngữ xuất hiện ở mục này">' +
+            '  <p class="text-xs font-extrabold uppercase tracking-wider text-violet-800 dark:text-violet-300">Bấm từ lạ để xem giải thích nhanh:</p>' +
+            '  <div class="flex flex-wrap gap-2">' + chips + '</div>' +
+            '</div>'
+          );
+        },
+        openGlossaryTooltip: function (termId) {
+          var list = (window.App.Data && Array.isArray(window.App.Data.glossary)) ? window.App.Data.glossary : [];
+          var found = null;
+          for (var i = 0; i < list.length; i++) {
+            if (list[i].id === termId) { found = list[i]; break; }
+          }
+          if (!found) return;
+
+          var tipId = 'ev-glossary-tooltip-dialog';
+          var dialog = document.getElementById(tipId);
+          if (!dialog) {
+            dialog = document.createElement('dialog');
+            dialog.id = tipId;
+            dialog.setAttribute('closedby', 'any');
+            dialog.setAttribute('aria-labelledby', 'ev-tip-heading');
+            dialog.className =
+              'w-[calc(100%-1.5rem)] max-w-md rounded-2xl p-0 border-2 border-violet-400 dark:border-cyan-400/50 ' +
+              'bg-white dark:bg-[#111C33] text-slate-900 dark:text-slate-100 shadow-2xl overflow-hidden';
+            document.body.appendChild(dialog);
+            window.App.Utils.enableDialogLightDismissFallback(dialog);
+          }
+
+          var esc = window.App.Utils.escapeHtml;
+          dialog.innerHTML =
+            '<div class="p-5 space-y-4">' +
+            '  <div class="flex items-start justify-between gap-2">' +
+            '    <div>' +
+            '      <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-violet-100 text-violet-900 dark:bg-violet-950/80 dark:text-violet-200 border border-violet-300 dark:border-violet-600">' + esc(found.category || 'Thuật ngữ') + '</span>' +
+            '      <h2 id="ev-tip-heading" class="text-xl font-extrabold text-slate-900 dark:text-white mt-1.5">' + esc(found.term) + '</h2>' +
+            (found.shortAlias ? '<p class="text-sm font-semibold text-slate-600 dark:text-cyan-300">' + esc(found.shortAlias) + '</p>' : '') +
+            '    </div>' +
+            '    <form method="dialog" class="shrink-0">' +
+            '      <button type="submit" value="close" autofocus aria-label="Đóng giải thích thuật ngữ" ' +
+            '        class="min-h-[48px] min-w-[48px] rounded-xl border border-slate-300 dark:border-cyan-500/30 bg-slate-100 hover:bg-slate-200 dark:bg-[#182744] dark:hover:bg-slate-700 text-slate-900 dark:text-white flex items-center justify-center">' +
+            '        <i data-lucide="x" aria-hidden="true" class="w-5 h-5"></i>' +
+            '      </button>' +
+            '    </form>' +
+            '  </div>' +
+            '  <p class="text-base leading-relaxed text-slate-800 dark:text-slate-100">' + esc(found.simpleExplain) + '</p>' +
+            (found.workshopExample
+              ? '<div class="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/45 border border-emerald-300 dark:border-emerald-500/40 text-base leading-relaxed text-emerald-950 dark:text-emerald-100">' +
+                '  <strong class="block text-sm uppercase tracking-wide text-emerald-800 dark:text-emerald-300 mb-1">Ví dụ tại tiệm:</strong>' + esc(found.workshopExample) +
+                '</div>'
+              : '') +
+            (found.watchOut
+              ? '<div role="alert" class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-400 dark:border-amber-500/50 text-base leading-relaxed text-amber-950 dark:text-amber-100">' +
+                '  <strong class="block text-sm uppercase tracking-wide text-amber-900 dark:text-amber-300 mb-1">⚠ Lưu ý an toàn:</strong>' + esc(found.watchOut) +
+                '</div>'
+              : '') +
+            '  <form method="dialog" class="pt-1">' +
+            '    <button type="submit" value="close" ' +
+            '      class="w-full min-h-[48px] px-5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-extrabold text-base transition-colors">' +
+            '      Đã hiểu, đóng lại' +
+            '    </button>' +
+            '  </form>' +
+            '</div>';
+
+          window.App.Utils.refreshIcons();
+          if (typeof dialog.showModal === 'function' && !dialog.open) {
+            dialog.showModal();
+            dialog.scrollTop = 0;
+          }
+        },
+        // Standardized 5-second VOM step card: [Safety TOP] -> [Scale + Mini SVG] -> [Black Probe] -> [Red Probe] -> [NORMAL / FAULT]
+        renderVomStepCard: function (opts) {
+          var esc = window.App.Utils.escapeHtml;
+          var rich = window.App.Utils.renderGlossaryRichText;
+          var range = opts.vomRange || 'Kiểm tra trực quan';
+          var isOhm = /Ω|ohm|thông mạch/i.test(range);
+          var isDc = /dc|v⎓|200v|20v/i.test(range);
+          var scaleBadgeClass = isOhm
+            ? 'bg-amber-700 text-white border-amber-800'
+            : isDc
+              ? 'bg-sky-700 text-white border-sky-800'
+              : 'bg-slate-700 text-white border-slate-800';
+
+          var miniSvgHtml = '';
+          if (opts.diagramType && window.App.Modules && window.App.Modules.visuals && typeof window.App.Modules.visuals.renderProbeMiniSvg === 'function') {
+            miniSvgHtml = window.App.Modules.visuals.renderProbeMiniSvg(opts.diagramType, range);
+          }
+
+          var safetyHtml = opts.safetyWarning
+            ? '<div role="alert" class="p-3.5 rounded-xl border-2 border-red-500 dark:border-red-500/80 bg-red-50 dark:bg-red-950/55 text-base font-semibold text-red-950 dark:text-red-100 leading-relaxed flex items-start gap-2.5">' +
+              '  <i data-lucide="shield-alert" aria-hidden="true" class="w-5 h-5 text-red-700 dark:text-red-300 shrink-0 mt-0.5"></i>' +
+              '  <div><span class="block text-xs font-extrabold uppercase tracking-wider text-red-800 dark:text-red-300 mb-0.5">Cảnh báo an toàn — Làm trước khi đo</span>' + rich(opts.safetyWarning) + '</div>' +
+              '</div>'
+            : '';
+
+          var probesHtml = '';
+          if (opts.blackProbe || opts.redProbe) {
+            probesHtml =
+              '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">' +
+              (opts.blackProbe
+                ? '<div class="p-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-[#0B1120] space-y-1">' +
+                  '  <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-200">' +
+                  '    <span class="w-3.5 h-3.5 rounded-full bg-slate-900 dark:bg-slate-950 border-2 border-slate-500 inline-block" aria-hidden="true"></span>' +
+                  '    2. Đặt QUE ĐEN (lỗ COM)' +
+                  '  </span>' +
+                  '  <p class="text-base font-medium text-slate-900 dark:text-slate-100 leading-relaxed">' + rich(opts.blackProbe) + '</p>' +
+                  '</div>'
+                : '') +
+              (opts.redProbe
+                ? '<div class="p-3 rounded-xl border border-red-300 dark:border-red-700/70 bg-red-50/70 dark:bg-red-950/30 space-y-1">' +
+                  '  <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-red-800 dark:text-red-300">' +
+                  '    <span class="w-3.5 h-3.5 rounded-full bg-red-600 border-2 border-red-300 inline-block" aria-hidden="true"></span>' +
+                  '    3. Đặt QUE ĐỎ (lỗ VΩmA)' +
+                  '  </span>' +
+                  '  <p class="text-base font-medium text-slate-900 dark:text-slate-100 leading-relaxed">' + rich(opts.redProbe) + '</p>' +
+                  '</div>'
+                : '') +
+              '</div>';
+          } else if (opts.probeSetup) {
+            probesHtml =
+              '<div class="p-3 rounded-xl border border-slate-300 dark:border-cyan-500/25 bg-slate-50 dark:bg-[#0B1120] text-base text-slate-900 dark:text-slate-100 leading-relaxed">' +
+              '  <strong class="font-extrabold text-slate-900 dark:text-white">Cách đặt que / thao tác: </strong>' + rich(opts.probeSetup) +
+              '</div>';
+          }
+
+          return (
+            '<div class="space-y-3">' +
+            safetyHtml +
+            '  <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl border border-slate-200 dark:border-cyan-500/25 bg-slate-50 dark:bg-[#0B1120]">' +
+            '    <span class="text-sm font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-200">1. Thang đo VOM:</span>' +
+            '    <span class="px-3 py-1.5 rounded-lg text-sm font-mono font-extrabold border ' + scaleBadgeClass + '">' + esc(range) + '</span>' +
+            '  </div>' +
+            miniSvgHtml +
+            probesHtml +
+            '  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">' +
+            '    <div class="p-3.5 rounded-xl border-2 border-emerald-500 dark:border-emerald-500/60 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-950 dark:text-emerald-100 space-y-1">' +
+            '      <span class="font-extrabold uppercase text-xs tracking-wider block text-emerald-800 dark:text-emerald-300">✓ Kết quả CHUẨN</span>' +
+            '      <p class="text-base font-semibold leading-relaxed">' + rich(opts.normalSpec || '') + '</p>' +
+            '    </div>' +
+            '    <div class="p-3.5 rounded-xl border-2 border-red-400 dark:border-red-500/60 bg-red-50 dark:bg-red-950/40 text-red-950 dark:text-red-100 space-y-1">' +
+            '      <span class="font-extrabold uppercase text-xs tracking-wider block text-red-800 dark:text-red-300">✕ Kết quả LỖI</span>' +
+            '      <p class="text-base font-semibold leading-relaxed">' + rich(opts.faultSpec || '') + '</p>' +
+            '    </div>' +
+            '  </div>' +
+            '</div>'
+          );
         }
       };
 
       document.addEventListener('click', function (e) {
+        var termTrigger = e.target && e.target.closest ? e.target.closest('[data-glossary-term]') : null;
+        if (termTrigger) {
+          e.preventDefault();
+          e.stopPropagation();
+          var termId = termTrigger.getAttribute('data-glossary-term');
+          if (termId && window.App.Utils && typeof window.App.Utils.openGlossaryTooltip === 'function') {
+            window.App.Utils.openGlossaryTooltip(termId);
+          }
+          return;
+        }
+
         var trigger = e.target && e.target.closest ? e.target.closest('[data-lightbox-src]') : null;
         if (!trigger) return;
         var src = trigger.getAttribute('data-lightbox-src');
@@ -458,6 +798,25 @@
           window.App.Utils.openImageLightbox(src, caption);
         }
       });
+
+      // Offline banner listener & PWA Service Worker registration (HTTPS / localhost only)
+      function syncOnlineBanner() {
+        var banner = document.getElementById('app-offline-banner');
+        if (!banner) return;
+        var offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+        banner.hidden = !offline;
+      }
+      window.addEventListener('online', syncOnlineBanner);
+      window.addEventListener('offline', syncOnlineBanner);
+      window.addEventListener('DOMContentLoaded', syncOnlineBanner);
+
+      try {
+        if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+          window.addEventListener('load', function () {
+            navigator.serviceWorker.register('./sw.js').catch(function () {});
+          });
+        }
+      } catch (e) {}
     })();
   </script>
 
@@ -523,8 +882,8 @@
           btn.className =
             'relative min-h-[56px] rounded-xl px-1 py-1.5 flex flex-col items-center justify-center gap-0.5 text-xs font-bold transition-all ' +
             (selected
-              ? 'text-sky-700 dark:text-cyan-300 bg-sky-50/90 dark:bg-cyan-500/15'
-              : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-[#182744]/80');
+              ? 'text-sky-800 dark:text-cyan-300 bg-sky-100/90 dark:bg-cyan-500/20'
+              : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#182744]');
           var indicator = btn.querySelector('[data-tab-indicator]');
           if (indicator) {
             indicator.classList.toggle('hidden', !selected);
@@ -549,10 +908,10 @@
           var selected = btn.getAttribute('data-subtab') === subtabId;
           btn.setAttribute('aria-selected', selected ? 'true' : 'false');
           btn.className =
-            'min-h-[48px] px-3 rounded-xl font-extrabold text-sm flex items-center justify-center gap-1.5 transition-colors ' +
+            'min-h-[48px] px-3 rounded-xl font-extrabold text-sm sm:text-base flex items-center justify-center gap-1.5 transition-colors ' +
             (selected
-              ? 'bg-white dark:bg-gradient-to-r dark:from-cyan-600 dark:to-sky-600 text-sky-700 dark:text-white shadow-sm'
-              : 'text-slate-700 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-[#182744]');
+              ? 'bg-white dark:bg-sky-700 text-sky-800 dark:text-white shadow-sm'
+              : 'text-slate-700 dark:text-slate-200 hover:bg-white/70 dark:hover:bg-[#182744]');
         }
       }
 

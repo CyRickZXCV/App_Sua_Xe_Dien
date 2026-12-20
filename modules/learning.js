@@ -32,6 +32,27 @@
     }
   }
 
+  function rich(str) {
+    if (window.App.Utils && typeof window.App.Utils.renderGlossaryRichText === 'function') {
+      return window.App.Utils.renderGlossaryRichText(str);
+    }
+    return esc(str);
+  }
+
+  function glossaryBar(texts) {
+    if (window.App.Utils && typeof window.App.Utils.renderGlossaryChipsBar === 'function') {
+      return window.App.Utils.renderGlossaryChipsBar(texts);
+    }
+    return '';
+  }
+
+  function renderVomStep(stepObj) {
+    if (window.App.Utils && typeof window.App.Utils.renderVomStepCard === 'function') {
+      return window.App.Utils.renderVomStepCard(stepObj);
+    }
+    return '';
+  }
+
   function bindSafeImages() {
     if (window.App.Utils && typeof window.App.Utils.bindSafeImages === 'function') {
       window.App.Utils.bindSafeImages(containerRef);
@@ -161,7 +182,7 @@
       : items;
 
     if (filtered.length === 0) {
-      return '<p class="text-sm text-center text-slate-500 dark:text-slate-400 py-6">Không tìm thấy thuật ngữ khớp "' + esc(query) + '".</p>';
+      return '<p class="text-base text-center text-slate-600 dark:text-slate-300 py-6">Không tìm thấy thuật ngữ khớp "' + esc(query) + '". Thử gõ: MOSFET, Hall, BMS, mô-ve, sụt áp.</p>';
     }
 
     return (
@@ -169,20 +190,20 @@
       filtered
         .map(function (it) {
           return (
-            '<li class="p-3.5 rounded-xl border border-slate-200 dark:border-vscode-border bg-slate-50 dark:bg-vscode-bg space-y-1.5">' +
+            '<li class="p-4 rounded-xl border border-slate-200 dark:border-cyan-500/20 bg-slate-50 dark:bg-[#0B1120] space-y-2">' +
             '  <div class="flex items-start justify-between gap-2 flex-wrap">' +
             '    <div>' +
-            '      <p class="text-base font-extrabold text-sky-700 dark:text-sky-400">' + esc(it.term) + '</p>' +
-            '      <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">' + esc(it.shortAlias) + '</p>' +
+            '      <p class="text-base font-extrabold text-sky-800 dark:text-cyan-300">' + esc(it.term) + '</p>' +
+            '      <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">' + esc(it.shortAlias) + '</p>' +
             '    </div>' +
-            '    <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-200 dark:bg-vscode-elevated text-slate-700 dark:text-slate-300">' + esc(it.category) + '</span>' +
+            '    <span class="text-xs font-bold px-2.5 py-0.5 rounded-md bg-slate-200 dark:bg-[#182744] text-slate-800 dark:text-slate-200">' + esc(it.category) + '</span>' +
             '  </div>' +
-            '  <p class="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed">' + esc(it.simpleExplain) + '</p>' +
-            '  <p class="text-xs text-emerald-900 dark:text-emerald-200 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 rounded-lg p-2.5">' +
-            '    <strong class="text-emerald-700 dark:text-emerald-400">Ví dụ tại tiệm: </strong>' + esc(it.workshopExample) +
+            '  <p class="text-base text-slate-800 dark:text-slate-100 leading-relaxed">' + esc(it.simpleExplain) + '</p>' +
+            '  <p class="text-base text-emerald-950 dark:text-emerald-100 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-700 rounded-xl p-3 leading-relaxed">' +
+            '    <strong class="text-emerald-800 dark:text-emerald-300">Ví dụ tại tiệm: </strong>' + esc(it.workshopExample) +
             '  </p>' +
             (it.watchOut
-              ? '<p class="text-xs text-amber-900 dark:text-amber-200"><strong class="text-amber-700 dark:text-amber-400">⚠ Lưu ý: </strong>' + esc(it.watchOut) + '</p>'
+              ? '<p class="text-sm font-semibold text-amber-950 dark:text-amber-100 bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700 rounded-lg p-2.5 leading-relaxed"><strong class="text-amber-800 dark:text-amber-300">⚠ Lưu ý: </strong>' + esc(it.watchOut) + '</p>'
               : '') +
             '</li>'
           );
@@ -213,19 +234,19 @@
       '        <i data-lucide="book-marked" aria-hidden="true" class="w-5 h-5"></i>' +
       '      </span>' +
       '      <div class="min-w-0">' +
-      '        <h1 id="glossary-modal-heading" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white truncate">Từ điển thuật ngữ thợ xe điện (' + items.length + ')</h1>' +
-      '        <p class="text-xs text-slate-500 dark:text-slate-400">Giải thích bình dân cho người mới tinh</p>' +
+      '        <h2 id="glossary-modal-heading" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-snug">Từ điển thuật ngữ (' + items.length + ')</h2>' +
+      '        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Giải thích bình dân cho người mới tinh</p>' +
       '      </div>' +
       '    </div>' +
       '    <form method="dialog">' +
-      '      <button type="submit" value="close" class="min-h-[48px] px-3.5 rounded-xl border border-slate-300 dark:border-vscode-border bg-slate-100 dark:bg-vscode-elevated hover:bg-slate-200 dark:hover:bg-[#38383d] font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-100">Đóng</button>' +
+      '      <button type="submit" value="close" class="min-h-[48px] px-4 rounded-xl border border-slate-300 dark:border-cyan-500/25 bg-slate-100 dark:bg-[#182744] hover:bg-slate-200 dark:hover:bg-slate-700 font-bold text-sm text-slate-900 dark:text-white">Đóng</button>' +
       '    </form>' +
       '  </div>' +
-      '  <div class="p-3.5 border-b border-slate-200 dark:border-vscode-border shrink-0">' +
+      '  <div class="p-3.5 border-b border-slate-200 dark:border-cyan-500/20 shrink-0">' +
       '    <search>' +
       '      <label for="glossary-search-input" class="sr-only">Tìm thuật ngữ thợ xe điện</label>' +
       '      <input id="glossary-search-input" type="search" placeholder="Gõ từ lạ: MOSFET, Hall, mô-ve, BMS, đầu cốt, CAN..." ' +
-      '        class="w-full min-h-[48px] px-4 rounded-xl border border-slate-300 dark:border-vscode-border bg-slate-50 dark:bg-vscode-bg text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500">' +
+      '        class="w-full min-h-[48px] px-4 rounded-xl border border-slate-300 dark:border-cyan-500/25 bg-slate-50 dark:bg-[#0B1120] text-slate-900 dark:text-slate-100 text-base focus:outline-none focus:ring-2 focus:ring-violet-500">' +
       '    </search>' +
       '  </div>' +
       '  <div id="glossary-modal-list" class="p-4 overflow-y-auto flex-1">' +
@@ -268,7 +289,7 @@
       '    <i data-lucide="book-marked" aria-hidden="true" class="w-5 h-5 text-violet-600 dark:text-violet-400 shrink-0"></i>' +
       '    <span>Từ điển thuật ngữ thợ xe điện (' + glossaryCount + ')</span>' +
       '  </span>' +
-      '  <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-violet-600 text-white shrink-0">Tra nhanh</span>' +
+      '  <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-violet-700 text-white shrink-0">Tra nhanh</span>' +
       '</button>'
     );
   }
@@ -348,10 +369,10 @@
             var isLastInLevel = idx === items.length - 1;
 
             var nodeCircleClass = done
-              ? 'bg-emerald-600 text-white border-emerald-500 shadow-sm'
+              ? 'bg-emerald-700 text-white border-emerald-600 shadow-sm'
               : isCurrent
-              ? 'bg-sky-600 text-white border-sky-400 ring-4 ring-sky-500/25 shadow-md'
-              : 'bg-slate-100 dark:bg-vscode-elevated text-slate-600 dark:text-slate-300 border-slate-300 dark:border-vscode-border';
+              ? 'bg-sky-700 text-white border-sky-500 ring-4 ring-sky-500/25 shadow-md'
+              : 'bg-slate-100 dark:bg-vscode-elevated text-slate-700 dark:text-slate-200 border-slate-300 dark:border-vscode-border';
 
             var lineClass = done
               ? 'bg-emerald-500 dark:bg-emerald-600'
@@ -366,10 +387,10 @@
               : 'border border-slate-200/80 dark:border-cyan-500/20 bg-white dark:bg-[#111C33]/90 hover:border-cyan-500 dark:hover:border-cyan-400/60 shadow-sm';
 
             var statusBadge = done
-              ? '<span class="inline-flex items-center gap-1 text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-emerald-600 text-white"><i data-lucide="check" aria-hidden="true" class="w-3 h-3"></i>Đã xong</span>'
+              ? '<span class="inline-flex items-center gap-1 text-xs font-extrabold px-2 py-0.5 rounded-md bg-emerald-700 text-white"><i data-lucide="check" aria-hidden="true" class="w-3 h-3"></i>Đã xong</span>'
               : isCurrent
-              ? '<span class="inline-flex items-center gap-1 text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-cyan-600 text-white animate-pulse">● Đang học</span>'
-              : '<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 dark:bg-[#182744] dark:text-slate-300">Chưa học</span>';
+              ? '<span class="inline-flex items-center gap-1 text-xs font-extrabold px-2 py-0.5 rounded-md bg-sky-700 text-white">● Đang học</span>'
+              : '<span class="text-xs font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 dark:bg-[#182744] dark:text-slate-200">Chưa học</span>';
 
             return (
               '<li id="roadmap-step-' + esc(lesson.number) + '" class="relative flex items-stretch gap-3 h-full">' +
@@ -466,7 +487,7 @@
 
     var objectivesHtml = (lesson.objectives || [])
       .map(function (obj) {
-        return '<li class="flex items-start gap-2"><span class="text-sky-600 dark:text-sky-400 font-bold shrink-0">•</span><span>' + esc(obj) + '</span></li>';
+        return '<li class="flex items-start gap-2"><span class="text-sky-700 dark:text-cyan-400 font-bold shrink-0">•</span><span>' + rich(obj) + '</span></li>';
       })
       .join('');
 
@@ -474,42 +495,43 @@
       .map(function (sec) {
         var pointsHtml = (sec.points || [])
           .map(function (pt) {
-            return '<li class="leading-relaxed whitespace-pre-line">' + esc(pt) + '</li>';
+            return '<li class="leading-relaxed whitespace-pre-line">' + rich(pt) + '</li>';
           })
           .join('');
 
-        var vomHtml = sec.vomBox
-          ? '<div class="mt-3 p-3.5 rounded-xl border border-slate-200 dark:border-vscode-border bg-slate-50 dark:bg-vscode-bg/80 space-y-2">' +
-            '  <div class="flex items-center justify-between flex-wrap gap-2">' +
-            '    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-vscode-muted">Thông số đo VOM</span>' +
-            '    <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold border bg-sky-100 text-sky-900 border-sky-300 dark:bg-sky-950/70 dark:text-sky-300 dark:border-sky-700">' + esc(sec.vomBox.range) + '</span>' +
-            '  </div>' +
-            '  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">' +
-            '    <div class="p-2.5 rounded-lg border border-emerald-300 dark:border-emerald-800/80 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200">' +
-            '      <span class="font-bold uppercase text-[11px] block text-emerald-700 dark:text-emerald-400">✓ Chuẩn</span>' +
-            '      <span>' + esc(sec.vomBox.normal) + '</span>' +
-            '    </div>' +
-            '    <div class="p-2.5 rounded-lg border border-red-300 dark:border-red-800/80 bg-red-50 dark:bg-red-950/40 text-red-900 dark:text-red-200">' +
-            '      <span class="font-bold uppercase text-[11px] block text-red-700 dark:text-red-400">✕ Lỗi / Lưu ý</span>' +
-            '      <span>' + esc(sec.vomBox.fault) + '</span>' +
-            '    </div>' +
-            '  </div>' +
+        var dangerHtml = sec.dangerBox
+          ? '<div role="alert" class="p-3.5 rounded-xl border-2 border-red-500 dark:border-red-600 bg-red-50 dark:bg-red-950/50 text-red-950 dark:text-red-100 text-base space-y-1">' +
+            '  <p class="font-extrabold text-red-800 dark:text-red-300 text-xs uppercase tracking-wider">⚠ Cảnh báo an toàn bắt buộc — Đọc trước khi làm</p>' +
+            '  <p class="font-bold leading-relaxed">' + rich(sec.dangerBox) + '</p>' +
             '</div>'
           : '';
 
-        var dangerHtml = sec.dangerBox
-          ? '<div role="alert" class="mt-3 p-3.5 rounded-xl border-2 border-red-400 dark:border-red-700 bg-red-50 dark:bg-red-950/50 text-red-900 dark:text-red-200 text-sm">' +
-            '  <p class="font-extrabold text-red-700 dark:text-red-300 text-xs uppercase tracking-wider mb-1">⚠ Cảnh báo an toàn bắt buộc</p>' +
-            '  <p class="font-semibold leading-relaxed">' + esc(sec.dangerBox) + '</p>' +
+        var vomHtml = sec.vomBox
+          ? '<div class="mt-2">' +
+            renderVomStep({
+              title: 'Đo VOM thực tế',
+              vomRange: sec.vomBox.range,
+              blackProbe: sec.vomBox.blackProbe,
+              redProbe: sec.vomBox.redProbe,
+              diagramType: sec.vomBox.diagramType,
+              normal: sec.vomBox.normal,
+              fault: sec.vomBox.fault
+            }) +
             '</div>'
           : '';
+
+        var secGlossaryTexts = [sec.heading, sec.dangerBox || ''].concat(sec.points || []);
+        if (sec.vomBox) {
+          secGlossaryTexts.push(sec.vomBox.normal || '', sec.vomBox.fault || '');
+        }
 
         return (
-          '<section class="rounded-2xl border border-slate-200 dark:border-vscode-border bg-white dark:bg-vscode-surface p-4 space-y-2.5 shadow-sm">' +
-          '  <h3 class="text-base font-bold text-slate-900 dark:text-slate-100">' + esc(sec.heading) + '</h3>' +
-          '  <ul class="list-disc pl-5 space-y-2 text-sm text-slate-700 dark:text-slate-300">' + pointsHtml + '</ul>' +
-          vomHtml +
+          '<section class="rounded-2xl border border-slate-200 dark:border-cyan-500/20 bg-white dark:bg-[#111C33]/90 p-4 sm:p-5 space-y-3 shadow-sm">' +
+          '  <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">' + esc(sec.heading) + '</h3>' +
           dangerHtml +
+          '  <ul class="list-disc pl-5 space-y-2.5 text-base text-slate-800 dark:text-slate-100">' + pointsHtml + '</ul>' +
+          vomHtml +
+          glossaryBar(secGlossaryTexts) +
           '</section>'
         );
       })
@@ -569,13 +591,13 @@
       '    </div>' +
       '  </div>' +
 
-      '  <article class="rounded-2xl border border-slate-200 dark:border-vscode-border bg-white dark:bg-vscode-surface p-4 sm:p-5 space-y-3 shadow-sm">' +
-      '    <p class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">Bài ' + esc(lesson.number) + ' / ' + lessons.length + ' • ' + esc(lesson.duration) + '</p>' +
-      '    <h2 class="text-xl font-extrabold text-slate-900 dark:text-slate-100 leading-snug">' + esc(lesson.title) + '</h2>' +
-      '    <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">' + esc(lesson.summary) + '</p>' +
-      '    <div class="rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/70 p-3.5 space-y-1.5">' +
-      '      <p class="text-xs font-bold uppercase tracking-wider text-sky-800 dark:text-sky-300">Mục tiêu cần nắm</p>' +
-      '      <ul class="space-y-1 text-sm text-slate-800 dark:text-slate-200">' + objectivesHtml + '</ul>' +
+      '  <article class="rounded-2xl border border-slate-200 dark:border-cyan-500/20 bg-white dark:bg-[#111C33]/90 p-4 sm:p-5 space-y-3 shadow-sm">' +
+      '    <p class="text-xs font-extrabold uppercase tracking-wider text-sky-700 dark:text-cyan-400">Bài ' + esc(lesson.number) + ' / ' + lessons.length + ' • ' + esc(lesson.duration) + '</p>' +
+      '    <h2 class="text-xl font-extrabold text-slate-900 dark:text-white leading-snug">' + esc(lesson.title) + '</h2>' +
+      '    <p class="text-base text-slate-800 dark:text-slate-200 leading-relaxed">' + rich(lesson.summary) + '</p>' +
+      '    <div class="rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-300 dark:border-sky-700 p-3.5 space-y-2">' +
+      '      <p class="text-xs font-extrabold uppercase tracking-wider text-sky-900 dark:text-sky-300">Mục tiêu cần nắm</p>' +
+      '      <ul class="space-y-1.5 text-base text-slate-900 dark:text-slate-100 leading-relaxed">' + objectivesHtml + '</ul>' +
       '    </div>' +
       '  </article>' +
 
@@ -587,17 +609,17 @@
 
       sectionsHtml +
 
-      '  <div class="rounded-2xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 p-4 space-y-1">' +
-      '    <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">Ghi nhớ cốt lõi tại xưởng</p>' +
-      '    <p class="text-sm font-semibold text-emerald-950 dark:text-emerald-100 leading-relaxed">' + esc(lesson.keyTakeaway) + '</p>' +
+      '  <div class="rounded-2xl border border-emerald-400 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 p-4 space-y-1.5">' +
+      '    <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-900 dark:text-emerald-300">Ghi nhớ cốt lõi tại xưởng</p>' +
+      '    <p class="text-base font-bold text-emerald-950 dark:text-emerald-100 leading-relaxed">' + rich(lesson.keyTakeaway) + '</p>' +
       '  </div>' +
 
       '  <button type="button" data-action="toggle-mastered" data-lesson-id="' + esc(lesson.id) + '" ' +
       '    aria-pressed="' + (done ? 'true' : 'false') + '" ' +
       '    class="w-full min-h-[52px] px-4 rounded-2xl font-bold text-base transition-colors border-2 flex items-center justify-center gap-2 ' +
       (done
-        ? 'bg-emerald-600 hover:bg-emerald-700 border-emerald-600 text-white'
-        : 'bg-white dark:bg-vscode-surface hover:bg-emerald-50 dark:hover:bg-emerald-950/30 border-emerald-500 text-emerald-700 dark:text-emerald-300') +
+        ? 'bg-emerald-700 hover:bg-emerald-800 border-emerald-700 text-white'
+        : 'bg-white dark:bg-[#111C33] hover:bg-emerald-50 dark:hover:bg-emerald-950/30 border-emerald-600 text-emerald-800 dark:text-emerald-300') +
       '">' +
       '    <i data-lucide="' + (done ? 'check-circle-2' : 'circle') + '" aria-hidden="true" class="w-5 h-5 shrink-0"></i>' +
       '    <span>' + (done ? 'Đã xong Bài ' + esc(lesson.number) + ' (Bấm để bỏ đánh dấu)' : 'Đánh dấu "Đã nắm vững" Bài ' + esc(lesson.number)) + '</span>' +
@@ -605,11 +627,11 @@
 
       '  <div class="grid grid-cols-2 gap-2 pt-1">' +
       (prevLesson
-        ? '<button type="button" data-action="open-lesson" data-lesson-id="' + esc(prevLesson.id) + '" class="min-h-[48px] px-3 rounded-xl border border-slate-300 dark:border-vscode-border bg-white dark:bg-vscode-surface hover:bg-slate-100 dark:hover:bg-vscode-elevated text-sm font-semibold text-slate-800 dark:text-slate-100">← Bài ' + esc(prevLesson.number) + '</button>'
+        ? '<button type="button" data-action="open-lesson" data-lesson-id="' + esc(prevLesson.id) + '" class="min-h-[48px] px-3 rounded-xl border border-slate-300 dark:border-cyan-500/25 bg-white dark:bg-[#111C33] hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-bold text-slate-900 dark:text-slate-100">← Bài ' + esc(prevLesson.number) + '</button>'
         : '<div></div>') +
       (nextLesson
-        ? '<button type="button" data-action="open-lesson" data-lesson-id="' + esc(nextLesson.id) + '" class="min-h-[48px] px-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-sm font-bold text-white">Bài ' + esc(nextLesson.number) + ' →</button>'
-        : '<button type="button" data-action="back-to-lessons" class="min-h-[48px] px-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-sm font-bold text-white">Về Lộ trình</button>') +
+        ? '<button type="button" data-action="open-lesson" data-lesson-id="' + esc(nextLesson.id) + '" class="min-h-[48px] px-3 rounded-xl bg-sky-700 hover:bg-sky-800 text-sm font-bold text-white">Bài ' + esc(nextLesson.number) + ' →</button>'
+        : '<button type="button" data-action="back-to-lessons" class="min-h-[48px] px-3 rounded-xl bg-sky-700 hover:bg-sky-800 text-sm font-bold text-white">Về Lộ trình</button>') +
       '  </div>' +
       '</div>'
     );

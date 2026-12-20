@@ -91,12 +91,12 @@
 
       el.innerHTML =
         '<button type="button" data-action="toggle-theme" ' +
-        'class="min-h-[48px] px-3 rounded-xl border border-slate-200/90 dark:border-cyan-500/25 ' +
+        'class="min-h-[48px] min-w-[48px] px-2.5 sm:px-3 rounded-xl border border-slate-300 dark:border-cyan-500/30 ' +
         'bg-slate-100 hover:bg-slate-200 dark:bg-[#111C33]/90 dark:hover:bg-[#182744] ' +
-        'text-slate-800 dark:text-slate-100 font-semibold text-sm flex items-center gap-1.5 shadow-sm ' +
+        'text-slate-900 dark:text-slate-100 font-bold text-sm flex items-center justify-center gap-1.5 shadow-sm ' +
         'transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400">' +
         '<span data-theme-icon class="flex items-center justify-center"></span>' +
-        '<span data-theme-label>Sáng</span>' +
+        '<span data-theme-label class="hidden sm:inline">Sáng</span>' +
         '</button>';
 
       updateButtonVisual(readSavedTheme() !== 'light');

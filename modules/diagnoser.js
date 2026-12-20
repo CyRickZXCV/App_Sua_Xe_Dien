@@ -65,6 +65,20 @@
     });
   }
 
+  function rich(str) {
+    if (window.App.Utils && typeof window.App.Utils.renderGlossaryRichText === 'function') {
+      return window.App.Utils.renderGlossaryRichText(str);
+    }
+    return esc(str);
+  }
+
+  function glossaryBar(text) {
+    if (window.App.Utils && typeof window.App.Utils.renderGlossaryChipsBar === 'function') {
+      return window.App.Utils.renderGlossaryChipsBar(text);
+    }
+    return '';
+  }
+
   function renderSafetyGate(gateKey, targetTitle) {
     var cfg = (window.App.Data && window.App.Data.safetyGateChecklist) || {
       title: 'KHÓA AN TOÀN BẮT BUỘC',
@@ -81,16 +95,16 @@
         var isChecked = Boolean(checkedMap[item.id]);
         return (
           '<label for="' + esc(inputId) + '" ' +
-          'class="min-h-[52px] flex items-start gap-3 p-3.5 rounded-xl border-2 cursor-pointer transition-colors ' +
+          'class="min-h-[56px] flex items-start gap-3 p-3.5 rounded-xl border-2 cursor-pointer transition-colors ' +
           (isChecked
-            ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-950 dark:text-emerald-100'
-            : 'border-red-300 dark:border-red-700/80 bg-white dark:bg-vscode-bg text-slate-900 dark:text-slate-100 hover:bg-red-50/70 dark:hover:bg-red-950/30') +
+            ? 'border-emerald-600 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-950 dark:text-emerald-100'
+            : 'border-red-400 dark:border-red-600/80 bg-white dark:bg-[#0B1120] text-slate-900 dark:text-slate-100 hover:bg-red-50/70 dark:hover:bg-red-950/30') +
           '">' +
           '  <input id="' + esc(inputId) + '" type="checkbox" data-action="safety-checkbox" ' +
           '    data-gate-key="' + esc(gateKey) + '" data-item-id="' + esc(item.id) + '" ' +
           (isChecked ? 'checked ' : '') +
-          '    class="mt-0.5 w-6 h-6 shrink-0 rounded accent-emerald-600 cursor-pointer">' +
-          '  <span class="text-sm sm:text-base font-semibold leading-snug select-none">' + esc(item.text) + '</span>' +
+          '    class="mt-0.5 w-7 h-7 shrink-0 rounded accent-emerald-700 cursor-pointer">' +
+          '  <span class="text-base font-semibold leading-snug select-none">' + esc(item.text) + '</span>' +
           '</label>'
         );
       })
@@ -98,13 +112,13 @@
 
     return (
       '<section role="alert" aria-labelledby="safety-gate-heading" ' +
-      'class="rounded-2xl border-2 border-red-500 dark:border-red-600 bg-red-50 dark:bg-red-950/40 p-4 sm:p-5 space-y-4 shadow-sm">' +
+      'class="rounded-2xl border-2 border-red-600 dark:border-red-500 bg-red-50 dark:bg-red-950/45 p-4 sm:p-5 space-y-4 shadow-sm">' +
       '  <div class="flex items-start gap-3">' +
-      '    <div class="w-10 h-10 rounded-xl bg-red-600 text-white flex items-center justify-center shrink-0 font-extrabold text-lg" aria-hidden="true">⚠</div>' +
+      '    <div class="w-10 h-10 rounded-xl bg-red-700 text-white flex items-center justify-center shrink-0 font-extrabold text-lg" aria-hidden="true">⚠</div>' +
       '    <div>' +
-      '      <p class="text-xs font-extrabold uppercase tracking-wider text-red-700 dark:text-red-300">' + esc(cfg.title) + '</p>' +
-      '      <h3 id="safety-gate-heading" class="text-base sm:text-lg font-extrabold text-red-950 dark:text-red-100 mt-0.5">' + esc(targetTitle) + '</h3>' +
-      '      <p class="text-xs sm:text-sm text-red-900 dark:text-red-200 mt-1">' + esc(cfg.subtitle) + '</p>' +
+      '      <p class="text-xs font-extrabold uppercase tracking-wider text-red-800 dark:text-red-300">' + esc(cfg.title) + '</p>' +
+      '      <h2 id="safety-gate-heading" class="text-lg font-extrabold text-red-950 dark:text-red-100 mt-0.5">' + esc(targetTitle) + '</h2>' +
+      '      <p class="text-base text-red-900 dark:text-red-200 mt-1 leading-relaxed">' + esc(cfg.subtitle) + '</p>' +
       '    </div>' +
       '  </div>' +
       '  <div class="space-y-2.5">' + itemsHtml + '</div>' +
@@ -112,10 +126,10 @@
       (ready ? '' : 'disabled ') +
       '    class="w-full min-h-[52px] px-4 rounded-xl font-extrabold text-base transition-colors ' +
       (ready
-        ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm cursor-pointer'
-        : 'bg-slate-300 dark:bg-vscode-elevated text-slate-500 dark:text-slate-400 cursor-not-allowed') +
+        ? 'bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm cursor-pointer'
+        : 'bg-slate-200 dark:bg-[#182744] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-cyan-500/25 cursor-not-allowed') +
       '">' +
-      (ready ? '✓ ' + esc(cfg.unlockButtonLabel) : '🔒 Hãy tích đủ 2 mục an toàn ở trên để mở khóa') +
+      (ready ? '✓ ' + esc(cfg.unlockButtonLabel) : '🔒 Tích đủ 2 mục an toàn ở trên để mở khóa') +
       '  </button>' +
       '</section>'
     );
@@ -134,54 +148,29 @@
   }
 
   function renderHeroBanner() {
-    var branchCount = ((window.App.Data && window.App.Data.decisionTree && window.App.Data.decisionTree.branches) || []).length;
-    var issueCount = ((window.App.Data && window.App.Data.commonIssues) || []).length;
     var lessonCount = ((window.App.Data && window.App.Data.lessons) || []).length;
 
     return (
-      '<section data-img-card="1" aria-label="Tổng quan nhanh EV Cockpit" ' +
-      'class="relative overflow-hidden rounded-3xl border border-slate-200/80 dark:border-cyan-500/25 bg-[#0B1120] text-white shadow-lg">' +
-      '  <img data-safe-img="1" src="assets/hero_ebike.jpg" data-fallback-src="assets/hero_ebike.png" data-zoom-btn="[data-hero-zoom]" ' +
-      '    data-lightbox-src="assets/hero_ebike.jpg" data-lightbox-caption="Mô hình 3D tổng thể xe điện — EV Cockpit V2.5" ' +
-      '    alt="Minh họa 3D xe điện tại xưởng sửa chữa" ' +
-      '    class="absolute inset-0 w-full h-full object-cover object-center opacity-55 dark:opacity-50 cursor-zoom-in transition-transform duration-500 hover:scale-[1.02]">' +
-      '  <div class="absolute inset-0 bg-gradient-to-r from-[#0B1120]/95 via-[#0B1120]/80 to-[#0B1120]/45 pointer-events-none" aria-hidden="true"></div>' +
-      '  <div class="relative z-10 p-5 sm:p-6 space-y-4">' +
-      '    <div class="flex items-start justify-between gap-3 flex-wrap">' +
-      '      <div class="space-y-1.5 max-w-xl">' +
-      '        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-cyan-500/20 text-cyan-300 border border-cyan-400/35 backdrop-blur-sm">' +
-      '          <i data-lucide="cpu" aria-hidden="true" class="w-3.5 h-3.5"></i><span>EV Cockpit • V2.5</span>' +
-      '        </span>' +
-      '        <h2 class="text-xl sm:text-2xl font-extrabold leading-tight text-white">Bắt bệnh chuẩn VOM — Sửa xe an toàn</h2>' +
-      '        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Chọn đúng nhánh hỏi đáp loại trừ, tra nhanh bệnh phổ biến hoặc chụp ảnh bó dây / VOM gửi Trợ lý AI soi ngay tại bàn sửa.</p>' +
-      '      </div>' +
-      '      <button type="button" data-hero-zoom hidden data-lightbox-src="assets/hero_ebike.jpg" data-lightbox-caption="Mô hình 3D tổng thể xe điện — EV Cockpit V2.5" ' +
-      '        class="min-h-[48px] px-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold backdrop-blur-md inline-flex items-center gap-1.5 shrink-0 transition-colors">' +
-      '        <i data-lucide="maximize-2" aria-hidden="true" class="w-4 h-4"></i><span>Xem ảnh 3D</span>' +
-      '      </button>' +
+      '<section data-img-card="1" aria-label="Lối tắt nhanh" ' +
+      'class="relative overflow-hidden rounded-2xl border border-slate-200/80 dark:border-cyan-500/25 bg-[#0B1120] text-white shadow-md">' +
+      '  <img data-safe-img="1" src="assets/hero_ebike.jpg" data-zoom-btn="[data-hero-zoom]" ' +
+      '    data-lightbox-src="assets/hero_ebike.jpg" data-lightbox-caption="Minh họa tổng thể xe điện — EV Cockpit" ' +
+      '    alt="Minh họa tổng thể xe điện tại xưởng" ' +
+      '    class="absolute inset-0 w-full h-full object-cover object-center opacity-35 pointer-events-none">' +
+      '  <div class="absolute inset-0 bg-gradient-to-r from-[#0B1120]/95 via-[#0B1120]/85 to-[#0B1120]/65 pointer-events-none" aria-hidden="true"></div>' +
+      '  <div class="relative z-10 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
+      '    <div class="space-y-1">' +
+      '      <h2 class="text-lg sm:text-xl font-extrabold leading-snug text-white">Bắt bệnh chuẩn VOM — từng bước một</h2>' +
+      '      <p class="text-sm sm:text-base text-slate-200 leading-relaxed">Chọn đúng tình trạng xe bên dưới, hoặc chụp ảnh bó dây gửi AI soi nhanh.</p>' +
       '    </div>' +
-      '    <div class="grid grid-cols-3 gap-2.5">' +
-      '      <div class="rounded-2xl bg-[#111C33]/80 backdrop-blur-md border border-cyan-500/25 p-3 text-center">' +
-      '        <p class="text-xl sm:text-2xl font-extrabold font-mono text-cyan-400">' + branchCount + '</p>' +
-      '        <p class="text-[11px] sm:text-xs font-semibold text-slate-300 mt-0.5">Nhánh bắt bệnh</p>' +
-      '      </div>' +
-      '      <div class="rounded-2xl bg-[#111C33]/80 backdrop-blur-md border border-emerald-500/25 p-3 text-center">' +
-      '        <p class="text-xl sm:text-2xl font-extrabold font-mono text-emerald-400">' + issueCount + '</p>' +
-      '        <p class="text-[11px] sm:text-xs font-semibold text-slate-300 mt-0.5">Ca bệnh mẫu</p>' +
-      '      </div>' +
-      '      <div class="rounded-2xl bg-[#111C33]/80 backdrop-blur-md border border-sky-500/25 p-3 text-center">' +
-      '        <p class="text-xl sm:text-2xl font-extrabold font-mono text-sky-400">' + lessonCount + '</p>' +
-      '        <p class="text-[11px] sm:text-xs font-semibold text-slate-300 mt-0.5">Bài thực chiến</p>' +
-      '      </div>' +
-      '    </div>' +
-      '    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">' +
+      '    <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">' +
       '      <button type="button" data-action="hero-open-ai" ' +
-      '        class="min-h-[48px] px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-sky-600 hover:from-cyan-400 hover:to-sky-500 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 shadow-md shadow-cyan-500/20 transition-all">' +
-      '        <i data-lucide="sparkles" aria-hidden="true" class="w-4 h-4 shrink-0"></i><span>Mở AI Soi Ảnh &amp; VOM</span>' +
+      '        class="flex-1 sm:flex-none min-h-[48px] px-4 rounded-xl bg-sky-700 hover:bg-sky-600 border border-cyan-400/50 text-white font-extrabold text-sm flex items-center justify-center gap-1.5 shadow-sm transition-colors whitespace-nowrap">' +
+      '        <i data-lucide="sparkles" aria-hidden="true" class="w-4 h-4 shrink-0"></i><span>AI Soi Ảnh</span>' +
       '      </button>' +
       '      <button type="button" data-action="hero-go-learn" ' +
-      '        class="min-h-[48px] px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-emerald-400/40 text-emerald-200 font-bold text-sm backdrop-blur-md flex items-center justify-center gap-2 transition-colors">' +
-      '        <i data-lucide="graduation-cap" aria-hidden="true" class="w-4 h-4 shrink-0"></i><span>Vào học lộ trình ' + lessonCount + ' bài</span>' +
+      '        class="flex-1 sm:flex-none min-h-[48px] px-4 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-sm flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap">' +
+      '        <i data-lucide="graduation-cap" aria-hidden="true" class="w-4 h-4 shrink-0"></i><span>Học (' + lessonCount + ' bài)</span>' +
       '      </button>' +
       '    </div>' +
       '  </div>' +
@@ -192,57 +181,67 @@
   function renderFilterAndModeBar() {
     var filters = (window.App.Data && window.App.Data.vehicleFilters) || [];
     var issuesCount = ((window.App.Data && window.App.Data.commonIssues) || []).length;
+    var showVehicleFilter = state.mode === 'issues' && !state.activeIssueId;
+    var isDiagnosing = Boolean(state.activeBranchId || state.activeIssueId);
 
-    var filterButtonsHtml = filters
-      .map(function (f) {
-        var active = state.vehicleFilter === f.id;
-        return (
-          '<button type="button" data-action="select-vehicle-filter" data-filter-id="' + esc(f.id) + '" ' +
-          'aria-pressed="' + (active ? 'true' : 'false') + '" ' +
-          'class="min-h-[48px] px-3.5 rounded-xl text-xs sm:text-sm font-bold border transition-colors whitespace-nowrap ' +
-          (active
-            ? 'bg-sky-600 dark:bg-gradient-to-r dark:from-cyan-600 dark:to-sky-600 text-white border-sky-600 dark:border-cyan-400/50 shadow-sm'
-            : 'bg-white dark:bg-[#111C33]/90 text-slate-700 dark:text-slate-200 border-slate-200/90 dark:border-cyan-500/20 hover:border-cyan-500/50 shadow-sm') +
-          '">' +
-          esc(f.label) +
-          '</button>'
-        );
-      })
-      .join('');
+    var filterSectionHtml = '';
+    if (showVehicleFilter) {
+      var filterButtonsHtml = filters
+        .map(function (f) {
+          var active = state.vehicleFilter === f.id;
+          return (
+            '<button type="button" data-action="select-vehicle-filter" data-filter-id="' + esc(f.id) + '" ' +
+            'aria-pressed="' + (active ? 'true' : 'false') + '" ' +
+            'class="min-h-[48px] px-3.5 rounded-xl text-sm font-bold border transition-colors whitespace-nowrap ' +
+            (active
+              ? 'bg-sky-700 text-white border-sky-700 shadow-sm'
+              : 'bg-white dark:bg-[#111C33]/90 text-slate-800 dark:text-slate-100 border-slate-300 dark:border-cyan-500/25 hover:border-sky-600 shadow-sm') +
+            '">' +
+            esc(f.label) +
+            '</button>'
+          );
+        })
+        .join('');
 
-    var activeFilterObj = filters.find(function (f) {
-      return f.id === state.vehicleFilter;
-    });
-    var hintBannerHtml =
-      activeFilterObj && activeFilterObj.id !== 'all' && activeFilterObj.voltageHint
-        ? '<p class="text-xs sm:text-sm text-sky-900 dark:text-sky-200 bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/70 rounded-xl px-3 py-2.5">' +
-          '<strong class="font-bold">' + esc(activeFilterObj.label) + ':</strong> ' + esc(activeFilterObj.voltageHint) +
-          '</p>'
-        : '';
+      var activeFilterObj = filters.find(function (f) {
+        return f.id === state.vehicleFilter;
+      });
+      var hintBannerHtml =
+        activeFilterObj && activeFilterObj.id !== 'all' && activeFilterObj.voltageHint
+          ? '<p class="text-base text-sky-950 dark:text-cyan-100 bg-sky-50 dark:bg-sky-950/45 border border-sky-300 dark:border-cyan-500/35 rounded-xl px-3.5 py-2.5 leading-relaxed">' +
+            '<strong class="font-bold">' + esc(activeFilterObj.label) + ':</strong> ' + esc(activeFilterObj.voltageHint) +
+            '</p>'
+          : '';
+
+      filterSectionHtml =
+        '<div class="space-y-2.5">' +
+        '  <p class="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300">Lọc ca bệnh theo dòng xe</p>' +
+        '  <div class="flex flex-wrap gap-2">' + filterButtonsHtml + '</div>' +
+        hintBannerHtml +
+        '</div>';
+    }
 
     return (
       '<div class="space-y-3">' +
-      '  <div>' +
-      '    <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-vscode-muted mb-1.5">Lọc theo dòng xe</p>' +
-      '    <div class="flex flex-wrap gap-2">' + filterButtonsHtml + '</div>' +
-      '  </div>' +
-      hintBannerHtml +
-      '  <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-slate-200/80 dark:bg-[#111C33]/90 dark:backdrop-blur-md border border-slate-200/80 dark:border-cyan-500/20 shadow-sm">' +
-      '    <button type="button" data-action="switch-diag-mode" data-mode="tree" ' +
-      '      aria-pressed="' + (state.mode === 'tree' ? 'true' : 'false') + '" ' +
-      '      class="min-h-[48px] px-3 rounded-xl text-sm font-extrabold transition-colors ' +
-      (state.mode === 'tree'
-        ? 'bg-white dark:bg-gradient-to-r dark:from-cyan-600 dark:to-sky-600 text-sky-700 dark:text-white shadow-sm'
-        : 'text-slate-700 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-[#182744]') +
-      '">Cây hỏi đáp (Loại trừ)</button>' +
-      '    <button type="button" data-action="switch-diag-mode" data-mode="issues" ' +
-      '      aria-pressed="' + (state.mode === 'issues' ? 'true' : 'false') + '" ' +
-      '      class="min-h-[48px] px-3 rounded-xl text-sm font-extrabold transition-colors ' +
-      (state.mode === 'issues'
-        ? 'bg-white dark:bg-gradient-to-r dark:from-cyan-600 dark:to-sky-600 text-sky-700 dark:text-white shadow-sm'
-        : 'text-slate-700 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-[#182744]') +
-      '">' + issuesCount + ' Ca bệnh phổ biến</button>' +
-      '  </div>' +
+      (!isDiagnosing
+        ? '  <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-slate-200/90 dark:bg-[#111C33]/90 border border-slate-300 dark:border-cyan-500/25 shadow-sm">' +
+          '    <button type="button" data-action="switch-diag-mode" data-mode="tree" ' +
+          '      aria-pressed="' + (state.mode === 'tree' ? 'true' : 'false') + '" ' +
+          '      class="min-h-[48px] px-3 rounded-xl text-sm sm:text-base font-extrabold transition-colors ' +
+          (state.mode === 'tree'
+            ? 'bg-sky-700 text-white shadow-sm'
+            : 'text-slate-800 dark:text-slate-200 hover:bg-white/70 dark:hover:bg-[#182744]') +
+          '">Hỏi đáp từng bước</button>' +
+          '    <button type="button" data-action="switch-diag-mode" data-mode="issues" ' +
+          '      aria-pressed="' + (state.mode === 'issues' ? 'true' : 'false') + '" ' +
+          '      class="min-h-[48px] px-3 rounded-xl text-sm sm:text-base font-extrabold transition-colors ' +
+          (state.mode === 'issues'
+            ? 'bg-sky-700 text-white shadow-sm'
+            : 'text-slate-800 dark:text-slate-200 hover:bg-white/70 dark:hover:bg-[#182744]') +
+          '">' + issuesCount + ' Ca bệnh mẫu</button>' +
+          '  </div>'
+        : '') +
+      filterSectionHtml +
       '</div>'
     );
   }
@@ -269,21 +268,18 @@
               ? '<span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-red-100 text-red-800 dark:bg-red-950/70 dark:text-red-300 border border-red-300 dark:border-red-800">⚠ Khóa an toàn VOM</span>'
               : '<span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-500/30">Kiểm tra ngoài trước</span>') +
             '    </div>' +
-            '    <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">' + esc(b.title) + '</h2>' +
-            '    <p class="text-sm text-slate-600 dark:text-slate-300">' + esc(b.shortDesc) + '</p>' +
+            '    <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-snug">' + esc(b.title) + '</h3>' +
+            '    <p class="text-base text-slate-700 dark:text-slate-200 leading-relaxed">' + esc(b.shortDesc) + '</p>' +
             '  </div>' +
-            '  <p class="text-xs font-bold text-sky-700 dark:text-cyan-400 pt-1">Bấm để bắt đầu hỏi đáp từng bước →</p>' +
+            '  <p class="text-sm font-extrabold text-sky-800 dark:text-cyan-300 pt-1">Bấm để hỏi đáp từng bước →</p>' +
             '</button>'
           );
         })
         .join('');
 
       return (
-        '<div class="space-y-4">' +
-        '  <div class="rounded-2xl border border-slate-200/80 dark:border-cyan-500/20 bg-white dark:bg-[#111C33]/90 dark:backdrop-blur-md p-4 shadow-sm">' +
-        '    <h2 class="text-base font-extrabold text-slate-900 dark:text-white">Chọn tình trạng xe đang gặp phải (' + branches.length + ' nhánh)</h2>' +
-        '    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">Trả lời lần lượt [Có] / [Không] theo từng bước đo để loại trừ chính xác nguyên nhân, tránh thay nhầm linh kiện.</p>' +
-        '  </div>' +
+        '<div class="space-y-3">' +
+        '  <p class="text-sm font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300">Xe khách đang bị triệu chứng nào? (' + branches.length + ' nhánh)</p>' +
         '  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">' + cardsHtml + '</div>' +
         '</div>'
       );
@@ -322,18 +318,18 @@
 
     var historyTrailHtml =
       state.history.length > 0
-        ? '<details class="rounded-xl border border-slate-200 dark:border-vscode-border bg-white dark:bg-vscode-surface p-3">' +
-          '  <summary class="min-h-[40px] flex items-center text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 cursor-pointer">Các bước đã kiểm tra (' + state.history.length + ')</summary>' +
-          '  <ol class="mt-2 space-y-1.5 text-xs text-slate-700 dark:text-slate-300 border-t border-slate-200 dark:border-vscode-border pt-2">' +
+        ? '<details class="rounded-xl border border-slate-200 dark:border-cyan-500/25 bg-white dark:bg-[#111C33]/90 px-3.5 py-1">' +
+          '  <summary class="min-h-[48px] flex items-center text-sm font-bold text-slate-700 dark:text-slate-200 cursor-pointer">Các bước đã kiểm tra (' + state.history.length + ')</summary>' +
+          '  <ol class="mt-1 pb-3 space-y-2 text-sm text-slate-800 dark:text-slate-200 border-t border-slate-200 dark:border-cyan-500/20 pt-2.5">' +
           state.history
             .map(function (h, idx) {
               return (
                 '<li class="flex items-start justify-between gap-2">' +
                 '  <span><strong>' + (idx + 1) + '.</strong> ' + esc(h.title) + '</span>' +
-                '  <span class="font-bold px-2 py-0.5 rounded shrink-0 ' +
+                '  <span class="font-bold px-2.5 py-0.5 rounded shrink-0 ' +
                 (h.answer === 'yes'
-                  ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300'
-                  : 'bg-orange-100 text-orange-800 dark:bg-orange-950/70 dark:text-orange-300') +
+                  ? 'bg-emerald-100 text-emerald-900 dark:bg-emerald-950/70 dark:text-emerald-200'
+                  : 'bg-orange-100 text-orange-900 dark:bg-orange-950/70 dark:text-orange-200') +
                 '">' + esc(h.answerLabel) + '</span>' +
                 '</li>'
               );
@@ -343,86 +339,89 @@
           '</details>'
         : '';
 
-    // RESULT NODE (Conclusion)
+    // RESULT NODE (Conclusion — Safety Warning placed ABOVE actions!)
     if (node.type === 'result') {
       var actionsHtml = (node.actions || [])
         .map(function (act) {
-          return '<li class="leading-relaxed">' + esc(act) + '</li>';
+          return '<li class="leading-relaxed">' + rich(act) + '</li>';
         })
         .join('');
+      var resultGlossaryText = [node.diagnosis, node.summary, (node.actions || []).join(' '), node.safetyNote || ''].join(' ');
 
       return (
         '<div class="space-y-4">' +
         topNav +
-        '  <article class="rounded-2xl border-2 border-emerald-500 dark:border-emerald-600 bg-white dark:bg-vscode-surface p-4 sm:p-5 space-y-4 shadow-sm">' +
+        '  <article class="rounded-2xl border-2 border-emerald-600 dark:border-emerald-500 bg-white dark:bg-[#111C33]/95 p-4 sm:p-5 space-y-4 shadow-sm">' +
         '    <div class="flex items-start gap-3">' +
-        '      <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-extrabold text-lg shrink-0" aria-hidden="true">✓</div>' +
+        '      <div class="w-10 h-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-extrabold text-lg shrink-0" aria-hidden="true">✓</div>' +
         '      <div>' +
-        '        <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Chốt nguyên nhân</p>' +
-        '        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-slate-100 mt-0.5">' + esc(node.diagnosis) + '</h2>' +
+        '        <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">Chốt nguyên nhân</p>' +
+        '        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">' + rich(node.diagnosis) + '</h2>' +
         '      </div>' +
         '    </div>' +
-        '    <p class="text-sm text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-vscode-bg p-3.5 rounded-xl border border-slate-200 dark:border-vscode-border">' + esc(node.summary) + '</p>' +
-        '    <div class="space-y-2">' +
-        '      <h3 class="text-sm font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">Hướng xử lý tiếp theo</h3>' +
-        '      <ol class="list-decimal pl-5 space-y-2 text-sm text-slate-800 dark:text-slate-200">' + actionsHtml + '</ol>' +
-        '    </div>' +
         (node.safetyNote
-          ? '<div role="alert" class="p-3.5 rounded-xl border border-red-300 dark:border-red-800 bg-red-50 dark:bg-red-950/40 text-xs sm:text-sm text-red-900 dark:text-red-200">' +
-            '  <strong class="font-bold">⚠ Lưu ý an toàn: </strong>' + esc(node.safetyNote) +
+          ? '<div role="alert" class="p-3.5 rounded-xl border-2 border-red-500 dark:border-red-500/80 bg-red-50 dark:bg-red-950/50 text-base text-red-950 dark:text-red-100 leading-relaxed">' +
+            '  <strong class="font-extrabold text-red-800 dark:text-red-300">⚠ Cảnh báo an toàn trước khi sửa: </strong>' + rich(node.safetyNote) +
             '</div>'
           : '') +
-        '    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">' +
+        '    <p class="text-base text-slate-800 dark:text-slate-100 bg-slate-50 dark:bg-[#0B1120] p-3.5 rounded-xl border border-slate-200 dark:border-cyan-500/20 leading-relaxed">' + rich(node.summary) + '</p>' +
+        '    <div class="space-y-2">' +
+        '      <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-700 dark:text-cyan-300">Các bước xử lý tiếp theo</h3>' +
+        '      <ol class="list-decimal pl-5 space-y-2.5 text-base text-slate-900 dark:text-slate-100">' + actionsHtml + '</ol>' +
+        '    </div>' +
+        glossaryBar(resultGlossaryText) +
+        '    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">' +
         '      <button type="button" data-action="prefill-case-log" data-symptom="' + esc(branch.title) + '" data-cause="' + esc(node.diagnosis) + '" ' +
-        '        class="min-h-[48px] px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm">Ghi ca này vào Nhật ký</button>' +
+        '        class="min-h-[52px] px-4 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-extrabold text-base">Ghi ca này vào Nhật ký</button>' +
         '      <button type="button" data-action="restart-branch" ' +
-        '        class="min-h-[48px] px-4 rounded-xl border border-slate-300 dark:border-vscode-border bg-slate-100 dark:bg-vscode-elevated hover:bg-slate-200 dark:hover:bg-[#38383d] text-slate-800 dark:text-slate-100 font-bold text-sm">Đo lại nhánh này</button>' +
+        '        class="min-h-[52px] px-4 rounded-xl border border-slate-300 dark:border-cyan-500/30 bg-slate-100 dark:bg-[#182744] hover:bg-slate-200 dark:hover:bg-[#1f3256] text-slate-900 dark:text-slate-100 font-bold text-base">Đo lại nhánh này</button>' +
         '    </div>' +
         '  </article>' +
         (state.history.length > 0
-          ? '<button type="button" data-action="tree-back" class="w-full min-h-[48px] px-4 rounded-xl border border-slate-300 dark:border-vscode-border bg-white dark:bg-vscode-surface hover:bg-slate-100 dark:hover:bg-vscode-elevated font-semibold text-sm text-slate-800 dark:text-slate-200">← Quay lại câu hỏi trước</button>'
+          ? '<button type="button" data-action="tree-back" class="w-full min-h-[48px] px-4 rounded-xl border border-slate-300 dark:border-cyan-500/25 bg-white dark:bg-[#111C33] hover:bg-slate-100 dark:hover:bg-[#182744] font-bold text-base text-slate-800 dark:text-slate-100">← Quay lại bước trước</button>'
           : '') +
         historyTrailHtml +
         '</div>'
       );
     }
 
-    // QUESTION NODE
+    // QUESTION NODE (Fixed 5-second VOM Step Card + Glossary Chips!)
+    var vomCardHtml = window.App.Utils && typeof window.App.Utils.renderVomStepCard === 'function'
+      ? window.App.Utils.renderVomStepCard({
+          vomRange: node.vomRange,
+          blackProbe: node.blackProbe,
+          redProbe: node.redProbe,
+          diagramType: node.diagramType,
+          safetyWarning: node.safetyWarning,
+          normalSpec: node.normalSpec,
+          faultSpec: node.faultSpec
+        })
+      : '';
+    var questionGlossaryText = [node.title, node.question, node.blackProbe || '', node.redProbe || '', node.normalSpec, node.faultSpec, node.hint || ''].join(' ');
+
     return (
       '<div class="space-y-4">' +
       topNav +
-      '  <article class="rounded-2xl border border-slate-200 dark:border-vscode-border bg-white dark:bg-vscode-surface p-4 sm:p-5 space-y-4 shadow-sm">' +
-      '    <div class="flex items-center justify-between gap-2 flex-wrap">' +
-      '      <span class="text-xs font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-400">' + esc(node.stepLabel) + '</span>' +
-      '      <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold border bg-sky-100 text-sky-900 border-sky-300 dark:bg-sky-950/70 dark:text-sky-300 dark:border-sky-700">' + esc(node.vomRange) + '</span>' +
-      '    </div>' +
+      '  <article class="rounded-2xl border border-slate-200/90 dark:border-cyan-500/25 bg-white dark:bg-[#111C33]/95 p-4 sm:p-5 space-y-4 shadow-sm">' +
       '    <div>' +
-      '      <h2 class="text-base font-bold text-slate-700 dark:text-slate-300">' + esc(node.title) + '</h2>' +
-      '      <p class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mt-1.5 leading-snug">' + esc(node.question) + '</p>' +
+      '      <p class="text-xs font-extrabold uppercase tracking-wider text-sky-800 dark:text-cyan-300">' + esc(node.stepLabel) + ' • ' + esc(node.title) + '</p>' +
+      '      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mt-1.5 leading-snug">' + rich(node.question) + '</h2>' +
       '    </div>' +
-      '    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">' +
-      '      <div class="p-3 rounded-xl border border-emerald-300 dark:border-emerald-800/80 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200">' +
-      '        <span class="font-extrabold uppercase text-[11px] block text-emerald-700 dark:text-emerald-400">✓ Thông số chuẩn</span>' +
-      '        <span>' + esc(node.normalSpec) + '</span>' +
-      '      </div>' +
-      '      <div class="p-3 rounded-xl border border-red-300 dark:border-red-800/80 bg-red-50 dark:bg-red-950/40 text-red-900 dark:text-red-200">' +
-      '        <span class="font-extrabold uppercase text-[11px] block text-red-700 dark:text-red-400">✕ Thông số lỗi</span>' +
-      '        <span>' + esc(node.faultSpec) + '</span>' +
-      '      </div>' +
-      '    </div>' +
+      vomCardHtml +
       (node.hint
-        ? '<p class="text-xs sm:text-sm text-amber-900 dark:text-amber-200 bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800/70 rounded-xl p-3">' +
-          '  <strong class="font-bold">Mẹo thợ mới:</strong> ' + esc(node.hint) +
+        ? '<p class="text-base text-amber-950 dark:text-amber-100 bg-amber-50 dark:bg-amber-950/45 border border-amber-400 dark:border-amber-600/70 rounded-xl p-3.5 leading-relaxed">' +
+          '  <strong class="font-extrabold">Mẹo thợ mới:</strong> ' + rich(node.hint) +
           '</p>'
         : '') +
+      glossaryBar(questionGlossaryText) +
       '    <div class="grid grid-cols-2 gap-3 pt-1">' +
       '      <button type="button" data-action="tree-answer" data-answer="yes" ' +
-      '        class="min-h-[56px] px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-lg shadow-sm transition-colors">✓ CÓ</button>' +
+      '        class="min-h-[56px] px-4 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-lg shadow-sm transition-colors">✓ CÓ</button>' +
       '      <button type="button" data-action="tree-answer" data-answer="no" ' +
-      '        class="min-h-[56px] px-4 rounded-2xl bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-lg shadow-sm transition-colors">✕ KHÔNG</button>' +
+      '        class="min-h-[56px] px-4 rounded-2xl bg-orange-700 hover:bg-orange-800 text-white font-extrabold text-lg shadow-sm transition-colors">✕ KHÔNG</button>' +
       '    </div>' +
       (state.history.length > 0
-        ? '<button type="button" data-action="tree-back" class="w-full min-h-[48px] px-4 rounded-xl border border-slate-300 dark:border-vscode-border bg-slate-50 dark:bg-vscode-elevated hover:bg-slate-100 dark:hover:bg-[#38383d] font-semibold text-sm text-slate-800 dark:text-slate-200">← Quay lại bước trước</button>'
+        ? '<button type="button" data-action="tree-back" class="w-full min-h-[48px] px-4 rounded-xl border border-slate-300 dark:border-cyan-500/25 bg-slate-50 dark:bg-[#182744] hover:bg-slate-100 dark:hover:bg-[#1f3256] font-bold text-base text-slate-800 dark:text-slate-100">← Quay lại bước trước</button>'
         : '') +
       '  </article>' +
       historyTrailHtml +
@@ -498,7 +497,7 @@
               ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-red-100 text-red-800 dark:bg-red-950/70 dark:text-red-300 border border-red-300 dark:border-red-800">⚠ Khóa an toàn</span>'
               : '') +
             '          </div>' +
-            '          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">' + esc(issue.shortSymptom) + '</p>' +
+            '          <p class="text-base text-slate-700 dark:text-slate-200 leading-relaxed">' + esc(issue.shortSymptom) + '</p>' +
             '          <div class="flex flex-wrap gap-1 pt-1">' + vBadges + '</div>' +
             '        </div>' +
             '      </div>' +
@@ -522,13 +521,13 @@
       '</div>';
 
     var headerCard =
-      '<article class="rounded-2xl border border-slate-200 dark:border-vscode-border bg-white dark:bg-vscode-surface p-4 space-y-2 shadow-sm">' +
-      '  <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-slate-100">' + esc(issue.title) + '</h2>' +
-      '  <p class="text-sm text-slate-700 dark:text-slate-300">' + esc(issue.shortSymptom) + '</p>' +
+      '<article class="rounded-2xl border border-slate-200/80 dark:border-cyan-500/25 bg-white dark:bg-[#111C33]/95 p-4 sm:p-5 space-y-2.5 shadow-sm">' +
+      '  <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">' + esc(issue.title) + '</h2>' +
+      '  <p class="text-base text-slate-800 dark:text-slate-200 leading-relaxed">' + rich(issue.shortSymptom) + '</p>' +
       (issue.decisionBranchId
         ? '<div class="pt-1">' +
           '  <button type="button" data-action="jump-to-branch" data-branch-id="' + esc(issue.decisionBranchId) + '" ' +
-          '    class="w-full sm:w-auto min-h-[48px] px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm">' +
+          '    class="w-full sm:w-auto min-h-[48px] px-4 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-extrabold text-sm sm:text-base">' +
           '    Chạy Cây hỏi đáp từng bước cho bệnh này →' +
           '  </button>' +
           '</div>'
@@ -547,60 +546,79 @@
 
     var causesHtml = (issue.quickCauses || [])
       .map(function (c) {
-        return '<li class="leading-relaxed">' + esc(c) + '</li>';
+        return '<li class="leading-relaxed">' + rich(c) + '</li>';
       })
       .join('');
 
     var checksHtml = (issue.vomChecks || [])
       .map(function (chk, idx) {
+        var stepCard = window.App.Utils && typeof window.App.Utils.renderVomStepCard === 'function'
+          ? window.App.Utils.renderVomStepCard({
+              vomRange: chk.vomRange,
+              blackProbe: chk.blackProbe,
+              redProbe: chk.redProbe,
+              probeSetup: chk.probeSetup,
+              diagramType: chk.diagramType,
+              safetyWarning: chk.safetyWarning,
+              normalSpec: chk.normalSpec,
+              faultSpec: chk.faultSpec
+            })
+          : '';
         return (
-          '<li class="rounded-2xl border border-slate-200 dark:border-vscode-border bg-white dark:bg-vscode-surface p-4 space-y-3 shadow-sm">' +
-          '  <div class="flex items-start justify-between gap-2 flex-wrap">' +
-          '    <h4 class="text-base font-bold text-slate-900 dark:text-slate-100">Bước ' + (idx + 1) + ': ' + esc(chk.stepTitle) + '</h4>' +
-          '    <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold border bg-sky-100 text-sky-900 border-sky-300 dark:bg-sky-950/70 dark:text-sky-300 dark:border-sky-700 shrink-0">' + esc(chk.vomRange) + '</span>' +
-          '  </div>' +
-          '  <p class="text-sm text-slate-700 dark:text-slate-300"><strong class="text-slate-900 dark:text-slate-100">Cách đặt que / kiểm tra:</strong> ' + esc(chk.probeSetup) + '</p>' +
-          '  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">' +
-          '    <div class="p-3 rounded-xl border border-emerald-300 dark:border-emerald-800/80 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200">' +
-          '      <span class="font-extrabold uppercase text-[11px] block text-emerald-700 dark:text-emerald-400">✓ Thông số chuẩn</span>' +
-          '      <span>' + esc(chk.normalSpec) + '</span>' +
-          '    </div>' +
-          '    <div class="p-3 rounded-xl border border-red-300 dark:border-red-800/80 bg-red-50 dark:bg-red-950/40 text-red-900 dark:text-red-200">' +
-          '      <span class="font-extrabold uppercase text-[11px] block text-red-700 dark:text-red-400">✕ Thông số lỗi</span>' +
-          '      <span>' + esc(chk.faultSpec) + '</span>' +
-          '    </div>' +
-          '  </div>' +
-          '  <p class="text-sm text-slate-800 dark:text-slate-200 bg-slate-50 dark:bg-vscode-bg p-3 rounded-xl border border-slate-200 dark:border-vscode-border">' +
-          '    <strong class="text-sky-700 dark:text-sky-400">Xử lý:</strong> ' + esc(chk.action) +
+          '<li class="rounded-2xl border border-slate-200/80 dark:border-cyan-500/20 bg-white dark:bg-[#111C33]/95 p-4 sm:p-5 space-y-3 shadow-sm">' +
+          '  <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Bước ' + (idx + 1) + ': ' + rich(chk.stepTitle) + '</h3>' +
+          stepCard +
+          '  <p class="text-base text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-[#0B1120] p-3.5 rounded-xl border border-slate-200 dark:border-cyan-500/20 leading-relaxed">' +
+          '    <strong class="text-sky-800 dark:text-cyan-300">Xử lý:</strong> ' + rich(chk.action) +
           '  </p>' +
           '</li>'
         );
       })
       .join('');
 
+    var issueTipIsWarning = Boolean(issue.workshopTip && /cảnh báo|nguy cơ|cấm|tuyệt đối|cháy nổ/i.test(issue.workshopTip));
+    var tipBoxHtml = issue.workshopTip
+      ? '<div ' + (issueTipIsWarning ? 'role="alert" ' : '') +
+        'class="rounded-2xl border-2 p-4 text-base leading-relaxed ' +
+        (issueTipIsWarning
+          ? 'border-red-500 dark:border-red-500/80 bg-red-50 dark:bg-red-950/50 text-red-950 dark:text-red-100'
+          : 'border-amber-400 dark:border-amber-600 bg-amber-50 dark:bg-amber-950/45 text-amber-950 dark:text-amber-100') + '">' +
+        '  <p class="text-xs font-extrabold uppercase tracking-wider mb-1 ' +
+        (issueTipIsWarning ? 'text-red-800 dark:text-red-300' : 'text-amber-900 dark:text-amber-300') + '">' +
+        (issueTipIsWarning ? '⚠ Cảnh báo quan trọng trước khi đo' : 'Kinh nghiệm tại xưởng') +
+        '  </p>' +
+        '  <p>' + rich(issue.workshopTip) + '</p>' +
+        '</div>'
+      : '';
+
+    var issueGlossaryText = [
+      issue.title,
+      issue.shortSymptom,
+      (issue.quickCauses || []).join(' '),
+      (issue.vomChecks || []).map(function (c) { return [c.stepTitle, c.blackProbe || '', c.redProbe || '', c.probeSetup, c.action].join(' '); }).join(' '),
+      issue.workshopTip || ''
+    ].join(' ');
+
     return (
       '<div class="space-y-4">' +
       topNav +
       headerCard +
       (issue.requiresSafetyGate
-        ? '<div class="px-3.5 py-2.5 rounded-xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/30 text-xs font-bold text-emerald-800 dark:text-emerald-300">✓ Đã xác nhận Khóa an toàn VOM cho ca bệnh này.</div>'
+        ? '<div class="px-3.5 py-2.5 rounded-xl border border-emerald-400 dark:border-emerald-600 bg-emerald-50 dark:bg-emerald-950/35 text-sm font-bold text-emerald-900 dark:text-emerald-200">✓ Đã xác nhận Khóa an toàn VOM cho ca bệnh này.</div>'
         : '') +
-      '  <section class="rounded-2xl border border-slate-200 dark:border-vscode-border bg-white dark:bg-vscode-surface p-4 space-y-2 shadow-sm">' +
-      '    <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-600 dark:text-vscode-muted">Nguyên nhân thường gặp</h3>' +
-      '    <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-800 dark:text-slate-200">' + causesHtml + '</ul>' +
+      (issueTipIsWarning ? tipBoxHtml : '') +
+      '  <section class="rounded-2xl border border-slate-200/80 dark:border-cyan-500/20 bg-white dark:bg-[#111C33]/95 p-4 space-y-2 shadow-sm">' +
+      '    <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-700 dark:text-cyan-300">Nguyên nhân thường gặp</h3>' +
+      '    <ul class="list-disc pl-5 space-y-2 text-base text-slate-800 dark:text-slate-100">' + causesHtml + '</ul>' +
       '  </section>' +
-      '  <section class="space-y-2.5">' +
-      '    <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-600 dark:text-vscode-muted">Checklist đo VOM từng bước</h3>' +
-      '    <ol class="space-y-3">' + checksHtml + '</ol>' +
+      glossaryBar(issueGlossaryText) +
+      '  <section class="space-y-3">' +
+      '    <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-700 dark:text-cyan-300">Các bước đo VOM (đọc nhanh 5 giây)</h3>' +
+      '    <ol class="space-y-3.5">' + checksHtml + '</ol>' +
       '  </section>' +
-      (issue.workshopTip
-        ? '<div class="rounded-2xl border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 p-4 text-sm text-amber-950 dark:text-amber-100">' +
-          '  <p class="text-xs font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-1">Kinh nghiệm tại xưởng</p>' +
-          '  <p class="leading-relaxed">' + esc(issue.workshopTip) + '</p>' +
-          '</div>'
-        : '') +
+      (!issueTipIsWarning ? tipBoxHtml : '') +
       '  <button type="button" data-action="prefill-case-log" data-symptom="' + esc(issue.title + ' - ' + issue.shortSymptom) + '" data-cause="" ' +
-      '    class="w-full min-h-[48px] px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm">Ghi ca bệnh này vào Nhật ký</button>' +
+      '    class="w-full min-h-[52px] px-4 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-extrabold text-base">Ghi ca bệnh này vào Nhật ký</button>' +
       '</div>'
     );
   }
@@ -621,7 +639,7 @@
     return (
       '<div class="space-y-3">' +
       '  <search>' +
-      '    <label for="issue-search-input" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-vscode-muted mb-1.5">Tìm nhanh trong ' + allIssues.length + ' ca bệnh phổ biến</label>' +
+      '    <label for="issue-search-input" class="block text-sm font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">Tìm nhanh trong ' + allIssues.length + ' ca bệnh phổ biến</label>' +
       '    <div class="relative">' +
       '      <input id="issue-search-input" type="search" value="' + esc(state.searchQuery) + '" ' +
       '        placeholder="Nhập triệu chứng: mất nguồn, khựng bánh, sạc xanh, lỗi M..." ' +

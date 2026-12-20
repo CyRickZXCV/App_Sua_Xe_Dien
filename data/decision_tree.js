@@ -882,4 +882,166 @@
       }
     ]
   };
+
+  // Structured 5-second VOM step metadata (blackProbe, redProbe, diagramType, safetyWarning)
+  // Attached strictly inside data/decision_tree.js per RULES.md #2
+  var NODE_VOM_META = {
+    'no_power.a1_cb': {
+      safetyWarning: 'Quan sát xem quanh CB và dây bình có mùi khét hay nhựa chảy không trước khi gạt ON.'
+    },
+    'no_power.a2_battery_voltage': {
+      safetyWarning: 'Cẩn thận 2 đầu que kim loại không chạm vào nhau khi đo nguồn 48V–72V (rất dễ tóe lửa!).',
+      blackProbe: 'Cực ÂM tổng (−) màu Đen của bộ bình / giắc pin.',
+      redProbe: 'Cực DƯƠNG tổng (+) màu Đỏ của bộ bình / giắc pin.',
+      diagramType: 'battery_pack'
+    },
+    'no_power.a2b_single_battery': {
+      safetyWarning: 'Không đặt cờ-lê kim loại lên nóc bộ bình kẻo chạm chập 2 cọc gây nổ!',
+      blackProbe: 'Cực ÂM (−) của từng bình 12V lẻ.',
+      redProbe: 'Cực DƯƠNG (+) của chính bình 12V đó.',
+      diagramType: 'single_battery'
+    },
+    'no_power.a3_fuse_and_cb': {
+      safetyWarning: 'Đảm bảo VOM đang ở thang DC 200V (tuyệt đối không để thang Ohm đo khi CB đang ON).',
+      blackProbe: 'Dây ÂM tổng (−) màu Đen của bộ bình.',
+      redProbe: 'Đầu RA của CB tổng và đầu sau cầu chì tổng.',
+      diagramType: 'fuse_cb'
+    },
+    'no_power.a4_ignition_in': {
+      blackProbe: 'Dây ÂM chung (−) màu Đen (lấy tại giắc đầu xe hoặc cọc âm bình).',
+      redProbe: 'Dây DƯƠNG nguồn vào ổ khóa (thường màu Đỏ to hoặc Đỏ sọc trắng).',
+      diagramType: 'ignition_key'
+    },
+    'no_power.a5_ignition_out': {
+      blackProbe: 'Dây ÂM chung (−) màu Đen.',
+      redProbe: 'Dây SAU Ổ KHÓA (thường màu Cam / Tím / Nâu) khi chìa đã vặn ON.',
+      diagramType: 'ignition_key'
+    },
+    'no_power.a6_module_short': {
+      safetyWarning: 'BẮT BUỘC tắt CB tổng trước khi rút giắc IC và cục Đổi nguồn 12V, rút xong mới bật lại để đo!',
+      blackProbe: 'Dây ÂM tổng (−) màu Đen.',
+      redProbe: 'Dây sau khóa hoặc đầu ra CB sau khi đã rút giắc IC & cục 12V.',
+      diagramType: 'fuse_cb'
+    },
+    'power_no_throttle.b2_brake_cutoff': {
+      safetyWarning: 'Dựng chắc chân chống giữa trước khi rút giắc ngắt phanh để thử ga.'
+    },
+    'power_no_throttle.b3_throttle_5v': {
+      safetyWarning: 'Dựng chân chống giữa, giữ đầu que đo tách nhau tránh chập dây Đỏ (+5V) sang dây Đen!',
+      blackProbe: 'Dây ĐEN (Âm / GND) ngay trên giắc 3 dây tay ga.',
+      redProbe: 'Dây ĐỎ (Nguồn +5V) trên giắc 3 dây tay ga (khi chìa khóa đang ON).',
+      diagramType: 'throttle_3pin'
+    },
+    'power_no_throttle.b3b_ic_5v_unplugged': {
+      safetyWarning: 'Tắt chìa khóa trước khi rút giắc Tay ga và giắc 5 dây Hall khỏi IC, sau đó mới bật khóa đo lại.',
+      blackProbe: 'Chân dây ĐEN trên giắc tay ga (phía cục IC).',
+      redProbe: 'Chân dây ĐỎ (+5V) trên giắc tay ga (phía cục IC).',
+      diagramType: 'throttle_3pin'
+    },
+    'power_no_throttle.b4_throttle_signal': {
+      safetyWarning: 'Dựng vững chân chống giữa cho bánh sau hổng đất trước khi vặn ga!',
+      blackProbe: 'Dây ĐEN (Âm) trên giắc 3 dây tay ga (giữ nguyên giắc đang cắm).',
+      redProbe: 'Dây TÍN HIỆU (Xanh lá / Trắng / Xám) ở giữa giắc tay ga, vặn ga từ 0% lên 100%.',
+      diagramType: 'throttle_3pin'
+    },
+    'power_no_throttle.b5_hall_sensor': {
+      safetyWarning: 'Giữ giắc 5 dây Hall đang cắm, bật khóa ON và nhờ tay còn lại xoay chậm bánh sau.',
+      blackProbe: 'Dây ĐEN (Âm) trên giắc 5 dây Mắt Hall.',
+      redProbe: 'Lần lượt chọc vào 3 dây tín hiệu Vàng, Xanh lá, Xanh dương trong khi xoay chậm bánh sau.',
+      diagramType: 'hall_5pin'
+    },
+    'power_no_throttle.b6_phase_check': {
+      safetyWarning: 'BẮT BUỘC tắt CB tổng + tháo rời 3 dây pha khỏi IC + chờ 30 giây xả tụ trước khi vặn VOM sang thang Ω!',
+      blackProbe: '1 trong 3 dây pha phía động cơ (Vàng / Xanh lá / Xanh dương).',
+      redProbe: 'Lần lượt đo 2 dây pha còn lại (đo đủ 3 cặp Vàng–Xanh lá, Xanh lá–Xanh dương, Vàng–Xanh dương).',
+      diagramType: 'phase_3wire'
+    },
+    'jerky_or_heavy.c1_wheel_heavy': {
+      safetyWarning: 'Gạt CB tổng về OFF trước khi dùng tay quay kiểm tra bánh sau.'
+    },
+    'jerky_or_heavy.c2_unplug_3phase': {
+      safetyWarning: 'Tắt CB tổng và chờ 30 giây xả tụ IC trước khi tháo ốc hộp chia 3 dây pha.'
+    },
+    'jerky_or_heavy.c2b_mech_or_motor_short': {
+      safetyWarning: 'Đảm bảo 3 dây pha đã tách hẳn khỏi IC và không còn điện trước khi đo thang Ω!',
+      blackProbe: '1 dây pha phía động cơ (sau đó kẹp vào vỏ trục thép động cơ để kiểm tra rò vỏ).',
+      redProbe: 'Lần lượt 2 dây pha còn lại phía động cơ.',
+      diagramType: 'phase_3wire'
+    },
+    'jerky_or_heavy.c3_phase_continuity': {
+      safetyWarning: 'BẮT BUỘC tắt CB tổng và tháo rời 3 dây pha khỏi IC trước khi đo thang Ω 200Ω!',
+      blackProbe: '1 dây pha phía động cơ (Vàng / Xanh lá / Xanh dương).',
+      redProbe: 'Lần lượt 2 dây pha còn lại để so sánh 3 cặp có đều nhau không.',
+      diagramType: 'phase_3wire'
+    },
+    'jerky_or_heavy.c4_hall_voltage': {
+      safetyWarning: 'Dựng chân chống giữa, giữ đầu que gọn gàng không chạm chập dây Đỏ (+5V) với dây Đen.',
+      blackProbe: 'Dây ĐEN trên giắc 5 dây Mắt Hall (đang cắm vào IC, bật khóa ON).',
+      redProbe: 'Lần lượt dây Vàng, Xanh lá, Xanh dương trong lúc quay chậm bánh sau bằng tay.',
+      diagramType: 'hall_5pin'
+    },
+    'charging_battery.d1_charger_out': {
+      safetyWarning: 'Đầu giắc sạc có điện áp 55V–88V DC — giữ 2 đầu que đo tách xa nhau, không để chạm chập!',
+      blackProbe: 'Chân ÂM (−) trên đầu phích cắm của cục sạc (khi đã cắm điện 220V).',
+      redProbe: 'Chân DƯƠNG (+) trên đầu phích cắm của cục sạc.',
+      diagramType: 'charger_port'
+    },
+    'charging_battery.d2_port_voltage': {
+      safetyWarning: 'Rút hẳn cục sạc ra trước! Giữ 2 mũi que không chạm vào nhau trong lỗ cổng sạc.',
+      blackProbe: 'Chân ÂM (−) bên trong cổng cắm sạc trên thân xe.',
+      redProbe: 'Chân DƯƠNG (+) bên trong cổng cắm sạc trên thân xe.',
+      diagramType: 'charger_port'
+    },
+    'charging_battery.d3_load_and_balance': {
+      safetyWarning: 'Dựng vững chân chống giữa trước khi kéo ga đo tải; chỉ rà phanh 3–5 giây tránh nóng động cơ.',
+      blackProbe: 'Cực ÂM (−) từng bình 12V (DC 20V) hoặc cực ÂM tổng bộ bình (DC 200V).',
+      redProbe: 'Cực DƯƠNG (+) tương ứng trong lúc kéo hết ga + rà nhẹ phanh sau 3–5 giây.',
+      diagramType: 'single_battery'
+    },
+    'no_lights_horn.e2_dcdc_input': {
+      safetyWarning: 'Đầu vào cục Đổi nguồn 12V là điện áp cao 48V–72V (dây Đỏ) — chọn đúng thang DC 200V!',
+      blackProbe: 'Dây ĐEN (Âm chung) trên giắc 3 dây cục Đổi nguồn 12V.',
+      redProbe: 'Dây ĐỎ (Đầu vào nguồn 48V–72V sau khóa) trên giắc cục Đổi nguồn.',
+      diagramType: 'converter_12v'
+    },
+    'no_lights_horn.e3_dcdc_output': {
+      safetyWarning: 'Nếu thấy điện áp vọt > 15V (thông thẳng 48–60V), rút giắc ngay để cứu dàn đèn LED!',
+      blackProbe: 'Dây ĐEN (Âm chung) trên giắc 3 dây cục Đổi nguồn 12V.',
+      redProbe: 'Dây VÀNG (Đầu ra 12V) trên giắc cục Đổi nguồn khi chìa khóa đang ON.',
+      diagramType: 'converter_12v'
+    },
+    'auto_run_or_cutoff.f1_split_symptom': {
+      safetyWarning: 'BẮT BUỘC dựng vững chân chống giữa cho bánh sau hổng đất hoàn toàn trước khi bật khóa kiểm tra xe tự chạy!'
+    },
+    'auto_run_or_cutoff.f2_unplug_throttle_learn': {
+      safetyWarning: 'Bánh sau đang hổng trên chân chống giữa! Tắt khóa trước khi rút giắc 3 dây tay ga & kiểm tra 2 dây trắng học lệnh.',
+      blackProbe: 'Dây ĐEN trên giắc tay ga (khi thử đo áp tín hiệu ở trạng thái THẢ GA).',
+      redProbe: 'Dây TÍN HIỆU (Xanh lá / Trắng) trên giắc tay ga lúc không vặn tay ga.',
+      diagramType: 'throttle_3pin'
+    },
+    'auto_run_or_cutoff.f3_load_drop_test': {
+      safetyWarning: 'Dựng chắc chân chống giữa, giữ tay lái vững và chỉ rà phanh tạo tải 3–5 giây.',
+      blackProbe: 'Cực ÂM tổng (−) bộ bình ắc quy / giắc pin.',
+      redProbe: 'Cực DƯƠNG tổng (+) bộ bình, quan sát đồng hồ VOM khi vặn hết ga + rà phanh.',
+      diagramType: 'battery_pack'
+    },
+    'auto_run_or_cutoff.f4_heat_cb_move': {
+      safetyWarning: 'Cẩn thận bỏng tay khi kiểm tra giắc nguồn tổng và CB bị mô-ve nóng chảy!',
+      blackProbe: 'Dây ÂM tổng (−) bộ bình.',
+      redProbe: 'Đo so sánh điện áp phía TRƯỚC và phía SAU giắc nguồn tổng / CB khi kéo ga.',
+      diagramType: 'fuse_cb'
+    }
+  };
+
+  (window.App.Data.decisionTree.branches || []).forEach(function (branch) {
+    if (!branch || !branch.nodes) return;
+    Object.keys(branch.nodes).forEach(function (nid) {
+      var meta = NODE_VOM_META[branch.id + '.' + nid];
+      if (meta && branch.nodes[nid]) {
+        Object.keys(meta).forEach(function (k) {
+          branch.nodes[nid][k] = meta[k];
+        });
+      }
+    });
+  });
 })();

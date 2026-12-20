@@ -1,0 +1,10 @@
+{
+  "name": "Sổ Tay Thợ Xe Điện — Hồng Sơn & Xuân Nguyệt",
+  "short_name": "Thợ Xe Điện",
+  "description": "Sổ tay bắt bệnh xe điện, tra màu dây, học đo VOM và nhật ký ca bệnh dành cho thợ mới.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0B1120",
+  "theme_color": "#0B1120",
+  "lang": "vi"
+}

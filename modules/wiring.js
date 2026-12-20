@@ -113,24 +113,70 @@
     );
   }
 
+  function rich(str) {
+    if (window.App.Utils && typeof window.App.Utils.renderGlossaryRichText === 'function') {
+      return window.App.Utils.renderGlossaryRichText(str);
+    }
+    return esc(str);
+  }
+
+  function glossaryBar(text) {
+    if (window.App.Utils && typeof window.App.Utils.renderGlossaryChipsBar === 'function') {
+      return window.App.Utils.renderGlossaryChipsBar(text);
+    }
+    return '';
+  }
+
   function renderReferenceTables(data) {
     var specs = Array.isArray(data.batteryChargerSpecs) ? data.batteryChargerSpecs : [];
     var codes = Array.isArray(data.dashboardErrorCodes) ? data.dashboardErrorCodes : [];
 
     var specsHtml = '';
     if (specs.length > 0) {
+      // Mobile stacked cards (zero horizontal cut-off on 360px phones!)
+      var mobileCardsHtml = specs
+        .map(function (row) {
+          return (
+            '<li class="rounded-xl border border-slate-200 dark:border-cyan-500/25 bg-slate-50 dark:bg-[#0B1120] p-3.5 space-y-2">' +
+            '  <div class="flex items-start justify-between gap-2">' +
+            '    <div>' +
+            '      <p class="text-base font-extrabold text-slate-900 dark:text-white">' + esc(row.type) + '</p>' +
+            '      <p class="text-sm text-slate-600 dark:text-slate-300">' + esc(row.vehicles) + '</p>' +
+            '    </div>' +
+            '    <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-200 dark:bg-[#182744] text-slate-800 dark:text-slate-100 shrink-0">' + esc(row.batteryCount) + '</span>' +
+            '  </div>' +
+            '  <div class="grid grid-cols-1 gap-1.5 text-base">' +
+            '    <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-700">' +
+            '      <span class="text-sm font-bold text-emerald-900 dark:text-emerald-200">Áp khi đầy:</span>' +
+            '      <span class="font-mono font-extrabold text-emerald-800 dark:text-emerald-300">' + esc(row.fullVoltage) + '</span>' +
+            '    </div>' +
+            '    <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-300 dark:border-red-700">' +
+            '      <span class="text-sm font-bold text-red-900 dark:text-red-200">Áp cắt thấp:</span>' +
+            '      <span class="font-mono font-extrabold text-red-800 dark:text-red-300">' + esc(row.cutoffVoltage) + '</span>' +
+            '    </div>' +
+            '    <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-sky-50 dark:bg-sky-950/40 border border-sky-300 dark:border-cyan-600">' +
+            '      <span class="text-sm font-bold text-sky-900 dark:text-cyan-200">Đầu ra sạc chuẩn:</span>' +
+            '      <span class="font-mono font-extrabold text-sky-800 dark:text-cyan-300">' + esc(row.chargerOutput) + '</span>' +
+            '    </div>' +
+            '  </div>' +
+            '</li>'
+          );
+        })
+        .join('');
+
+      // Desktop 5-column table (md and above)
       var rowsHtml = specs
         .map(function (row) {
           return (
-            '<tr class="border-t border-slate-200 dark:border-vscode-border">' +
-            '  <th scope="row" class="py-2.5 px-2.5 text-left font-extrabold text-slate-900 dark:text-white whitespace-nowrap">' +
-            '    <div>' + esc(row.type) + '</div>' +
-            '    <div class="text-[11px] font-normal text-slate-500 dark:text-slate-400 whitespace-normal">' + esc(row.vehicles) + '</div>' +
+            '<tr class="border-t border-slate-200 dark:border-cyan-500/20">' +
+            '  <th scope="row" class="py-3 px-3 text-left font-extrabold text-slate-900 dark:text-white">' +
+            '    <div class="text-base">' + esc(row.type) + '</div>' +
+            '    <div class="text-xs font-normal text-slate-600 dark:text-slate-300">' + esc(row.vehicles) + '</div>' +
             '  </th>' +
-            '  <td class="py-2.5 px-2 text-xs text-slate-700 dark:text-slate-300 whitespace-nowrap">' + esc(row.batteryCount) + '</td>' +
-            '  <td class="py-2.5 px-2 font-mono font-bold text-xs text-emerald-700 dark:text-emerald-400 whitespace-nowrap">' + esc(row.fullVoltage) + '</td>' +
-            '  <td class="py-2.5 px-2 font-mono font-bold text-xs text-red-700 dark:text-red-400 whitespace-nowrap">' + esc(row.cutoffVoltage) + '</td>' +
-            '  <td class="py-2.5 px-2 font-mono font-bold text-xs text-sky-700 dark:text-sky-300 whitespace-nowrap">' + esc(row.chargerOutput) + '</td>' +
+            '  <td class="py-3 px-2.5 text-sm text-slate-800 dark:text-slate-200 whitespace-nowrap">' + esc(row.batteryCount) + '</td>' +
+            '  <td class="py-3 px-2.5 font-mono font-extrabold text-sm text-emerald-800 dark:text-emerald-300 whitespace-nowrap">' + esc(row.fullVoltage) + '</td>' +
+            '  <td class="py-3 px-2.5 font-mono font-extrabold text-sm text-red-800 dark:text-red-300 whitespace-nowrap">' + esc(row.cutoffVoltage) + '</td>' +
+            '  <td class="py-3 px-2.5 font-mono font-extrabold text-sm text-sky-800 dark:text-cyan-300 whitespace-nowrap">' + esc(row.chargerOutput) + '</td>' +
             '</tr>'
           );
         })
@@ -139,24 +185,25 @@
       specsHtml =
         '<section aria-labelledby="batt-specs-heading" class="rounded-2xl border border-slate-200/80 dark:border-cyan-500/20 bg-white dark:bg-[#111C33]/90 dark:backdrop-blur-md p-4 shadow-sm space-y-3">' +
         '  <div class="flex items-center gap-2.5">' +
-        '    <span class="w-9 h-9 rounded-xl bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-400 flex items-center justify-center shrink-0">' +
+        '    <span class="w-9 h-9 rounded-xl bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 flex items-center justify-center shrink-0">' +
         '      <i data-lucide="battery-charging" aria-hidden="true" class="w-5 h-5"></i>' +
         '    </span>' +
         '    <div>' +
-        '      <h2 id="batt-specs-heading" class="text-base font-extrabold text-slate-900 dark:text-white">Bảng tra thông số Ắc quy &amp; Bộ sạc chuẩn</h2>' +
-        '      <p class="text-xs text-slate-500 dark:text-slate-400">Đối chiếu nhanh khi đo VOM (Thang DC 200V) tại bàn sửa xe</p>' +
+        '      <h2 id="batt-specs-heading" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Thông số Ắc quy &amp; Bộ sạc chuẩn</h2>' +
+        '      <p class="text-sm text-slate-600 dark:text-slate-300">Đối chiếu nhanh khi đo VOM (Thang DC 200V)</p>' +
         '    </div>' +
         '  </div>' +
-        '  <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-vscode-border">' +
-        '    <table class="w-full text-xs sm:text-sm border-collapse">' +
+        '  <ul class="space-y-3 md:hidden">' + mobileCardsHtml + '</ul>' +
+        '  <div class="hidden md:block overflow-x-auto rounded-xl border border-slate-200 dark:border-cyan-500/20">' +
+        '    <table class="w-full text-sm border-collapse">' +
         '      <caption class="sr-only">Bảng thông số điện áp đầy, áp cắt thấp và điện áp bộ sạc chuẩn cho ắc quy xe điện</caption>' +
-        '      <thead class="bg-slate-100 dark:bg-vscode-elevated text-slate-700 dark:text-slate-200 text-[11px] uppercase tracking-wider">' +
+        '      <thead class="bg-slate-100 dark:bg-[#182744] text-slate-800 dark:text-slate-100 text-xs uppercase tracking-wider">' +
         '        <tr>' +
-        '          <th scope="col" class="py-2.5 px-2.5 text-left">Loại bộ bình</th>' +
-        '          <th scope="col" class="py-2.5 px-2 text-left">Số bình</th>' +
-        '          <th scope="col" class="py-2.5 px-2 text-left">Áp khi đầy</th>' +
-        '          <th scope="col" class="py-2.5 px-2 text-left">Áp cắt thấp</th>' +
-        '          <th scope="col" class="py-2.5 px-2 text-left">Đầu ra sạc chuẩn</th>' +
+        '          <th scope="col" class="py-3 px-3 text-left">Loại bộ bình</th>' +
+        '          <th scope="col" class="py-3 px-2.5 text-left">Số bình</th>' +
+        '          <th scope="col" class="py-3 px-2.5 text-left">Áp khi đầy</th>' +
+        '          <th scope="col" class="py-3 px-2.5 text-left">Áp cắt thấp</th>' +
+        '          <th scope="col" class="py-3 px-2.5 text-left">Đầu ra sạc chuẩn</th>' +
         '        </tr>' +
         '      </thead>' +
         '      <tbody>' + rowsHtml + '</tbody>' +
@@ -169,17 +216,26 @@
     if (codes.length > 0) {
       var cardsHtml = codes
         .map(function (c) {
+          var meaningFormatted = String(c.meaning || '').indexOf('•') !== -1
+            ? '<ul class="list-disc pl-5 space-y-1 mt-1">' +
+              String(c.meaning).split('•').map(function (seg) {
+                var clean = seg.trim();
+                return clean ? '<li>' + rich(clean) + '</li>' : '';
+              }).join('') +
+              '</ul>'
+            : rich(c.meaning);
+
           return (
-            '<li class="p-3.5 rounded-xl border border-slate-200 dark:border-vscode-border bg-slate-50 dark:bg-vscode-bg/70 space-y-1.5">' +
+            '<li class="p-4 rounded-xl border border-slate-200 dark:border-cyan-500/20 bg-slate-50 dark:bg-[#0B1120] space-y-2">' +
             '  <div class="flex items-start justify-between gap-2 flex-wrap">' +
             '    <div class="flex items-center gap-2">' +
-            '      <span class="px-2.5 py-1 rounded-lg font-mono font-extrabold text-xs bg-slate-800 text-amber-300 border border-slate-600 shrink-0">' + esc(c.symbol) + '</span>' +
-            '      <p class="font-bold text-sm text-slate-900 dark:text-white">' + esc(c.name) + '</p>' +
+            '      <span class="px-2.5 py-1 rounded-lg font-mono font-extrabold text-sm bg-slate-900 text-amber-300 border border-slate-600 shrink-0">' + esc(c.symbol) + '</span>' +
+            '      <h3 class="font-extrabold text-base text-slate-900 dark:text-white">' + esc(c.name) + '</h3>' +
             '    </div>' +
-            '    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-200 dark:bg-vscode-elevated text-slate-600 dark:text-slate-300">' + esc(c.appliesTo) + '</span>' +
+            '    <span class="text-xs font-bold px-2.5 py-0.5 rounded-md bg-slate-200 dark:bg-[#182744] text-slate-700 dark:text-slate-200">' + esc(c.appliesTo) + '</span>' +
             '  </div>' +
-            '  <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300"><strong class="text-amber-700 dark:text-amber-400">Ý nghĩa: </strong>' + esc(c.meaning) + '</p>' +
-            '  <p class="text-xs sm:text-sm text-slate-800 dark:text-slate-200"><strong class="text-emerald-700 dark:text-emerald-400">Kiểm tra ngay: </strong>' + esc(c.firstCheck) + '</p>' +
+            '  <div class="text-base text-slate-800 dark:text-slate-200 leading-relaxed"><strong class="text-amber-800 dark:text-amber-300">Ý nghĩa: </strong>' + meaningFormatted + '</div>' +
+            '  <p class="text-base text-slate-900 dark:text-slate-100 leading-relaxed"><strong class="text-emerald-800 dark:text-emerald-300">Kiểm tra ngay: </strong>' + rich(c.firstCheck) + '</p>' +
             '</li>'
           );
         })
@@ -188,12 +244,12 @@
       codesHtml =
         '<section aria-labelledby="error-codes-heading" class="rounded-2xl border border-slate-200/80 dark:border-cyan-500/20 bg-white dark:bg-[#111C33]/90 dark:backdrop-blur-md p-4 shadow-sm space-y-3">' +
         '  <div class="flex items-center gap-2.5">' +
-        '    <span class="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-400 flex items-center justify-center shrink-0">' +
+        '    <span class="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 flex items-center justify-center shrink-0">' +
         '      <i data-lucide="alert-triangle" aria-hidden="true" class="w-5 h-5"></i>' +
         '    </span>' +
         '    <div>' +
-        '      <h2 id="error-codes-heading" class="text-base font-extrabold text-slate-900 dark:text-white">Bảng tra mã lỗi &amp; biểu tượng đồng hồ</h2>' +
-        '      <p class="text-xs text-slate-500 dark:text-slate-400">Ký hiệu YADEA, VinFast, đồng hồ điện tử &amp; số lần nháy đèn IC</p>' +
+        '      <h2 id="error-codes-heading" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Mã lỗi &amp; biểu tượng đồng hồ</h2>' +
+        '      <p class="text-sm text-slate-600 dark:text-slate-300">Ký hiệu YADEA, VinFast, đồng hồ điện tử &amp; số lần nháy đèn IC</p>' +
         '    </div>' +
         '  </div>' +
         '  <ul class="grid grid-cols-1 md:grid-cols-2 gap-3">' + cardsHtml + '</ul>' +
@@ -201,6 +257,70 @@
     }
 
     return specsHtml + codesHtml;
+  }
+
+  function renderClusterCard(cluster) {
+    var wiresHtml = (cluster.wires || [])
+      .map(function (wire) {
+        var isWarningNote = Boolean(wire.note && /cảnh báo|tuyệt đối|chập|cháy|nổ|tắt cb/i.test(wire.note));
+        return (
+          '<li class="p-3.5 rounded-xl border border-slate-200 dark:border-cyan-500/20 bg-slate-50 dark:bg-[#0B1120] space-y-2.5">' +
+          (isWarningNote
+            ? '<p role="alert" class="text-sm font-bold text-red-900 dark:text-red-200 bg-red-50 dark:bg-red-950/50 border border-red-400 dark:border-red-700 rounded-lg p-2.5">⚠ ' + rich(wire.note) + '</p>'
+            : '') +
+          '  <div class="flex items-start justify-between gap-3 flex-wrap">' +
+          '    <div class="flex items-center gap-3 min-w-0">' +
+          renderWireSwatch(wire) +
+          '      <div class="min-w-0">' +
+          '        <p class="font-extrabold text-base text-slate-900 dark:text-white leading-tight">' + esc(wire.colorName) + '</p>' +
+          '        <p class="text-base text-slate-800 dark:text-slate-200 mt-0.5 leading-snug">' + rich(wire.function) + '</p>' +
+          '      </div>' +
+          '    </div>' +
+          '    <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-mono font-extrabold border ' +
+          '      bg-sky-700 text-white border-sky-800 shrink-0">' +
+          esc(wire.vomRange) +
+          '    </span>' +
+          '  </div>' +
+          '  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-base">' +
+          '    <div class="p-2.5 rounded-lg border border-emerald-400 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-950 dark:text-emerald-100">' +
+          '      <span class="font-extrabold uppercase tracking-wide text-xs block text-emerald-800 dark:text-emerald-300">✓ Chuẩn</span>' +
+          '      <span>' + rich(wire.normalSpec) + '</span>' +
+          '    </div>' +
+          '    <div class="p-2.5 rounded-lg border border-red-400 dark:border-red-700 bg-red-50 dark:bg-red-950/40 text-red-950 dark:text-red-100">' +
+          '      <span class="font-extrabold uppercase tracking-wide text-xs block text-red-800 dark:text-red-300">✕ Lỗi</span>' +
+          '      <span>' + rich(wire.faultSpec) + '</span>' +
+          '    </div>' +
+          '  </div>' +
+          (wire.note && !isWarningNote
+            ? '<p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed flex items-start gap-1.5">' +
+              '<span class="font-extrabold text-amber-800 dark:text-amber-300 shrink-0">Lưu ý:</span>' +
+              '<span>' + rich(wire.note) + '</span>' +
+              '</p>'
+            : '') +
+          '</li>'
+        );
+      })
+      .join('');
+
+    return (
+      '<article class="rounded-2xl border border-slate-200/80 dark:border-cyan-500/20 bg-white dark:bg-[#111C33]/90 dark:backdrop-blur-md p-4 shadow-sm space-y-3">' +
+      '  <div>' +
+      '    <h3 class="text-base font-extrabold text-slate-900 dark:text-white">' + esc(cluster.title) + '</h3>' +
+      '    <p class="text-sm text-slate-700 dark:text-slate-300 mt-0.5 leading-relaxed">' + rich(cluster.desc) + '</p>' +
+      '  </div>' +
+      '  <ul class="space-y-2.5">' + wiresHtml + '</ul>' +
+      '</article>'
+    );
+  }
+
+  function renderEmptyClustersHtml() {
+    return (
+      '<div class="p-6 text-center rounded-2xl border border-slate-200 dark:border-cyan-500/20 bg-white dark:bg-[#111C33]/90 space-y-2">' +
+      '  <p class="text-base font-bold text-slate-800 dark:text-slate-100">Không thấy cụm dây khớp từ khóa "' + esc(state.searchQuery) + '".</p>' +
+      '  <p class="text-sm text-slate-600 dark:text-slate-300">Thử gõ ngắn hơn như: tay ga, hall, phanh, sạc, học lệnh.</p>' +
+      '  <button type="button" data-action="clear-wiring-search" class="mt-2 min-h-[48px] px-4 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-bold text-sm">Xóa bộ lọc tìm kiếm</button>' +
+      '</div>'
+    );
   }
 
   function renderContent() {
@@ -232,8 +352,8 @@
           'aria-pressed="' + (isSelected ? 'true' : 'false') + '" ' +
           'class="min-h-[48px] px-3.5 py-2 rounded-xl font-bold text-sm border transition-colors text-left sm:text-center ' +
           (isSelected
-            ? 'bg-sky-600 dark:bg-gradient-to-r dark:from-cyan-600 dark:to-sky-600 text-white border-sky-600 dark:border-cyan-400/50 shadow-sm'
-            : 'bg-white dark:bg-[#111C33]/90 text-slate-700 dark:text-slate-200 border-slate-200/80 dark:border-cyan-500/20 hover:border-cyan-500/50 shadow-sm') +
+            ? 'bg-sky-700 text-white border-sky-700 shadow-sm'
+            : 'bg-white dark:bg-[#111C33]/90 text-slate-800 dark:text-slate-100 border-slate-300 dark:border-cyan-500/25 hover:border-sky-600 shadow-sm') +
           '">' +
           esc(g.name) +
           '</button>'
@@ -241,66 +361,9 @@
       })
       .join('');
 
-    var clustersHtml = '';
-    if (filteredClusters.length === 0) {
-      clustersHtml =
-        '<div class="p-6 text-center rounded-2xl border border-slate-200 dark:border-vscode-border bg-white dark:bg-vscode-surface">' +
-        '  <p class="font-semibold text-slate-700 dark:text-slate-200">Không thấy cụm dây khớp từ khóa "' + esc(state.searchQuery) + '".</p>' +
-        '  <button type="button" data-action="clear-wiring-search" class="mt-3 min-h-[48px] px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm">Xóa bộ lọc tìm kiếm</button>' +
-        '</div>';
-    } else {
-      clustersHtml = filteredClusters
-        .map(function (cluster) {
-          var wiresHtml = (cluster.wires || [])
-            .map(function (wire) {
-              return (
-                '<li class="p-3.5 rounded-xl border border-slate-200 dark:border-vscode-border bg-slate-50 dark:bg-vscode-bg/70 space-y-2.5">' +
-                '  <div class="flex items-start justify-between gap-3 flex-wrap">' +
-                '    <div class="flex items-center gap-3 min-w-0">' +
-                renderWireSwatch(wire) +
-                '      <div class="min-w-0">' +
-                '        <p class="font-bold text-base text-slate-900 dark:text-slate-100 leading-tight">' + esc(wire.colorName) + '</p>' +
-                '        <p class="text-sm text-slate-700 dark:text-slate-300 mt-0.5">' + esc(wire.function) + '</p>' +
-                '      </div>' +
-                '    </div>' +
-                '    <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-mono font-bold border ' +
-                '      bg-sky-100 text-sky-900 border-sky-300 dark:bg-sky-950/70 dark:text-sky-300 dark:border-sky-700 shrink-0">' +
-                esc(wire.vomRange) +
-                '    </span>' +
-                '  </div>' +
-                '  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">' +
-                '    <div class="p-2.5 rounded-lg border border-emerald-300 dark:border-emerald-800/80 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200">' +
-                '      <span class="font-bold uppercase tracking-wide text-[11px] block text-emerald-700 dark:text-emerald-400">✓ Chuẩn</span>' +
-                '      <span>' + esc(wire.normalSpec) + '</span>' +
-                '    </div>' +
-                '    <div class="p-2.5 rounded-lg border border-red-300 dark:border-red-800/80 bg-red-50 dark:bg-red-950/40 text-red-900 dark:text-red-200">' +
-                '      <span class="font-bold uppercase tracking-wide text-[11px] block text-red-700 dark:text-red-400">✕ Lỗi</span>' +
-                '      <span>' + esc(wire.faultSpec) + '</span>' +
-                '    </div>' +
-                '  </div>' +
-                (wire.note
-                  ? '<p class="text-xs text-slate-600 dark:text-slate-400 flex items-start gap-1.5">' +
-                    '<span class="font-bold text-amber-600 dark:text-amber-400 shrink-0">Lưu ý:</span>' +
-                    '<span>' + esc(wire.note) + '</span>' +
-                    '</p>'
-                  : '') +
-                '</li>'
-              );
-            })
-            .join('');
-
-          return (
-            '<article class="rounded-2xl border border-slate-200/80 dark:border-cyan-500/20 bg-white dark:bg-[#111C33]/90 dark:backdrop-blur-md p-4 shadow-sm space-y-3">' +
-            '  <div>' +
-            '    <h3 class="text-base font-extrabold text-slate-900 dark:text-white">' + esc(cluster.title) + '</h3>' +
-            '    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">' + esc(cluster.desc) + '</p>' +
-            '  </div>' +
-            '  <ul class="space-y-2.5">' + wiresHtml + '</ul>' +
-            '</article>'
-          );
-        })
-        .join('');
-    }
+    var clustersHtml = filteredClusters.length === 0
+      ? renderEmptyClustersHtml()
+      : filteredClusters.map(renderClusterCard).join('');
 
     containerRef.innerHTML =
       '<div class="space-y-4">' +
@@ -324,15 +387,16 @@
       '    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">' + groupButtonsHtml + '</div>' +
       '  </section>' +
 
-      '  <div class="rounded-2xl border border-slate-200/80 dark:border-cyan-500/20 bg-white dark:bg-[#111C33]/90 dark:backdrop-blur-md p-4 shadow-sm space-y-2">' +
+      '  <div class="rounded-2xl border border-slate-200/80 dark:border-cyan-500/20 bg-white dark:bg-[#111C33]/90 dark:backdrop-blur-md p-4 shadow-sm space-y-2.5">' +
       '    <div class="flex flex-wrap items-center justify-between gap-2">' +
-      '      <h3 class="text-base font-extrabold text-slate-900 dark:text-white">' + esc(activeGroup.name) + '</h3>' +
-      '      <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-cyan-500/15 text-slate-800 dark:text-cyan-300 border border-slate-300 dark:border-cyan-500/30">' + esc(activeGroup.systemVoltage) + '</span>' +
+      '      <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">' + esc(activeGroup.name) + '</h3>' +
+      '      <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-cyan-500/15 text-slate-900 dark:text-cyan-200 border border-slate-300 dark:border-cyan-500/30">' + esc(activeGroup.systemVoltage) + '</span>' +
       '    </div>' +
-      '    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">' + esc(activeGroup.subtitle) + '</p>' +
-      '    <p class="text-xs sm:text-sm text-sky-900 dark:text-cyan-200 bg-sky-50 dark:bg-cyan-950/40 border border-sky-200 dark:border-cyan-500/30 rounded-xl p-3">' +
-      '      <strong class="font-bold">Đặc điểm hệ điện:</strong> ' + esc(activeGroup.generalNote) +
+      '    <p class="text-base text-slate-700 dark:text-slate-200 leading-relaxed">' + esc(activeGroup.subtitle) + '</p>' +
+      '    <p class="text-base text-sky-950 dark:text-cyan-100 bg-sky-50 dark:bg-cyan-950/40 border border-sky-300 dark:border-cyan-500/30 rounded-xl p-3.5 leading-relaxed">' +
+      '      <strong class="font-bold">Đặc điểm hệ điện:</strong> ' + rich(activeGroup.generalNote) +
       '    </p>' +
+      glossaryBar(activeGroup.generalNote) +
       '  </div>' +
 
       '  <search>' +
@@ -375,69 +439,9 @@
     }) || data.groups[0];
 
     var filteredClusters = filterClusters(activeGroup.clusters || [], state.searchQuery);
-    if (filteredClusters.length === 0) {
-      listEl.innerHTML =
-        '<div class="p-6 text-center rounded-2xl border border-slate-200 dark:border-vscode-border bg-white dark:bg-vscode-surface">' +
-        '  <p class="font-semibold text-slate-700 dark:text-slate-200">Không thấy cụm dây khớp từ khóa "' + esc(state.searchQuery) + '".</p>' +
-        '  <button type="button" data-action="clear-wiring-search" class="mt-3 min-h-[48px] px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm">Xóa bộ lọc tìm kiếm</button>' +
-        '</div>';
-      return;
-    }
-
-    // Re-render clusters HTML cleanly without losing input focus
-    var html = filteredClusters
-      .map(function (cluster) {
-        var wiresHtml = (cluster.wires || [])
-          .map(function (wire) {
-            return (
-              '<li class="p-3.5 rounded-xl border border-slate-200 dark:border-vscode-border bg-slate-50 dark:bg-vscode-bg/70 space-y-2.5">' +
-              '  <div class="flex items-start justify-between gap-3 flex-wrap">' +
-              '    <div class="flex items-center gap-3 min-w-0">' +
-              renderWireSwatch(wire) +
-              '      <div class="min-w-0">' +
-              '        <p class="font-bold text-base text-slate-900 dark:text-slate-100 leading-tight">' + esc(wire.colorName) + '</p>' +
-              '        <p class="text-sm text-slate-700 dark:text-slate-300 mt-0.5">' + esc(wire.function) + '</p>' +
-              '      </div>' +
-              '    </div>' +
-              '    <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-mono font-bold border ' +
-              '      bg-sky-100 text-sky-900 border-sky-300 dark:bg-sky-950/70 dark:text-sky-300 dark:border-sky-700 shrink-0">' +
-              esc(wire.vomRange) +
-              '    </span>' +
-              '  </div>' +
-              '  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">' +
-              '    <div class="p-2.5 rounded-lg border border-emerald-300 dark:border-emerald-800/80 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200">' +
-              '      <span class="font-bold uppercase tracking-wide text-[11px] block text-emerald-700 dark:text-emerald-400">✓ Chuẩn</span>' +
-              '      <span>' + esc(wire.normalSpec) + '</span>' +
-              '    </div>' +
-              '    <div class="p-2.5 rounded-lg border border-red-300 dark:border-red-800/80 bg-red-50 dark:bg-red-950/40 text-red-900 dark:text-red-200">' +
-              '      <span class="font-bold uppercase tracking-wide text-[11px] block text-red-700 dark:text-red-400">✕ Lỗi</span>' +
-              '      <span>' + esc(wire.faultSpec) + '</span>' +
-              '    </div>' +
-              '  </div>' +
-              (wire.note
-                ? '<p class="text-xs text-slate-600 dark:text-slate-400 flex items-start gap-1.5">' +
-                  '<span class="font-bold text-amber-600 dark:text-amber-400 shrink-0">Lưu ý:</span>' +
-                  '<span>' + esc(wire.note) + '</span>' +
-                  '</p>'
-                : '') +
-              '</li>'
-            );
-          })
-          .join('');
-
-        return (
-          '<article class="rounded-2xl border border-slate-200/80 dark:border-cyan-500/20 bg-white dark:bg-[#111C33]/90 dark:backdrop-blur-md p-4 shadow-sm space-y-3">' +
-          '  <div>' +
-          '    <h3 class="text-base font-extrabold text-slate-900 dark:text-white">' + esc(cluster.title) + '</h3>' +
-          '    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">' + esc(cluster.desc) + '</p>' +
-          '  </div>' +
-          '  <ul class="space-y-2.5">' + wiresHtml + '</ul>' +
-          '</article>'
-        );
-      })
-      .join('');
-
-    listEl.innerHTML = html;
+    listEl.innerHTML = filteredClusters.length === 0
+      ? renderEmptyClustersHtml()
+      : filteredClusters.map(renderClusterCard).join('');
     refreshIcons();
   }
 

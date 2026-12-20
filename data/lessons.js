@@ -332,6 +332,9 @@
           ],
           vomBox: {
             range: 'DC 200V (Đầu vào) | DC 20V (Đầu ra 12V)',
+            blackProbe: 'Dây Đen (Mass chung) của cục đổi nguồn 12V',
+            redProbe: 'Dây Đỏ (đo nguồn vào 48V–72V) rồi chuyển sang dây Vàng (đo đầu ra 12V)',
+            diagramType: 'converter_12v',
             normal: 'Đầu vào (Đỏ–Đen): 48V/60V/72V | Đầu ra (Vàng–Đen): 11.8V – 12.6V',
             fault: 'Đầu ra 0V (chết đổi nguồn) hoặc vọt lên 48V–60V (chết thông thẳng làm cháy sạch đèn còi!)'
           }
@@ -445,8 +448,11 @@
           ],
           vomBox: {
             range: 'V⎓ DC 200V (Xác nhận cực nguồn)',
-            normal: 'Đỏ vào (+) | Đen vào (-) | Học lệnh xong rút rời hẳn 2 dây trắng',
-            fault: 'Đấu ngược cực = Nổ tụ cháy IC ngay | Quên rút dây học lệnh = Xe tự quay bánh!'
+            blackProbe: 'Dây âm (-) tổng từ bộ bình lên',
+            redProbe: 'Dây dương (+) tổng từ CB xuống trước khi cắm vào dây Đỏ to của IC',
+            diagramType: 'battery_pack',
+            normal: 'Đỏ vào (+) | Đen vào (-) (VOM hiện số dương +48V/+60V) | Học lệnh xong rút rời hẳn 2 dây trắng',
+            fault: 'Đấu ngược cực (VOM hiện dấu trừ -) = Nổ tụ cháy IC ngay | Quên rút dây học lệnh = Xe tự quay bánh!'
           }
         },
         {
@@ -539,4 +545,50 @@
       keyTakeaway: 'Tháo bánh nhớ rút dây trước & lắp chuẩn long-đền chống xoay. Gặp xe báo lỗi trên đồng hồ: đọc đúng biểu tượng P / Tay ga / M / Cờ lê rồi mới khoanh vùng đo VOM!'
     }
   ];
+
+  // Attach structured blackProbe / redProbe / diagramType to lesson vomBoxes (RULES.md #2)
+  var LESSON_VOM_META = {
+    'lesson_02_vom': {
+      blackProbe: 'Cắm que ĐEN vào lỗ COM, chạm cực ÂM (−) bộ bình (hoặc 1 đầu dây khi đo thông mạch đã tắt CB).',
+      redProbe: 'Cắm que ĐỎ vào lỗ VΩmA, chạm cực DƯƠNG (+) bộ bình (hoặc đầu dây còn lại khi đo thông mạch).',
+      diagramType: 'battery_pack'
+    },
+    'lesson_03_battery_charger': {
+      blackProbe: 'Chân ÂM (−) trên đầu phích cắm của cục sạc (hoặc cực ÂM tổng bộ bình).',
+      redProbe: 'Chân DƯƠNG (+) trên đầu phích cắm của cục sạc (giữ 2 mũi que tách nhau).',
+      diagramType: 'charger_port'
+    },
+    'lesson_04_throttle': {
+      blackProbe: 'Dây ĐEN (Âm) trên giắc 3 dây tay ga (đang cắm IC, bật chìa ON).',
+      redProbe: 'Dây ĐỎ (+5V) để đo nguồn, sau đó chuyển sang dây TÍN HIỆU (Xanh lá/Trắng) và vặn ga từ 0% → 100%.',
+      diagramType: 'throttle_3pin'
+    },
+    'lesson_05_hall_phase': {
+      blackProbe: 'Dây ĐEN giắc 5 dây Hall (đo DC 20V) hoặc 1 dây pha động cơ (đo Ω 200Ω khi đã tắt CB & rút dây).',
+      redProbe: 'Lần lượt 3 dây Vàng, Xanh lá, Xanh dương (xoay bánh xem nhảy 0V↔4.8V hoặc đo 3 cặp dây pha).',
+      diagramType: 'hall_5pin'
+    },
+    'lesson_06_lights_12v': {
+      blackProbe: 'Dây ĐEN (Âm chung) trên giắc 3 dây cục Đổi nguồn 12V.',
+      redProbe: 'Dây ĐỎ (đầu vào 48–72V, thang DC 200V) và dây VÀNG (đầu ra 12V, thang DC 20V).',
+      diagramType: 'converter_12v'
+    },
+    'lesson_07_load_test_lithium': {
+      blackProbe: 'Cực ÂM tổng (−) bộ bình (DC 200V) hoặc cực ÂM (−) từng bình 12V lẻ (DC 20V).',
+      redProbe: 'Cực DƯƠNG (+) tương ứng trong lúc kéo hết ga + rà nhẹ phanh sau 3–5 giây trên chống giữa.',
+      diagramType: 'battery_pack'
+    }
+  };
+
+  window.App.Data.lessons.forEach(function (lesson) {
+    var meta = LESSON_VOM_META[lesson.id];
+    if (!meta || !Array.isArray(lesson.sections)) return;
+    lesson.sections.forEach(function (sec) {
+      if (sec && sec.vomBox) {
+        if (!sec.vomBox.blackProbe) sec.vomBox.blackProbe = meta.blackProbe;
+        if (!sec.vomBox.redProbe) sec.vomBox.redProbe = meta.redProbe;
+        if (!sec.vomBox.diagramType) sec.vomBox.diagramType = meta.diagramType;
+      }
+    });
+  });
 })();

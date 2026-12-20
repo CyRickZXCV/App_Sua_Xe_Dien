@@ -113,11 +113,11 @@
 
     dialog.innerHTML =
       '<div class="p-5 space-y-4">' +
-      '  <h1 id="delete-case-heading" class="text-lg font-extrabold text-slate-900 dark:text-white">Xác nhận xóa ca bệnh?</h1>' +
-      '  <p id="delete-case-desc" class="text-sm text-slate-700 dark:text-slate-300">Ca bệnh này sẽ bị xóa khỏi nhật ký trên máy. Bạn nên Export JSON định kỳ để sao lưu.</p>' +
+      '  <h2 id="delete-case-heading" class="text-lg font-extrabold text-slate-900 dark:text-white">Xác nhận xóa ca bệnh?</h2>' +
+      '  <p id="delete-case-desc" class="text-base text-slate-700 dark:text-slate-200 leading-relaxed">Ca bệnh này sẽ bị xóa khỏi nhật ký trên máy. Bạn nên bấm Export JSON định kỳ để sao lưu.</p>' +
       '  <form method="dialog" class="grid grid-cols-2 gap-2.5 pt-1">' +
-      '    <button type="submit" value="cancel" autofocus class="min-h-[48px] px-4 rounded-xl border border-slate-300 dark:border-vscode-border bg-slate-100 dark:bg-vscode-elevated hover:bg-slate-200 dark:hover:bg-[#38383d] font-bold text-sm text-slate-800 dark:text-slate-100">Hủy</button>' +
-      '    <button type="submit" value="confirm" class="min-h-[48px] px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm">Xóa ca này</button>' +
+      '    <button type="submit" value="cancel" autofocus class="min-h-[48px] px-4 rounded-xl border border-slate-300 dark:border-cyan-500/25 bg-slate-100 dark:bg-[#182744] hover:bg-slate-200 dark:hover:bg-slate-700 font-bold text-sm text-slate-900 dark:text-white">Hủy</button>' +
+      '    <button type="submit" value="confirm" class="min-h-[48px] px-4 rounded-xl bg-red-700 hover:bg-red-800 text-white font-bold text-sm">Xóa ca này</button>' +
       '  </form>' +
       '</div>';
 
@@ -149,7 +149,7 @@
     try {
       var payload = {
         app: 'App_Sua_Xe_Dien',
-        version: '2.5',
+        version: '2.6',
         exportedAt: new Date().toISOString(),
         cases: state.logs
       };
@@ -297,16 +297,16 @@
     if (logs.length === 0) {
       if (state.logs.length === 0) {
         return (
-          '<div class="p-6 text-center rounded-2xl border border-dashed border-slate-300 dark:border-cyan-500/25 bg-white dark:bg-[#111C33]/90 dark:backdrop-blur-md shadow-sm space-y-1">' +
-          '  <p class="font-bold text-slate-700 dark:text-slate-200">Chưa có ca bệnh nào được lưu.</p>' +
-          '  <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Hãy điền form ở trên sau khi sửa xong xe khách để tạo kho kinh nghiệm riêng cho cửa hàng!</p>' +
+          '<div class="p-6 text-center rounded-2xl border-2 border-dashed border-slate-300 dark:border-cyan-500/30 bg-white dark:bg-[#111C33]/90 dark:backdrop-blur-md shadow-sm space-y-2">' +
+          '  <p class="text-base font-extrabold text-slate-900 dark:text-white">Chưa có ca bệnh nào được lưu</p>' +
+          '  <p class="text-base text-slate-700 dark:text-slate-300 leading-relaxed">Mỗi lần sửa xong 1 chiếc xe, điền nhanh form ở trên (hoặc bấm "Lưu vào Nhật ký" sau khi bắt bệnh) để lần sau gặp lại bệnh cũ chỉ mất 5 giây tra!</p>' +
           '</div>'
         );
       }
       return (
-        '<div class="p-6 text-center rounded-2xl border border-slate-200/80 dark:border-cyan-500/20 bg-white dark:bg-[#111C33]/90 dark:backdrop-blur-md shadow-sm">' +
-        '  <p class="font-semibold text-slate-700 dark:text-slate-200">Không tìm thấy ca bệnh khớp "' + esc(state.searchQuery) + '".</p>' +
-        '  <button type="button" data-action="clear-log-search" class="mt-3 min-h-[48px] px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm">Xóa tìm kiếm</button>' +
+        '<div class="p-6 text-center rounded-2xl border border-slate-200/80 dark:border-cyan-500/20 bg-white dark:bg-[#111C33]/90 dark:backdrop-blur-md shadow-sm space-y-2">' +
+        '  <p class="text-base font-bold text-slate-800 dark:text-slate-100">Không tìm thấy ca bệnh khớp "' + esc(state.searchQuery) + '".</p>' +
+        '  <button type="button" data-action="clear-log-search" class="mt-2 min-h-[48px] px-4 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-bold text-sm">Xóa tìm kiếm</button>' +
         '</div>'
       );
     }
@@ -329,16 +329,16 @@
             '        Xóa' +
             '      </button>' +
             '    </div>' +
-            '    <div class="space-y-1.5 text-sm">' +
-            '      <p class="text-slate-900 dark:text-slate-100"><strong class="text-slate-600 dark:text-slate-400">Triệu chứng:</strong> ' + esc(item.symptom) + '</p>' +
-            '      <p class="text-emerald-900 dark:text-emerald-200 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-500/30 rounded-xl p-2.5">' +
-            '        <strong class="text-emerald-700 dark:text-emerald-400">Nguyên nhân thật:</strong> ' + esc(item.cause) +
+            '    <div class="space-y-2 text-base leading-relaxed">' +
+            '      <p class="text-slate-900 dark:text-slate-100"><strong class="text-slate-700 dark:text-slate-300">Triệu chứng:</strong> ' + esc(item.symptom) + '</p>' +
+            '      <p class="text-emerald-950 dark:text-emerald-100 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-500/35 rounded-xl p-3">' +
+            '        <strong class="text-emerald-800 dark:text-emerald-300">Nguyên nhân thật:</strong> ' + esc(item.cause) +
             '      </p>' +
             (item.parts
-              ? '<p class="text-slate-800 dark:text-slate-200"><strong class="text-slate-600 dark:text-slate-400">Linh kiện đã thay:</strong> ' + esc(item.parts) + '</p>'
+              ? '<p class="text-slate-800 dark:text-slate-100"><strong class="text-slate-700 dark:text-slate-300">Linh kiện đã thay:</strong> ' + esc(item.parts) + '</p>'
               : '') +
             (item.notes
-              ? '<p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 whitespace-pre-line"><strong class="text-slate-700 dark:text-slate-300">Ghi chú:</strong> ' + esc(item.notes) + '</p>'
+              ? '<p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 whitespace-pre-line"><strong class="text-slate-800 dark:text-slate-200">Ghi chú:</strong> ' + esc(item.notes) + '</p>'
               : '') +
             '    </div>' +
             '  </div>' +
@@ -381,7 +381,7 @@
       '        <p class="text-xs text-slate-500 dark:text-slate-400">Lưu trên máy &amp; hỗ trợ sao lưu sang file JSON.</p>' +
       '      </div>' +
       '      <button type="button" data-action="toggle-case-form" aria-expanded="' + (state.formOpen ? 'true' : 'false') + '" ' +
-      '        class="min-h-[48px] px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm">' +
+      '        class="min-h-[48px] px-4 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-bold text-sm">' +
       (state.formOpen ? '− Thu gọn form' : '+ Ghi ca bệnh mới') +
       '      </button>' +
       '    </div>' +
@@ -436,7 +436,7 @@
           '      placeholder="Ví dụ: Đo bình không tải 50V, kéo tải tụt còn 39V..." ' +
           '      class="w-full min-h-[84px] p-3.5 rounded-xl border border-slate-300 dark:border-cyan-500/25 bg-slate-50 dark:bg-[#0B1120] text-slate-900 dark:text-slate-100 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500">' + esc(state.draft.notes) + '</textarea>' +
           '  </div>' +
-          '  <button type="submit" class="w-full min-h-[52px] px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-cyan-600 hover:from-emerald-500 hover:to-cyan-500 text-white font-extrabold text-base shadow-sm transition-all">✓ Lưu vào Nhật ký</button>' +
+          '  <button type="submit" class="w-full min-h-[52px] px-4 rounded-xl bg-gradient-to-r from-emerald-700 to-sky-700 hover:from-emerald-800 hover:to-sky-800 text-white font-extrabold text-base shadow-sm transition-all">✓ Lưu vào Nhật ký</button>' +
           '</form>'
         : '') +
 

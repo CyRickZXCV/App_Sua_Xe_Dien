@@ -303,15 +303,15 @@
         return (
           '<button type="button" data-action="select-bike-hotspot" data-hotspot-id="' + esc(h.id) + '" ' +
           'aria-pressed="' + (isSel ? 'true' : 'false') + '" ' +
-          'class="min-h-[48px] px-3 py-2 rounded-xl border text-xs sm:text-sm font-bold flex items-center gap-2 transition-colors ' +
+          'class="min-h-[48px] px-3.5 py-2.5 rounded-xl border text-sm sm:text-base font-bold flex items-center gap-2.5 text-left transition-colors ' +
           (isSel
-            ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
-            : 'bg-slate-50 dark:bg-vscode-bg text-slate-700 dark:text-slate-200 border-slate-300 dark:border-vscode-border hover:border-sky-500') +
+            ? 'bg-emerald-700 text-white border-emerald-700 shadow-sm'
+            : 'bg-slate-50 dark:bg-vscode-bg text-slate-800 dark:text-slate-100 border-slate-300 dark:border-vscode-border hover:border-sky-600') +
           '">' +
-          '  <span class="w-6 h-6 rounded-full text-xs font-extrabold flex items-center justify-center shrink-0 ' +
-          (isSel ? 'bg-white text-emerald-700' : 'bg-sky-600 text-white') +
+          '  <span class="w-7 h-7 rounded-full text-xs font-extrabold flex items-center justify-center shrink-0 ' +
+          (isSel ? 'bg-white text-emerald-800' : 'bg-sky-700 text-white') +
           '">' + esc(h.number) + '</span>' +
-          '  <span class="truncate">' + esc(h.shortLabel) + '</span>' +
+          '  <span class="leading-snug">' + esc(h.shortLabel) + '</span>' +
           '</button>'
         );
       })
@@ -324,8 +324,8 @@
       '      <i data-lucide="map-pin" aria-hidden="true" class="w-5 h-5"></i>' +
       '    </span>' +
       '    <div>' +
-      '      <h2 id="bike-map-heading" class="text-base font-extrabold text-slate-900 dark:text-slate-100">Bản đồ vị trí linh kiện trên xe điện</h2>' +
-      '      <p class="text-xs text-slate-500 dark:text-slate-400">Chạm trực tiếp vào 5 điểm phát sáng trên xe (hoặc 5 nút số bên dưới)</p>' +
+      '      <h2 id="bike-map-heading" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Bản đồ vị trí linh kiện trên xe điện</h2>' +
+      '      <p class="text-sm text-slate-600 dark:text-slate-300">Chạm vào 5 nút số bên dưới (hoặc chấm trên hình xe) để xem vị trí và cách đo</p>' +
       '    </div>' +
       '  </div>' +
       '  <div class="rounded-xl border border-slate-200 dark:border-vscode-border bg-slate-100 dark:bg-[#080E1A] p-2 overflow-hidden">' +
@@ -363,16 +363,16 @@
       svgHotspots +
       '    </svg>' +
       '  </div>' +
-      '  <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">' + pillButtons + '</div>' +
-      '  <article aria-live="polite" class="rounded-xl border-2 border-emerald-400 dark:border-emerald-700 bg-emerald-50/70 dark:bg-emerald-950/30 p-4 space-y-2.5">' +
+      '  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">' + pillButtons + '</div>' +
+      '  <article aria-live="polite" class="rounded-xl border-2 border-emerald-500 dark:border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/35 p-4 space-y-2.5">' +
       '    <div class="flex items-start justify-between gap-2 flex-wrap">' +
-      '      <h3 class="text-base font-extrabold text-slate-900 dark:text-white">' + esc(active.title) + '</h3>' +
-      '      <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold border bg-sky-100 text-sky-900 border-sky-300 dark:bg-sky-950/80 dark:text-sky-300 dark:border-sky-700 shrink-0">' + esc(active.vomRange) + '</span>' +
+      '      <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">' + esc(active.title) + '</h3>' +
+      '      <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold border bg-sky-100 text-sky-900 border-sky-300 dark:bg-sky-950/80 dark:text-sky-200 dark:border-sky-700 shrink-0">' + esc(active.vomRange) + '</span>' +
       '    </div>' +
-      '    <dl class="space-y-1.5 text-xs sm:text-sm">' +
-      '      <div><dt class="inline font-bold text-slate-900 dark:text-slate-100">Hình dạng nhận biết: </dt><dd class="inline text-slate-700 dark:text-slate-300">' + esc(active.shape) + '</dd></div>' +
-      '      <div><dt class="inline font-bold text-amber-800 dark:text-amber-300">Vị trí hay giấu trên xe: </dt><dd class="inline text-slate-700 dark:text-slate-300">' + esc(active.location) + '</dd></div>' +
-      '      <div class="p-2.5 rounded-lg bg-white dark:bg-vscode-surface border border-emerald-300 dark:border-emerald-800"><dt class="inline font-bold text-emerald-700 dark:text-emerald-400">Thông số đo nhanh: </dt><dd class="inline text-slate-800 dark:text-slate-200">' + esc(active.quickSpec) + '</dd></div>' +
+      '    <dl class="space-y-2 text-base leading-relaxed">' +
+      '      <div><dt class="inline font-bold text-slate-900 dark:text-white">Hình dạng nhận biết: </dt><dd class="inline text-slate-800 dark:text-slate-200">' + esc(active.shape) + '</dd></div>' +
+      '      <div><dt class="inline font-bold text-amber-900 dark:text-amber-300">Vị trí hay giấu trên xe: </dt><dd class="inline text-slate-800 dark:text-slate-200">' + esc(active.location) + '</dd></div>' +
+      '      <div class="p-3 rounded-lg bg-white dark:bg-[#0B1120] border border-emerald-400 dark:border-emerald-600"><dt class="inline font-bold text-emerald-800 dark:text-emerald-300">Thông số đo nhanh: </dt><dd class="inline text-slate-900 dark:text-slate-100">' + esc(active.quickSpec) + '</dd></div>' +
       '    </dl>' +
       '  </article>' +
       '</section>'
@@ -461,7 +461,7 @@
         'aria-pressed="' + (isSel ? 'true' : 'false') + '" ' +
         'class="min-h-[48px] px-2.5 py-1.5 rounded-xl border text-xs font-bold text-left flex items-center gap-2 transition-colors ' +
         (isSel
-          ? 'bg-sky-600 text-white border-sky-600 shadow-sm'
+          ? 'bg-sky-700 text-white border-sky-700 shadow-sm'
           : 'bg-slate-50 dark:bg-vscode-bg text-slate-700 dark:text-slate-200 border-slate-300 dark:border-vscode-border hover:border-sky-500') +
         '">' +
         '  <span class="w-6 h-6 rounded-full text-xs font-extrabold flex items-center justify-center shrink-0 ' +
@@ -540,7 +540,7 @@
       '    <button type="button" data-action="switch-vom-mode" data-vom-mode="dc200" aria-pressed="' + (isDc ? 'true' : 'false') + '" ' +
       '      class="min-h-[52px] px-4 rounded-xl border-2 font-extrabold text-sm flex items-center justify-center gap-2 transition-colors ' +
       (isDc
-        ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
+        ? 'bg-emerald-700 text-white border-emerald-700 shadow-sm'
         : 'bg-slate-50 dark:bg-vscode-bg text-slate-800 dark:text-slate-200 border-slate-300 dark:border-vscode-border hover:border-emerald-500') +
       '">' +
       '      <i data-lucide="zap" aria-hidden="true" class="w-4 h-4 shrink-0"></i>' +
@@ -549,7 +549,7 @@
       '    <button type="button" data-action="switch-vom-mode" data-vom-mode="ohm" aria-pressed="' + (!isDc ? 'true' : 'false') + '" ' +
       '      class="min-h-[52px] px-4 rounded-xl border-2 font-extrabold text-sm flex items-center justify-center gap-2 transition-colors ' +
       (!isDc
-        ? 'bg-amber-600 text-white border-amber-600 shadow-sm'
+        ? 'bg-amber-700 text-white border-amber-700 shadow-sm'
         : 'bg-slate-50 dark:bg-vscode-bg text-slate-800 dark:text-slate-200 border-slate-300 dark:border-vscode-border hover:border-amber-500') +
       '">' +
       '      <i data-lucide="activity" aria-hidden="true" class="w-4 h-4 shrink-0"></i>' +
@@ -628,10 +628,12 @@
       var active = m === mode.id;
       b.setAttribute('aria-pressed', active ? 'true' : 'false');
       b.className =
-        'min-h-[52px] px-4 rounded-xl border-2 font-extrabold text-sm flex items-center justify-center gap-2 transition-colors ' +
+        'min-h-[52px] px-4 rounded-xl border-2 font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 transition-colors ' +
         (active
-          ? (m === 'dc200' ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm' : 'bg-amber-600 text-white border-amber-600 shadow-sm')
-          : 'bg-slate-50 dark:bg-vscode-bg text-slate-800 dark:text-slate-200 border-slate-300 dark:border-vscode-border');
+          ? (m === 'dc200' ? 'bg-emerald-700 text-white border-emerald-700 shadow-sm' : 'bg-amber-700 text-white border-amber-700 shadow-sm')
+          : (m === 'dc200'
+            ? 'bg-slate-50 dark:bg-vscode-bg text-slate-800 dark:text-slate-100 border-slate-300 dark:border-vscode-border hover:border-emerald-500'
+            : 'bg-slate-50 dark:bg-vscode-bg text-slate-800 dark:text-slate-100 border-slate-300 dark:border-vscode-border hover:border-amber-500'));
     }
   }
 
@@ -703,22 +705,22 @@
       '  <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-200/80 dark:bg-vscode-bg border border-slate-300 dark:border-vscode-border">' +
       '    <button type="button" data-action="switch-batt-count" data-batt-count="4" aria-pressed="' + (count === 4 ? 'true' : 'false') + '" ' +
       '      class="min-h-[48px] px-3 rounded-lg font-extrabold text-sm transition-colors ' +
-      (count === 4 ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-700 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-vscode-elevated') +
+      (count === 4 ? 'bg-emerald-700 text-white shadow-sm' : 'text-slate-700 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-vscode-elevated') +
       '">4 Bình — 48V (Xe đạp điện)</button>' +
       '    <button type="button" data-action="switch-batt-count" data-batt-count="5" aria-pressed="' + (count === 5 ? 'true' : 'false') + '" ' +
       '      class="min-h-[48px] px-3 rounded-lg font-extrabold text-sm transition-colors ' +
-      (count === 5 ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-700 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-vscode-elevated') +
+      (count === 5 ? 'bg-emerald-700 text-white shadow-sm' : 'text-slate-700 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-vscode-elevated') +
       '">5 Bình — 60V (Xe máy điện)</button>' +
       '  </div>' +
 
       '  <div class="grid grid-cols-3 gap-2">' +
       '    <button type="button" data-action="switch-batt-highlight" data-batt-mode="all" aria-pressed="' + (mode === 'all' ? 'true' : 'false') + '" ' +
       '      class="min-h-[48px] px-2 rounded-xl border text-xs font-bold transition-colors ' +
-      (mode === 'all' ? 'bg-sky-600 text-white border-sky-600' : 'bg-slate-50 dark:bg-vscode-bg text-slate-700 dark:text-slate-200 border-slate-300 dark:border-vscode-border') +
+      (mode === 'all' ? 'bg-sky-700 text-white border-sky-700' : 'bg-slate-50 dark:bg-vscode-bg text-slate-700 dark:text-slate-200 border-slate-300 dark:border-vscode-border') +
       '">Cả bộ ' + totalV + 'V</button>' +
       '    <button type="button" data-action="switch-batt-highlight" data-batt-mode="jumpers" aria-pressed="' + (mode === 'jumpers' ? 'true' : 'false') + '" ' +
       '      class="min-h-[48px] px-2 rounded-xl border text-xs font-bold transition-colors ' +
-      (mode === 'jumpers' ? 'bg-amber-600 text-white border-amber-600' : 'bg-slate-50 dark:bg-vscode-bg text-slate-700 dark:text-slate-200 border-slate-300 dark:border-vscode-border') +
+      (mode === 'jumpers' ? 'bg-amber-700 text-white border-amber-700' : 'bg-slate-50 dark:bg-vscode-bg text-slate-700 dark:text-slate-200 border-slate-300 dark:border-vscode-border') +
       '">' + jumperCount + ' dây cầu (+ nối −)</button>' +
       '    <button type="button" data-action="switch-batt-highlight" data-batt-mode="outputs" aria-pressed="' + (mode === 'outputs' ? 'true' : 'false') + '" ' +
       '      class="min-h-[48px] px-2 rounded-xl border text-xs font-bold transition-colors ' +
@@ -804,7 +806,7 @@
       '  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">' +
       '    <button type="button" data-action="set-throttle-fault" data-fault="none" aria-pressed="' + (st.fault === 'none' ? 'true' : 'false') + '" ' +
       '      class="min-h-[48px] px-3 rounded-xl border text-xs font-bold transition-colors ' +
-      (st.fault === 'none' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-slate-50 dark:bg-vscode-bg text-slate-700 dark:text-slate-200 border-slate-300 dark:border-vscode-border') +
+      (st.fault === 'none' ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-slate-50 dark:bg-vscode-bg text-slate-700 dark:text-slate-200 border-slate-300 dark:border-vscode-border') +
       '">✓ Tay ga chuẩn</button>' +
       '    <button type="button" data-action="set-throttle-fault" data-fault="open_gnd" aria-pressed="' + (st.fault === 'open_gnd' ? 'true' : 'false') + '" ' +
       '      class="min-h-[48px] px-3 rounded-xl border text-xs font-bold transition-colors ' +
@@ -812,7 +814,7 @@
       '">⚠ Giả lập đứt dây Đen</button>' +
       '    <button type="button" data-action="set-throttle-fault" data-fault="open_sig" aria-pressed="' + (st.fault === 'open_sig' ? 'true' : 'false') + '" ' +
       '      class="min-h-[48px] px-3 rounded-xl border text-xs font-bold transition-colors ' +
-      (st.fault === 'open_sig' ? 'bg-orange-600 text-white border-orange-600' : 'bg-slate-50 dark:bg-vscode-bg text-slate-700 dark:text-slate-200 border-slate-300 dark:border-vscode-border') +
+      (st.fault === 'open_sig' ? 'bg-orange-700 text-white border-orange-700' : 'bg-slate-50 dark:bg-vscode-bg text-slate-700 dark:text-slate-200 border-slate-300 dark:border-vscode-border') +
       '">✕ Giả lập chết tay ga</button>' +
       '  </div>' +
 
@@ -832,7 +834,7 @@
       '      <text x="278" y="76" text-anchor="middle" class="fill-red-600 dark:fill-red-400 font-bold" font-size="12">Đỏ: Nguồn +5V (4.8V)</text>' +
       // Black GND
       '      <path d="M 172 102 L 385 102" fill="none" class="' + (st.fault === 'open_gnd' ? 'stroke-red-500' : 'stroke-slate-900 dark:stroke-slate-200') + '" stroke-width="5" ' + (st.fault === 'open_gnd' ? 'stroke-dasharray="10 10"' : '') + '></path>' +
-      '      <text x="278" y="118" text-anchor="middle" class="' + (st.fault === 'open_gnd' ? 'fill-red-600 font-extrabold' : 'fill-slate-700 dark:fill-slate-300 font-bold') + '" font-size="12">' + (st.fault === 'open_gnd' ? '✕ ĐỨT DÂY ĐEN (MẤT ÂM!)' : 'Đen: Âm GND (Que Đen VOM)') + '</text>' +
+      '      <text x="278" y="118" text-anchor="middle" class="' + (st.fault === 'open_gnd' ? 'fill-red-600 dark:fill-red-400 font-extrabold' : 'fill-slate-700 dark:fill-slate-300 font-bold') + '" font-size="12">' + (st.fault === 'open_gnd' ? '✕ ĐỨT DÂY ĐEN (MẤT ÂM!)' : 'Đen: Âm GND (Que Đen VOM)') + '</text>' +
       // Green Signal
       '      <path d="M 172 122 L 385 122" fill="none" stroke="#22c55e" stroke-width="5" ' + (st.fault === 'open_sig' ? 'stroke-dasharray="8 10"' : '') + '></path>' +
       '      <text x="278" y="142" text-anchor="middle" class="fill-emerald-700 dark:fill-emerald-400 font-bold" font-size="12">' + (st.fault === 'open_sig' ? '✕ ĐỨT DÂY TÍN HIỆU (0V)' : 'Xanh lá: Tín hiệu (Que Đỏ VOM)') + '</text>' +
@@ -937,12 +939,12 @@
 
       '  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">' +
       '    <button type="button" data-action="spin-hall-step" ' +
-      '      class="min-h-[52px] px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-sm">' +
+      '      class="min-h-[52px] px-4 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-sm">' +
       '      <i data-lucide="rotate-cw" aria-hidden="true" class="w-4 h-4"></i><span>Quay bánh xe (+60°)</span>' +
       '    </button>' +
       '    <button type="button" data-action="toggle-hall-auto" aria-pressed="' + (st.autoSpin ? 'true' : 'false') + '" ' +
       '      class="min-h-[52px] px-4 rounded-xl border-2 font-extrabold text-sm flex items-center justify-center gap-2 ' +
-      (st.autoSpin ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-slate-50 dark:bg-vscode-bg text-slate-800 dark:text-slate-100 border-slate-300 dark:border-vscode-border') +
+      (st.autoSpin ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-slate-50 dark:bg-vscode-bg text-slate-800 dark:text-slate-100 border-slate-300 dark:border-vscode-border') +
       '">' +
       '      <i data-lucide="' + (st.autoSpin ? 'pause' : 'play') + '" aria-hidden="true" class="w-4 h-4"></i><span>' + (st.autoSpin ? 'Dừng xoay' : 'Tự quay chậm') + '</span>' +
       '    </button>' +
@@ -1040,7 +1042,7 @@
       '  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">' +
       '    <button type="button" data-action="set-dcdc-mode" data-dcdc-mode="ok" aria-pressed="' + (m === 'ok' ? 'true' : 'false') + '" ' +
       '      class="min-h-[48px] px-3 rounded-xl border text-xs font-bold ' +
-      (m === 'ok' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-slate-50 dark:bg-vscode-bg text-slate-700 dark:text-slate-200 border-slate-300 dark:border-vscode-border') +
+      (m === 'ok' ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-slate-50 dark:bg-vscode-bg text-slate-700 dark:text-slate-200 border-slate-300 dark:border-vscode-border') +
       '">✓ Đổi nguồn Tốt (12V)</button>' +
       '    <button type="button" data-action="set-dcdc-mode" data-dcdc-mode="dead" aria-pressed="' + (m === 'dead' ? 'true' : 'false') + '" ' +
       '      class="min-h-[48px] px-3 rounded-xl border text-xs font-bold ' +
@@ -1151,10 +1153,15 @@
       '    </div>' +
       '  </div>' +
 
+      '  <div role="alert" class="rounded-xl border-2 border-amber-500 dark:border-amber-600 bg-amber-50 dark:bg-amber-950/50 p-3.5 text-base text-amber-950 dark:text-amber-100 space-y-1 leading-relaxed">' +
+      '    <p class="font-extrabold text-amber-900 dark:text-amber-300">⚠ Cảnh báo an toàn trước khi đo Pin Lithium / LFP &amp; Mạch BMS:</p>' +
+      '    <p><strong>1.</strong> Không chạm chập 2 cực (dòng xả rất lớn) • <strong>2.</strong> Cấm cắm sạc ắc quy chì cho Pin Lithium • <strong>3.</strong> Đo ngoài giắc ra 0V có thể do BMS đang khóa bảo vệ — không vội phán chết cell!</p>' +
+      '  </div>' +
+
       '  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
       '    <button type="button" data-action="set-load-state" data-under-load="0" aria-pressed="' + (!underLoad ? 'true' : 'false') + '" ' +
       '      class="min-h-[52px] px-4 rounded-xl border-2 font-extrabold text-sm transition-colors ' +
-      (!underLoad ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm' : 'bg-slate-50 dark:bg-vscode-bg text-slate-700 dark:text-slate-200 border-slate-300 dark:border-vscode-border') +
+      (!underLoad ? 'bg-emerald-700 text-white border-emerald-700 shadow-sm' : 'bg-slate-50 dark:bg-vscode-bg text-slate-700 dark:text-slate-200 border-slate-300 dark:border-vscode-border') +
       '">Đo đứng yên (Không tải • 50.2V)</button>' +
       '    <button type="button" data-action="set-load-state" data-under-load="1" aria-pressed="' + (underLoad ? 'true' : 'false') + '" ' +
       '      class="min-h-[52px] px-4 rounded-xl border-2 font-extrabold text-sm transition-colors ' +
@@ -1175,11 +1182,6 @@
       '      <text x="510" y="162" text-anchor="middle" class="' + (underLoad ? 'fill-red-400' : 'fill-emerald-400') + ' font-extrabold" font-size="13">' + (underLoad ? '✕ TỤT DƯỚI 42V → TẮT XE!' : '✓ NHÌN TƯỞNG KHỎE (ÁP ẢO)') + '</text>' +
       '      <text x="510" y="182" text-anchor="middle" class="fill-slate-300 font-semibold" font-size="11">' + (underLoad ? 'Lộ rõ Bình 3 & 4 bị chai!' : 'Bấm nút kéo ga để thử tải!') + '</text>' +
       '    </svg>' +
-      '  </div>' +
-
-      '  <div class="rounded-xl border border-amber-400 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 p-3 text-xs sm:text-sm text-amber-950 dark:text-amber-100 space-y-1">' +
-      '    <p class="font-extrabold text-amber-800 dark:text-amber-300">⚡ Lưu ý sống còn với Pin Lithium / LFP &amp; Mạch BMS:</p>' +
-      '    <p><strong>1.</strong> Không chạm chập 2 cực (dòng xả cực lớn) • <strong>2.</strong> Cấm cắm sạc ắc quy chì cho Pin Lithium • <strong>3.</strong> Nếu đo ngoài giắc ra 0V có thể do mạch BMS đang ngắt bảo vệ — không vội phán chết cell!</p>' +
       '  </div>' +
       '</section>'
     );
@@ -1203,7 +1205,7 @@
         '<button type="button" data-action="select-ic-step" data-ic-step="' + s.step + '" aria-pressed="' + (active ? 'true' : 'false') + '" ' +
         'class="min-h-[48px] px-2.5 py-1.5 rounded-xl border text-xs font-extrabold flex items-center justify-center gap-1.5 transition-colors ' +
         (active
-          ? 'bg-sky-600 text-white border-sky-600 shadow-sm'
+          ? 'bg-sky-700 text-white border-sky-700 shadow-sm'
           : 'bg-slate-50 dark:bg-vscode-bg text-slate-700 dark:text-slate-200 border-slate-300 dark:border-vscode-border hover:border-sky-500') +
         '"><span>B' + s.step + ': ' + esc(s.short) + '</span></button>'
       );
@@ -1282,12 +1284,12 @@
       '    </svg>' +
       '  </div>' +
 
-      '  <div aria-live="polite" class="rounded-xl border-2 border-sky-400 dark:border-sky-700 bg-sky-50 dark:bg-sky-950/35 p-3.5 space-y-2">' +
-      '    <p class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">' + esc(cur.title) + '</p>' +
-      '    <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">' + esc(cur.detail) + '</p>' +
+      '  <div aria-live="polite" class="rounded-xl border-2 border-sky-400 dark:border-sky-700 bg-sky-50 dark:bg-sky-950/35 p-4 space-y-2.5">' +
       (cur.danger
-        ? '<p class="text-xs sm:text-sm font-extrabold text-red-700 dark:text-red-300 bg-red-100 dark:bg-red-950/60 border border-red-400 dark:border-red-700 rounded-lg p-2.5">⚠ ' + esc(cur.danger) + '</p>'
+        ? '<p role="alert" class="text-base font-extrabold text-red-900 dark:text-red-200 bg-red-100 dark:bg-red-950/60 border-2 border-red-500 dark:border-red-600 rounded-xl p-3">⚠ Cảnh báo trước khi làm: ' + esc(cur.danger) + '</p>'
         : '') +
+      '    <p class="text-base font-extrabold text-slate-900 dark:text-white">' + esc(cur.title) + '</p>' +
+      '    <p class="text-base text-slate-800 dark:text-slate-100 leading-relaxed">' + esc(cur.detail) + '</p>' +
       '  </div>' +
       '</section>'
     );
@@ -1314,11 +1316,11 @@
       '  <div class="grid grid-cols-2 gap-2">' +
       '    <button type="button" data-action="set-joint-method" data-joint-method="solder" aria-pressed="' + (method === 'solder' ? 'true' : 'false') + '" ' +
       '      class="min-h-[48px] px-3 rounded-xl border text-xs sm:text-sm font-bold ' +
-      (method === 'solder' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-slate-50 dark:bg-vscode-bg text-slate-700 dark:text-slate-200 border-slate-300 dark:border-vscode-border') +
+      (method === 'solder' ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-slate-50 dark:bg-vscode-bg text-slate-700 dark:text-slate-200 border-slate-300 dark:border-vscode-border') +
       '">✓ Chuẩn: Hàn thiếc + Gen nhiệt</button>' +
       '    <button type="button" data-action="set-joint-method" data-joint-method="crimp" aria-pressed="' + (method === 'crimp' ? 'true' : 'false') + '" ' +
       '      class="min-h-[48px] px-3 rounded-xl border text-xs sm:text-sm font-bold ' +
-      (method === 'crimp' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-slate-50 dark:bg-vscode-bg text-slate-700 dark:text-slate-200 border-slate-300 dark:border-vscode-border') +
+      (method === 'crimp' ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-slate-50 dark:bg-vscode-bg text-slate-700 dark:text-slate-200 border-slate-300 dark:border-vscode-border') +
       '">✓ Chuẩn: Bấm đầu cốt đồng</button>' +
       '  </div>' +
 
@@ -1380,7 +1382,7 @@
         '<button type="button" data-action="select-dash-err" data-err-id="' + esc(err.id) + '" aria-pressed="' + (isSel ? 'true' : 'false') + '" ' +
         'class="min-h-[52px] p-2.5 rounded-xl border-2 text-left flex items-center gap-2.5 transition-colors ' +
         (isSel
-          ? 'bg-sky-600 text-white border-sky-600 shadow-sm'
+          ? 'bg-sky-700 text-white border-sky-700 shadow-sm'
           : 'bg-slate-50 dark:bg-vscode-bg text-slate-800 dark:text-slate-100 border-slate-300 dark:border-vscode-border hover:border-sky-500') +
         '">' +
         '  <span class="w-9 h-9 rounded-lg font-mono font-extrabold text-xs flex items-center justify-center shrink-0 ' +
@@ -1406,7 +1408,7 @@
       '  <div class="grid grid-cols-2 gap-2">' +
       '    <button type="button" data-action="set-axle-mode" data-axle-ok="1" aria-pressed="' + (safeMode ? 'true' : 'false') + '" ' +
       '      class="min-h-[48px] px-3 rounded-xl border text-xs sm:text-sm font-bold ' +
-      (safeMode ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-slate-50 dark:bg-vscode-bg text-slate-700 dark:text-slate-200 border-slate-300 dark:border-vscode-border') +
+      (safeMode ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-slate-50 dark:bg-vscode-bg text-slate-700 dark:text-slate-200 border-slate-300 dark:border-vscode-border') +
       '">✓ Lắp chuẩn (Đủ long-đền)</button>' +
       '    <button type="button" data-action="set-axle-mode" data-axle-ok="0" aria-pressed="' + (!safeMode ? 'true' : 'false') + '" ' +
       '      class="min-h-[48px] px-3 rounded-xl border text-xs sm:text-sm font-bold ' +
@@ -1456,7 +1458,7 @@
 
       // 4 Common Dashboard Error Symbols Table
       '  <div class="space-y-2.5 pt-2 border-t border-slate-200 dark:border-vscode-border">' +
-      '    <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-vscode-muted">Bảng 4 ký hiệu lỗi hay gặp trên đồng hồ YADEA / VinFast (Bấm để xem):</h4>' +
+      '    <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300">Bảng 4 ký hiệu lỗi hay gặp trên đồng hồ YADEA / VinFast (Bấm để xem):</h3>' +
       '    <div class="grid grid-cols-2 gap-2">' + errButtons + '</div>' +
       '    <div aria-live="polite" class="rounded-xl border border-slate-300 dark:border-vscode-border bg-slate-50 dark:bg-vscode-bg p-3.5 text-xs sm:text-sm space-y-1.5">' +
       '      <p class="font-extrabold text-slate-900 dark:text-white">[' + esc(activeErr.symbol) + '] ' + esc(activeErr.label) + '</p>' +
@@ -1694,6 +1696,204 @@
   }
 
   // =========================================================================
+  // MINI PROBE PLACEMENT DIAGRAMS (5-Second VOM Step Cards)
+  // =========================================================================
+  function compactVomLabel(vomRange) {
+    var raw = String(vomRange || 'VOM').trim();
+    if (raw.length <= 14) return raw;
+    if (/DC\s*200V/i.test(raw) && /DC\s*20V/i.test(raw)) return 'DC 200V / 20V';
+    if (/DC\s*200V/i.test(raw)) return 'V⎓ DC 200V';
+    if (/DC\s*20V/i.test(raw)) return 'V⎓ DC 20V';
+    if (/thông mạch/i.test(raw)) return 'Ω Thông mạch';
+    if (/200\s*Ω|ohm/i.test(raw)) return 'Ω 200Ω';
+    return raw.slice(0, 14);
+  }
+
+  function buildProbeMiniSvg(diagramType, vomRange) {
+    var rangeText = esc(compactVomLabel(vomRange));
+    var diagrams = {
+      battery_pack: {
+        title: 'Sơ đồ đặt que đo 2 cực tổng bộ bình (Minh họa)',
+        body:
+          '<rect x="24" y="34" width="130" height="62" rx="10" class="fill-slate-200 dark:fill-[#182744] stroke-slate-500 dark:stroke-cyan-400/60" stroke-width="2.5"></rect>' +
+          '<text x="89" y="70" text-anchor="middle" class="fill-slate-900 dark:fill-white font-extrabold" font-size="14">BỘ BÌNH / PIN</text>' +
+          '<circle cx="48" cy="34" r="10" fill="#0f172a" stroke="#94a3b8" stroke-width="2"></circle>' +
+          '<text x="48" y="39" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="14">−</text>' +
+          '<circle cx="130" cy="34" r="10" fill="#dc2626" stroke="#fca5a5" stroke-width="2"></circle>' +
+          '<text x="130" y="39" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="14">+</text>' +
+          '<path d="M 48 24 C 48 10, 215 10, 240 44" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"></path>' +
+          '<path d="M 130 24 C 130 14, 245 16, 274 44" fill="none" stroke="#ef4444" stroke-width="4" stroke-linecap="round"></path>' +
+          '<rect x="218" y="42" width="122" height="58" rx="10" class="fill-slate-800 stroke-sky-400" stroke-width="2.5"></rect>' +
+          '<text x="279" y="64" text-anchor="middle" fill="#38bdf8" font-weight="800" font-size="12">' + rangeText + '</text>' +
+          '<text x="246" y="88" text-anchor="middle" fill="#cbd5e1" font-weight="700" font-size="11">COM (Đen)</text>' +
+          '<text x="312" y="88" text-anchor="middle" fill="#fca5a5" font-weight="700" font-size="11">VΩ (Đỏ)</text>'
+      },
+      single_battery: {
+        title: 'Sơ đồ đặt que đo từng bình 12V lẻ (Minh họa)',
+        body:
+          '<rect x="28" y="36" width="118" height="60" rx="10" class="fill-slate-200 dark:fill-[#182744] stroke-emerald-500" stroke-width="2.5"></rect>' +
+          '<text x="87" y="72" text-anchor="middle" class="fill-slate-900 dark:fill-white font-extrabold" font-size="14">1 BÌNH 12V</text>' +
+          '<circle cx="54" cy="36" r="10" fill="#0f172a" stroke="#94a3b8" stroke-width="2"></circle>' +
+          '<text x="54" y="41" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="14">−</text>' +
+          '<circle cx="120" cy="36" r="10" fill="#dc2626" stroke="#fca5a5" stroke-width="2"></circle>' +
+          '<text x="120" y="41" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="14">+</text>' +
+          '<path d="M 54 26 L 244 44" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"></path>' +
+          '<path d="M 120 26 L 284 44" fill="none" stroke="#ef4444" stroke-width="4" stroke-linecap="round"></path>' +
+          '<rect x="218" y="42" width="122" height="58" rx="10" class="fill-slate-800 stroke-emerald-400" stroke-width="2.5"></rect>' +
+          '<text x="279" y="64" text-anchor="middle" fill="#34d399" font-weight="800" font-size="12">V⎓ DC 20V</text>' +
+          '<text x="279" y="86" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="13">12.6V – 13.2V</text>'
+      },
+      fuse_cb: {
+        title: 'Sơ đồ đo đầu ra CB tổng / Cầu chì (Minh họa)',
+        body:
+          '<rect x="20" y="36" width="66" height="56" rx="8" class="fill-slate-200 dark:fill-[#182744] stroke-slate-500" stroke-width="2"></rect>' +
+          '<text x="53" y="68" text-anchor="middle" class="fill-slate-900 dark:fill-white font-extrabold" font-size="13">BÌNH</text>' +
+          '<line x1="86" y1="48" x2="124" y2="48" stroke="#ef4444" stroke-width="4"></line>' +
+          '<rect x="124" y="34" width="64" height="32" rx="6" fill="#0369a1"></rect>' +
+          '<text x="156" y="55" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="12">CB / CHÌ</text>' +
+          '<line x1="188" y1="48" x2="230" y2="48" stroke="#ef4444" stroke-width="4"></line>' +
+          '<circle cx="220" cy="48" r="7" fill="#dc2626" stroke="#ffffff" stroke-width="2"></circle>' +
+          '<text x="220" y="30" text-anchor="middle" class="fill-red-700 dark:fill-red-300 font-extrabold" font-size="12">Que ĐỎ</text>' +
+          '<line x1="86" y1="82" x2="220" y2="82" stroke="#334155" stroke-width="4"></line>' +
+          '<circle cx="156" cy="82" r="7" fill="#0f172a" stroke="#94a3b8" stroke-width="2"></circle>' +
+          '<text x="156" y="102" text-anchor="middle" class="fill-slate-800 dark:fill-slate-200 font-extrabold" font-size="12">Que ĐEN (Âm)</text>' +
+          '<rect x="242" y="34" width="102" height="58" rx="10" class="fill-slate-800 stroke-sky-400" stroke-width="2.5"></rect>' +
+          '<text x="293" y="60" text-anchor="middle" fill="#38bdf8" font-weight="800" font-size="12">DC 200V</text>' +
+          '<text x="293" y="80" text-anchor="middle" fill="#e2e8f0" font-weight="700" font-size="11">Đủ 48–72V</text>'
+      },
+      ignition_key: {
+        title: 'Sơ đồ đo dây vào & dây sau ổ khóa (Minh họa)',
+        body:
+          '<rect x="22" y="32" width="100" height="58" rx="10" class="fill-slate-200 dark:fill-[#182744] stroke-amber-500" stroke-width="2.5"></rect>' +
+          '<text x="72" y="58" text-anchor="middle" class="fill-slate-900 dark:fill-white font-extrabold" font-size="13">Ổ KHÓA</text>' +
+          '<text x="72" y="76" text-anchor="middle" class="fill-amber-700 dark:fill-amber-300 font-bold" font-size="11">Bật ON</text>' +
+          '<line x1="122" y1="46" x2="226" y2="46" stroke="#f97316" stroke-width="4"></line>' +
+          '<circle cx="192" cy="46" r="7" fill="#dc2626" stroke="#ffffff" stroke-width="2"></circle>' +
+          '<text x="192" y="30" text-anchor="middle" class="fill-red-700 dark:fill-red-300 font-extrabold" font-size="12">Que ĐỎ (Sau khóa)</text>' +
+          '<line x1="122" y1="78" x2="226" y2="78" stroke="#334155" stroke-width="4"></line>' +
+          '<circle cx="192" cy="78" r="7" fill="#0f172a" stroke="#94a3b8" stroke-width="2"></circle>' +
+          '<text x="192" y="99" text-anchor="middle" class="fill-slate-800 dark:fill-slate-200 font-extrabold" font-size="12">Que ĐEN (Âm)</text>' +
+          '<rect x="238" y="32" width="106" height="58" rx="10" class="fill-slate-800 stroke-sky-400" stroke-width="2.5"></rect>' +
+          '<text x="291" y="58" text-anchor="middle" fill="#38bdf8" font-weight="800" font-size="12">DC 200V</text>' +
+          '<text x="291" y="78" text-anchor="middle" fill="#34d399" font-weight="700" font-size="11">Bằng áp bình</text>'
+      },
+      throttle_3pin: {
+        title: 'Sơ đồ đặt que trên giắc Tay ga 3 dây (Minh họa)',
+        body:
+          '<rect x="18" y="22" width="94" height="78" rx="10" class="fill-slate-200 dark:fill-[#182744] stroke-cyan-500" stroke-width="2.5"></rect>' +
+          '<text x="65" y="57" text-anchor="middle" class="fill-slate-900 dark:fill-white font-extrabold" font-size="13">GIẮC GA</text>' +
+          '<text x="65" y="75" text-anchor="middle" class="fill-slate-600 dark:fill-slate-300 font-bold" font-size="11">3 DÂY</text>' +
+          '<line x1="112" y1="36" x2="228" y2="36" stroke="#ef4444" stroke-width="4"></line>' +
+          '<text x="168" y="29" text-anchor="middle" class="fill-red-700 dark:fill-red-300 font-bold" font-size="11">Đỏ: +5V</text>' +
+          '<line x1="112" y1="61" x2="228" y2="61" stroke="#22c55e" stroke-width="4"></line>' +
+          '<circle cx="204" cy="61" r="7" fill="#dc2626" stroke="#ffffff" stroke-width="2"></circle>' +
+          '<text x="158" y="55" text-anchor="middle" class="fill-emerald-700 dark:fill-emerald-300 font-extrabold" font-size="11">Xanh: Que ĐỎ</text>' +
+          '<line x1="112" y1="86" x2="228" y2="86" stroke="#334155" stroke-width="4"></line>' +
+          '<circle cx="204" cy="86" r="7" fill="#0f172a" stroke="#94a3b8" stroke-width="2"></circle>' +
+          '<text x="158" y="102" text-anchor="middle" class="fill-slate-800 dark:fill-slate-200 font-extrabold" font-size="11">Đen: Que ĐEN</text>' +
+          '<rect x="238" y="28" width="106" height="66" rx="10" class="fill-slate-800 stroke-emerald-400" stroke-width="2.5"></rect>' +
+          '<text x="291" y="52" text-anchor="middle" fill="#34d399" font-weight="800" font-size="12">DC 20V</text>' +
+          '<text x="291" y="76" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="13">0.8V → 4.2V</text>'
+      },
+      hall_5pin: {
+        title: 'Sơ đồ đặt que trên giắc 5 dây Mắt Hall (Minh họa)',
+        body:
+          '<rect x="16" y="18" width="84" height="86" rx="10" class="fill-slate-200 dark:fill-[#182744] stroke-violet-500" stroke-width="2.5"></rect>' +
+          '<text x="58" y="57" text-anchor="middle" class="fill-slate-900 dark:fill-white font-extrabold" font-size="13">GIẮC</text>' +
+          '<text x="58" y="75" text-anchor="middle" class="fill-violet-700 dark:fill-violet-300 font-extrabold" font-size="12">5 HALL</text>' +
+          '<line x1="100" y1="28" x2="222" y2="28" stroke="#ef4444" stroke-width="3"></line>' +
+          '<line x1="100" y1="45" x2="222" y2="45" stroke="#eab308" stroke-width="3.5"></line>' +
+          '<line x1="100" y1="62" x2="222" y2="62" stroke="#22c55e" stroke-width="3.5"></line>' +
+          '<line x1="100" y1="79" x2="222" y2="79" stroke="#3b82f6" stroke-width="3.5"></line>' +
+          '<line x1="100" y1="96" x2="222" y2="96" stroke="#334155" stroke-width="4"></line>' +
+          '<circle cx="206" cy="62" r="7" fill="#dc2626" stroke="#ffffff" stroke-width="2"></circle>' +
+          '<circle cx="206" cy="96" r="7" fill="#0f172a" stroke="#94a3b8" stroke-width="2"></circle>' +
+          '<text x="155" y="40" text-anchor="middle" class="fill-amber-700 dark:fill-amber-300 font-bold" font-size="11">Vàng/Lá/Dương: Que ĐỎ</text>' +
+          '<text x="155" y="111" text-anchor="middle" class="fill-slate-800 dark:fill-slate-200 font-bold" font-size="11">Đen: Que ĐEN (COM)</text>' +
+          '<rect x="234" y="26" width="110" height="68" rx="10" class="fill-slate-800 stroke-violet-400" stroke-width="2.5"></rect>' +
+          '<text x="289" y="50" text-anchor="middle" fill="#c4b5fd" font-weight="800" font-size="12">DC 20V</text>' +
+          '<text x="289" y="74" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="13">Nhảy 0V ↔ 5V</text>'
+      },
+      phase_3wire: {
+        title: 'Sơ đồ đo 3 dây pha (TẮT CB & rút khỏi IC)',
+        body:
+          '<rect x="18" y="22" width="90" height="76" rx="10" class="fill-slate-200 dark:fill-[#182744] stroke-amber-500" stroke-width="2.5"></rect>' +
+          '<text x="63" y="57" text-anchor="middle" class="fill-slate-900 dark:fill-white font-extrabold" font-size="13">3 PHA</text>' +
+          '<text x="63" y="75" text-anchor="middle" class="fill-red-700 dark:fill-red-300 font-extrabold" font-size="11">ĐÃ TẮT CB</text>' +
+          '<line x1="108" y1="36" x2="218" y2="36" stroke="#eab308" stroke-width="5"></line>' +
+          '<line x1="108" y1="60" x2="218" y2="60" stroke="#22c55e" stroke-width="5"></line>' +
+          '<line x1="108" y1="84" x2="218" y2="84" stroke="#3b82f6" stroke-width="5"></line>' +
+          '<circle cx="198" cy="36" r="7" fill="#dc2626" stroke="#ffffff" stroke-width="2"></circle>' +
+          '<circle cx="198" cy="60" r="7" fill="#0f172a" stroke="#94a3b8" stroke-width="2"></circle>' +
+          '<text x="155" y="106" text-anchor="middle" class="fill-slate-800 dark:fill-slate-200 font-bold" font-size="11">Đo từng cặp 2 dây (3 cặp)</text>' +
+          '<rect x="234" y="26" width="110" height="68" rx="10" class="fill-slate-800 stroke-amber-400" stroke-width="2.5"></rect>' +
+          '<text x="289" y="50" text-anchor="middle" fill="#fbbf24" font-weight="800" font-size="12">Ω 200Ω / BÍP</text>' +
+          '<text x="289" y="74" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="12">3 cặp đều nhau</text>'
+      },
+      converter_12v: {
+        title: 'Sơ đồ đo cục Đổi nguồn 12V (3 dây Đỏ – Đen – Vàng)',
+        body:
+          '<rect x="18" y="22" width="96" height="76" rx="10" class="fill-slate-200 dark:fill-[#182744] stroke-sky-500" stroke-width="2.5"></rect>' +
+          '<text x="66" y="57" text-anchor="middle" class="fill-slate-900 dark:fill-white font-extrabold" font-size="13">ĐỔI 12V</text>' +
+          '<text x="66" y="75" text-anchor="middle" class="fill-sky-700 dark:fill-cyan-300 font-bold" font-size="11">DC-DC</text>' +
+          '<line x1="114" y1="36" x2="222" y2="36" stroke="#ef4444" stroke-width="4"></line>' +
+          '<text x="166" y="29" text-anchor="middle" class="fill-red-700 dark:fill-red-300 font-bold" font-size="11">Đỏ: Vào 48–72V</text>' +
+          '<line x1="114" y1="60" x2="222" y2="60" stroke="#eab308" stroke-width="4"></line>' +
+          '<circle cx="204" cy="60" r="7" fill="#dc2626" stroke="#ffffff" stroke-width="2"></circle>' +
+          '<text x="158" y="54" text-anchor="middle" class="fill-amber-700 dark:fill-amber-300 font-extrabold" font-size="11">Vàng: Ra 12V</text>' +
+          '<line x1="114" y1="84" x2="222" y2="84" stroke="#334155" stroke-width="4"></line>' +
+          '<circle cx="204" cy="84" r="7" fill="#0f172a" stroke="#94a3b8" stroke-width="2"></circle>' +
+          '<text x="158" y="102" text-anchor="middle" class="fill-slate-800 dark:fill-slate-200 font-extrabold" font-size="11">Đen: Que ĐEN</text>' +
+          '<rect x="234" y="26" width="110" height="68" rx="10" class="fill-slate-800 stroke-sky-400" stroke-width="2.5"></rect>' +
+          '<text x="289" y="50" text-anchor="middle" fill="#38bdf8" font-weight="800" font-size="12">' + rangeText + '</text>' +
+          '<text x="289" y="74" text-anchor="middle" fill="#34d399" font-weight="800" font-size="12">Ra ~12V chuẩn</text>'
+      },
+      charger_port: {
+        title: 'Sơ đồ đo đầu cục sạc / cổng sạc (Minh họa)',
+        body:
+          '<circle cx="80" cy="60" r="36" class="fill-slate-200 dark:fill-[#182744] stroke-emerald-500" stroke-width="3"></circle>' +
+          '<circle cx="64" cy="54" r="8" fill="#0f172a" stroke="#94a3b8" stroke-width="2"></circle>' +
+          '<text x="64" y="58" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="12">−</text>' +
+          '<circle cx="96" cy="54" r="8" fill="#dc2626" stroke="#fca5a5" stroke-width="2"></circle>' +
+          '<text x="96" y="58" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="12">+</text>' +
+          '<text x="80" y="82" text-anchor="middle" class="fill-slate-800 dark:fill-slate-200 font-bold" font-size="11">Đầu / Cổng sạc</text>' +
+          '<path d="M 64 46 C 64 16, 175 16, 224 44" fill="none" stroke="#334155" stroke-width="3.5"></path>' +
+          '<path d="M 96 46 C 96 22, 200 22, 256 44" fill="none" stroke="#ef4444" stroke-width="3.5"></path>' +
+          '<rect x="216" y="34" width="128" height="58" rx="10" class="fill-slate-800 stroke-emerald-400" stroke-width="2.5"></rect>' +
+          '<text x="280" y="58" text-anchor="middle" fill="#34d399" font-weight="800" font-size="12">V⎓ DC 200V</text>' +
+          '<text x="280" y="78" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="11">Không chạm 2 que!</text>'
+      },
+      brake_switch: {
+        title: 'Sơ đồ đo công tắc tay phanh / nút bấm (Minh họa)',
+        body:
+          '<rect x="24" y="32" width="106" height="58" rx="10" class="fill-slate-200 dark:fill-[#182744] stroke-amber-500" stroke-width="2.5"></rect>' +
+          '<text x="77" y="57" text-anchor="middle" class="fill-slate-900 dark:fill-white font-extrabold" font-size="13">CÔNG TẮC</text>' +
+          '<text x="77" y="75" text-anchor="middle" class="fill-amber-700 dark:fill-amber-300 font-bold" font-size="11">Bóp / Nhả</text>' +
+          '<line x1="130" y1="48" x2="218" y2="48" stroke="#ef4444" stroke-width="4"></line>' +
+          '<circle cx="196" cy="48" r="7" fill="#dc2626" stroke="#ffffff" stroke-width="2"></circle>' +
+          '<line x1="130" y1="74" x2="218" y2="74" stroke="#334155" stroke-width="4"></line>' +
+          '<circle cx="196" cy="74" r="7" fill="#0f172a" stroke="#94a3b8" stroke-width="2"></circle>' +
+          '<rect x="230" y="30" width="114" height="62" rx="10" class="fill-slate-800 stroke-amber-400" stroke-width="2.5"></rect>' +
+          '<text x="287" y="54" text-anchor="middle" fill="#fbbf24" font-weight="800" font-size="12">' + rangeText + '</text>' +
+          '<text x="287" y="76" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="11">Bóp kêu BÍP</text>'
+      }
+    };
+
+    var d = diagrams[diagramType];
+    if (!d) return '';
+
+    return (
+      '<figure class="rounded-xl border border-slate-200 dark:border-cyan-500/25 bg-slate-100 dark:bg-[#080E1A] p-2.5 space-y-1">' +
+      '  <svg viewBox="0 0 360 120" class="w-full max-w-md mx-auto h-auto block" role="img" aria-label="' + esc(d.title) + '">' +
+      '    <title>' + esc(d.title) + '</title>' +
+      d.body +
+      '  </svg>' +
+      '  <figcaption class="text-xs font-semibold text-center text-slate-600 dark:text-slate-300">' + esc(d.title) + '</figcaption>' +
+      '</figure>'
+    );
+  }
+
+  // =========================================================================
   // PUBLIC API (window.App.Modules.visuals)
   // =========================================================================
   window.App.Modules.visuals = {
@@ -1702,6 +1902,10 @@
     },
 
     init: function () {},
+
+    renderProbeMiniSvg: function (diagramType, vomRange) {
+      return buildProbeMiniSvg(diagramType, vomRange);
+    },
 
     renderBikeMap: function (containerId) {
       var el = document.getElementById(containerId);

@@ -44,14 +44,14 @@
     var wiringCount = (data.wiringData && Array.isArray(data.wiringData.groups)) ? data.wiringData.groups.length : 5;
     var lessonCount = Array.isArray(data.lessons) ? data.lessons.length : 10;
     var quizCount = (data.quizData && Array.isArray(data.quizData.questions)) ? data.quizData.questions.length : 20;
-    var glossaryCount = Array.isArray(data.glossary) ? data.glossary.length : 15;
+    var glossaryCount = Array.isArray(data.glossary) ? data.glossary.length : 20;
 
     var tourSteps = [
       {
         element: '#app-header-brand',
         popover: {
-          title: 'Chào mừng tới Sổ Tay Thợ Xe Điện V2.5!',
-          description: 'Ứng dụng EV Cockpit hỗ trợ thợ mới tại Hồng Sơn & Xuân Nguyệt: học trực quan với 3D & SVG + tra cứu bắt bệnh nhanh ngay tại bàn sửa xe.',
+          title: 'Chào mừng tới Sổ Tay Thợ Xe Điện V2.6!',
+          description: 'Sổ tay thực chiến cho thợ mới tại Hồng Sơn & Xuân Nguyệt: hoạt động cả khi mất mạng ở xưởng, đo VOM 5 giây, có Từ điển thuật ngữ bấm là hiểu.',
           side: 'bottom',
           align: 'start'
         }
@@ -115,11 +115,13 @@
     });
 
     try {
+      // Ensure Tab 1 is visible or keep tour clean on all screen sizes (disable fade animation on narrow screens)
+      var isNarrow = typeof window.innerWidth === 'number' && window.innerWidth < 640;
       var driverObj = driverFactory({
         showProgress: true,
-        animate: true,
+        animate: !isNarrow,
         allowClose: true,
-        overlayOpacity: 0.7,
+        overlayOpacity: 0.78,
         stagePadding: 6,
         progressText: 'Bước {{current}} / {{total}}',
         nextBtnText: 'Tiếp theo →',
@@ -149,45 +151,53 @@
     dialog.innerHTML =
       '<div class="p-5 sm:p-6 space-y-4">' +
       '  <div class="flex items-start gap-3">' +
-      '    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-sky-600 text-white flex items-center justify-center shrink-0 shadow-sm">' +
+      '    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-600 to-sky-700 text-white flex items-center justify-center shrink-0 shadow-sm">' +
       '      <i data-lucide="compass" aria-hidden="true" class="w-6 h-6"></i>' +
       '    </div>' +
       '    <div>' +
-      '      <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-500/30">Lộ trình bắt đầu • V2.5</span>' +
-      '      <h1 id="welcome-modal-heading" class="text-lg sm:text-xl font-extrabold mt-1 leading-snug text-slate-900 dark:text-white">Chào mừng bạn đến với Sổ Tay Thợ Xe Điện!</h1>' +
+      '      <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 dark:bg-emerald-500/20 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-500/40">Bắt đầu từ đây • V2.6</span>' +
+      '      <h2 id="welcome-modal-heading" class="text-lg sm:text-xl font-extrabold mt-1 leading-snug text-slate-900 dark:text-white">Bạn đang cần làm gì ngay lúc này?</h2>' +
       '    </div>' +
       '  </div>' +
 
-      '  <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed bg-slate-100 dark:bg-vscode-elevated p-3.5 rounded-xl border border-slate-200 dark:border-vscode-border">' +
-      '    Chưa biết gì về điện cũng đừng ngại — chọn đúng nhu cầu bên dưới để ứng dụng dẫn đường từng bước an toàn nhất:' +
+      '  <p class="text-base text-slate-800 dark:text-slate-200 leading-relaxed bg-slate-100 dark:bg-[#182744] p-3.5 rounded-xl border border-slate-200 dark:border-cyan-500/25">' +
+      '    Chưa biết gì về điện cũng đừng lo — chọn 1 trong 3 nút lớn bên dưới để app dẫn đường từng bước an toàn:' +
       '  </p>' +
 
       '  <div class="space-y-3">' +
-      '    <button type="button" data-welcome-action="beginner" autofocus ' +
-      '      class="w-full min-h-[56px] p-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-left flex items-center gap-3 shadow-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500">' +
-      '      <span class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0">' +
-      '        <i data-lucide="graduation-cap" aria-hidden="true" class="w-5 h-5"></i>' +
-      '      </span>' +
-      '      <span class="leading-snug text-sm sm:text-base">Tôi là người mới tinh — Bắt đầu học từ Bước 1</span>' +
-      '    </button>' +
-
-      '    <button type="button" data-welcome-action="diagnose" ' +
-      '      class="w-full min-h-[56px] p-4 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-left flex items-center gap-3 shadow-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500">' +
+      '    <button type="button" data-welcome-action="diagnose" autofocus ' +
+      '      class="w-full min-h-[60px] p-4 rounded-2xl bg-sky-700 hover:bg-sky-800 text-white font-extrabold text-left flex items-center gap-3 shadow-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500">' +
       '      <span class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0">' +
       '        <i data-lucide="wrench" aria-hidden="true" class="w-5 h-5"></i>' +
       '      </span>' +
-      '      <span class="leading-snug text-sm sm:text-base">Đang có xe hư — Vào Bắt bệnh ngay</span>' +
+      '      <span class="leading-snug text-base">1. Xe hư cần bắt bệnh ngay</span>' +
+      '    </button>' +
+
+      '    <button type="button" data-welcome-action="beginner" ' +
+      '      class="w-full min-h-[60px] p-4 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-left flex items-center gap-3 shadow-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500">' +
+      '      <span class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0">' +
+      '        <i data-lucide="graduation-cap" aria-hidden="true" class="w-5 h-5"></i>' +
+      '      </span>' +
+      '      <span class="leading-snug text-base">2. Học từ đầu (người mới tinh)</span>' +
+      '    </button>' +
+
+      '    <button type="button" data-welcome-action="wiring" ' +
+      '      class="w-full min-h-[60px] p-4 rounded-2xl bg-violet-700 hover:bg-violet-800 text-white font-extrabold text-left flex items-center gap-3 shadow-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500">' +
+      '      <span class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0">' +
+      '        <i data-lucide="git-branch" aria-hidden="true" class="w-5 h-5"></i>' +
+      '      </span>' +
+      '      <span class="leading-snug text-base">3. Tra màu dây &amp; sơ đồ điện</span>' +
       '    </button>' +
       '  </div>' +
 
-      '  <div class="pt-1 flex items-center justify-between gap-2 border-t border-slate-200 dark:border-vscode-border">' +
+      '  <div class="pt-2 flex items-center justify-between gap-2 border-t border-slate-200 dark:border-cyan-500/20">' +
       '    <button type="button" data-welcome-action="tour" ' +
-      '      class="min-h-[48px] px-3 rounded-xl text-xs sm:text-sm font-bold text-sky-700 dark:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-950/50 flex items-center gap-1.5">' +
-      '      <i data-lucide="help-circle" aria-hidden="true" class="w-4 h-4"></i>' +
-      '      <span>Xem Tour hướng dẫn các nút</span>' +
+      '      class="min-h-[48px] px-3 rounded-xl text-sm font-bold text-sky-800 dark:text-cyan-300 hover:bg-sky-50 dark:hover:bg-[#182744] flex items-center gap-1.5">' +
+      '      <i data-lucide="help-circle" aria-hidden="true" class="w-4 h-4 shrink-0"></i>' +
+      '      <span>Xem Tour nhanh</span>' +
       '    </button>' +
-      '    <form method="dialog">' +
-      '      <button type="submit" value="dismiss" class="min-h-[48px] px-3.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-vscode-elevated">Để sau</button>' +
+      '    <form method="dialog" class="shrink-0">' +
+      '      <button type="submit" value="dismiss" class="min-h-[48px] px-4 rounded-xl text-sm font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#182744] whitespace-nowrap">Để sau</button>' +
       '    </form>' +
       '  </div>' +
       '</div>';
@@ -221,6 +231,12 @@
         window.dispatchEvent(
           new CustomEvent('app:navigate', {
             detail: { tab: 'diagnoser' }
+          })
+        );
+      } else if (act === 'wiring') {
+        window.dispatchEvent(
+          new CustomEvent('app:navigate', {
+            detail: { tab: 'wiring' }
           })
         );
       } else if (act === 'tour') {
@@ -258,13 +274,12 @@
 
       el.innerHTML =
         '<button type="button" data-action="start-tour" ' +
-        'aria-label="Mở hướng dẫn sử dụng nhanh (Tour)" ' +
-        'class="min-h-[48px] min-w-[48px] px-2.5 rounded-xl border border-emerald-300 dark:border-emerald-700/80 ' +
+        'aria-label="Mở hướng dẫn sử dụng nhanh (Tour)" title="Hướng dẫn sử dụng" ' +
+        'class="min-h-[48px] min-w-[48px] px-2.5 rounded-xl border border-emerald-400 dark:border-emerald-500/40 ' +
         'bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:hover:bg-emerald-900/60 ' +
-        'text-emerald-800 dark:text-emerald-300 font-extrabold text-sm flex items-center justify-center gap-1 ' +
+        'text-emerald-900 dark:text-emerald-200 font-extrabold text-sm flex items-center justify-center ' +
         'transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-500">' +
-        '  <i data-lucide="help-circle" aria-hidden="true" class="w-4 h-4 shrink-0"></i>' +
-        '  <span>?</span>' +
+        '  <i data-lucide="help-circle" aria-hidden="true" class="w-5 h-5 shrink-0"></i>' +
         '</button>';
 
       refreshIcons(el);

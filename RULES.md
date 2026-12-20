@@ -1,21 +1,29 @@
-# PROJECT RULES - App Sửa Chữa Xe Điện (BẮT BUỘC TUÂN THỦ)
+# PROJECT RULES - Sổ Tay Thợ Xe Điện (BẮT BUỘC TUÂN THỦ)
 
 1. **Kiến trúc Module thuần (`window.App`):**
-   - KHÔNG dùng `import` / `export` (ES Modules), KHÔNG cài đặt npm/Vite/React.
+   - KHÔNG dùng `import` / `export` (ES Modules), KHÔNG dùng bước build (npm/Vite/React/Webpack). App phải chạy trực tiếp qua `index.html` hoặc máy chủ tĩnh mà không lỗi CORS.
    - Mọi dữ liệu đặt trong `data/*.js` và gắn vào `window.App.Data.<tên>`.
    - Mọi tính năng đặt trong `modules/*.js` và gắn vào `window.App.Modules.<tên>` với 2 hàm chuẩn `render(containerId)` và `init()`.
+   - Thư viện giao diện (`tailwindcss`, `lucide`, `driver.js`) được ghim phiên bản tại `assets/vendor/` để app hoạt động ổn định ngay cả khi mất mạng ở xưởng (kèm `sw.js`).
 
 2. **Tách biệt Dữ liệu và Giao diện:**
-   - KHÔNG viết cứng (hardcode) danh sách bệnh, màu dây, bài học hay câu hỏi Quiz vào trong file HTML hoặc file `modules/*.js`.
-   - Khi người dùng yêu cầu thêm dòng xe, thêm ca bệnh hoặc thêm câu hỏi, CHỈ sửa file tương ứng trong `data/`.
+   - KHÔNG viết cứng (hardcode) danh sách bệnh, màu dây, thuật ngữ, bài học, câu hỏi Quiz hay dữ liệu ảnh vào trong `index.html` hoặc `modules/*.js`.
+   - Tooltip thuật ngữ phải đọc tự động từ `data/glossary.js`.
+   - Khi thêm dòng xe, thêm ca bệnh, thêm câu hỏi hoặc cập nhật ảnh/thông số đo, CHỈ sửa file tương ứng trong `data/`.
 
 3. **Nguyên tắc Cô lập khi nâng cấp (Plug & Play):**
-   - Khi sửa hoặc nâng cấp 1 module (ví dụ nâng cấp `case_log.js` lên Supabase hoặc kích hoạt `ai_assistant.js`), TUYỆT ĐỐI không chỉnh sửa các module không liên quan và không phá vỡ cấu trúc điều hướng 4 tab trong `index.html`.
+   - Khi sửa hoặc nâng cấp 1 module, KHÔNG chỉnh sửa các module không liên quan và KHÔNG phá vỡ cấu trúc điều hướng 4 Tab trong `index.html` (`Bắt bệnh` | `Sơ đồ dây` | `Học & Luyện` | `Nhật ký`).
+   - Liên kết giữa các module dùng `CustomEvent` chuẩn trên `window` (ví dụ `app:prefill-case`, `app:open-roadmap`, `app:open-ai-assistant`).
 
-4. **Chuẩn UI/UX cho thợ tại xưởng:**
-   - Mọi phần tử tương tác (nút bấm, ô tick, tab) phải có chiều cao tối thiểu `48px` (`min-h-[48px]`).
-   - Hỗ trợ đầy đủ cả Dark Mode (mặc định) và Light Mode qua class `dark` của Tailwind CSS.
-   - Giữ nguyên cơ chế Khóa an toàn VOM (Safety Gate) cho các bước đo nguồn tổng và IC.
+4. **Chuẩn UI/UX cho thợ mới tại xưởng (tay dính dầu mỡ, điện thoại nhỏ 360px):**
+   - Mọi phần tử tương tác (nút bấm, ô tick, tab, link bấm được) phải có chiều cao tối thiểu `48px` (`min-h-[48px]`).
+   - Hỗ trợ đầy đủ cả Dark Mode (mặc định) và Light Mode qua class `dark` của Tailwind CSS; đảm bảo tương phản WCAG AA trên cả 2 chế độ.
+   - Cỡ chữ nội dung chính tối thiểu `16px` (`text-base`), không để tràn/cuộn ngang ở màn hình `360px`.
+   - **An toàn đặt lên trên:** Mọi cảnh báo an toàn điện phải đặt ở **TRÊN** bước đo hoặc thao tác, không giấu ở cuối.
+   - Giữ nguyên cơ chế **Khóa an toàn VOM (Safety Gate)** cho các bước đo nguồn tổng và IC.
+   - Mỗi bước đo VOM trình bày theo mẫu 5 giây: `[Thang đo]` → `[Que Đen]` → `[Que Đỏ]` → `[Kết quả CHUẨN / LỖI]` kèm sơ đồ nhỏ vị trí que đo.
 
-5. **An toàn cú pháp:**
-   - Kiểm tra kỹ không để lỗi thiếu ngoặc, lỗi trùng tên biến toàn cục hoặc lỗi thoát thẻ script. Mọi dữ liệu `localStorage` phải bọc trong `try/catch` để không làm treo app nếu dữ liệu cũ bị lỗi.
+5. **An toàn cú pháp, dữ liệu & hình ảnh:**
+   - Kiểm tra kỹ không để lỗi thiếu ngoặc, lỗi trùng tên biến toàn cục hoặc lỗi thoát thẻ script.
+   - Mọi truy cập `localStorage` phải bọc trong `try/catch` để không làm treo app nếu dữ liệu cũ lỗi hoặc trình duyệt chặn bộ nhớ.
+   - Không bịa thông số kỹ thuật điện hay ảnh linh kiện khi chưa xác minh thực tế tại xưởng.
