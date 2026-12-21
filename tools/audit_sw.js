@@ -3,8 +3,9 @@
 // Real Chrome CDP tests for:
 // 1) Service Worker precache + real Offline reload (4 tabs + lessons + quiz + glossary + AI offline banner)
 // 2) Simulated SW version update (banner shown without auto-reload -> click reload -> old cache deleted)
-// 3) Blocked localStorage (Private Mode SecurityError) -> 0 uncaught exceptions
-// 4) Real browser Gemini API CORS preflight + POST using 'x-goog-api-key' header
+// 3) Legacy client (V2.8 without banner) upgrading to current SW -> auto-activates without getting stuck in waiting
+// 4) Blocked localStorage (Private Mode SecurityError) -> 0 uncaught exceptions
+// 5) Real browser Gemini API CORS preflight + POST using 'x-goog-api-key' header
 // Usage: node tools/audit_sw.js
 
 const fs = require('fs');
@@ -42,6 +43,7 @@ function findChrome() {
 
 function startConfigurableServer() {
   let swOverride = null;
+  let indexOverride = null;
   return new Promise((resolve) => {
     const server = http.createServer((req, res) => {
       let p = decodeURIComponent((req.url || '/').split('?')[0]);
@@ -49,6 +51,10 @@ function startConfigurableServer() {
       if (p === '/sw.js' && swOverride !== null) {
         res.writeHead(200, { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'no-store' });
         return res.end(swOverride);
+      }
+      if (p === '/index.html' && indexOverride !== null) {
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+        return res.end(indexOverride);
       }
       const full = path.resolve(ROOT, '.' + p);
       if (!full.startsWith(ROOT) || !fs.existsSync(full) || fs.statSync(full).isDirectory()) {
@@ -63,7 +69,8 @@ function startConfigurableServer() {
       resolve({
         server,
         port: server.address().port,
-        setSwOverride(code) { swOverride = code; }
+        setSwOverride(code) { swOverride = code; },
+        setIndexOverride(html) { indexOverride = html; }
       });
     });
   });
@@ -147,7 +154,7 @@ async function runChromeSession(cdpPort, fn) {
 }
 
 async function main() {
-  const { server, port, setSwOverride } = await startConfigurableServer();
+  const { server, port, setSwOverride, setIndexOverride } = await startConfigurableServer();
   const baseUrl = `http://127.0.0.1:${port}/`;
   const report = {};
 
@@ -304,6 +311,60 @@ async function main() {
 
       report.blockedLocalStorage = { ...privateCheck, exceptions };
     });
+
+    // Session 3: Legacy client (V2.8 without EV_BANNER_PING / update banner) upgrading to current sw.js
+    await runChromeSession(9346, async (cdp) => {
+      const exceptions = [];
+      cdp.on('Runtime.exceptionThrown', (e) => exceptions.push(e.exceptionDetails?.text || 'exception'));
+      const legacyHtml = '<!doctype html><html lang="vi"><body><p>Legacy V2.8</p><script>navigator.serviceWorker.register("./sw.js");</script></body></html>';
+      const legacySw = `
+        var CACHE_NAME = 'ev-workshop-v2.8-legacy-test';
+        self.addEventListener('install', function (e) {
+          e.waitUntil(caches.open(CACHE_NAME).then(function (c) { return c.add('./index.html'); }));
+          self.skipWaiting();
+        });
+        self.addEventListener('activate', function (e) {
+          e.waitUntil(self.clients.claim());
+        });
+      `;
+      setIndexOverride(legacyHtml);
+      setSwOverride(legacySw);
+
+      await cdp.send('Page.navigate', { url: baseUrl });
+      for (let w = 0; w < 40; w++) {
+        await new Promise((r) => setTimeout(r, 150));
+        const ready = await cdp.eval(`(async () => Boolean(navigator.serviceWorker.controller && (await caches.keys()).includes('ev-workshop-v2.8-legacy-test')))()`);
+        if (ready) break;
+      }
+
+      // Now deploy real current sw.js + index.html (without closing legacy tab)
+      setSwOverride(null);
+      setIndexOverride(null);
+      await cdp.eval(`(async () => { const reg = await navigator.serviceWorker.getRegistration(); await reg.update(); })()`);
+
+      let legacyResult = null;
+      for (let w = 0; w < 35; w++) {
+        await new Promise((r) => setTimeout(r, 200));
+        legacyResult = await cdp.eval(`(async () => {
+          const reg = await navigator.serviceWorker.getRegistration();
+          const keys = await caches.keys();
+          return {
+            hasWaiting: Boolean(reg && reg.waiting),
+            activeState: reg && reg.active ? reg.active.state : null,
+            caches: keys
+          };
+        })()`);
+        if (!legacyResult.hasWaiting && legacyResult.caches.length === 1 && !legacyResult.caches.includes('ev-workshop-v2.8-legacy-test')) {
+          break;
+        }
+      }
+
+      report.legacyClientUpgrade = {
+        ...legacyResult,
+        autoActivatedWithoutStuckWaiting: Boolean(legacyResult && !legacyResult.hasWaiting && legacyResult.caches.length === 1 && !legacyResult.caches.includes('ev-workshop-v2.8-legacy-test')),
+        exceptions
+      };
+    });
   } finally {
     server.close();
   }
@@ -321,7 +382,9 @@ async function main() {
     report.blockedLocalStorage.throwsSecurityError &&
     report.blockedLocalStorage.wiringVisible &&
     report.blockedLocalStorage.toggledTheme &&
-    report.blockedLocalStorage.exceptions.length === 0;
+    report.blockedLocalStorage.exceptions.length === 0 &&
+    report.legacyClientUpgrade.autoActivatedWithoutStuckWaiting &&
+    report.legacyClientUpgrade.exceptions.length === 0;
 
   console.log(JSON.stringify({ ok, ...report }, null, 2));
   if (!ok) process.exit(1);

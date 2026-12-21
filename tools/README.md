@@ -42,15 +42,25 @@ Quét sâu ở khung `360×640` cho **cả Dark Mode lẫn Light Mode** trên to
 - Toàn bộ 17 bài học chi tiết, 6 nhánh cây hỏi đáp (bao gồm Khóa an toàn VOM và kết quả cuối), 6 ca bệnh mẫu, Tab Sơ đồ dây, Quiz (chưa chọn / chọn đúng / chọn sai / bảng tổng kết), Nhật ký (form + số đo xác minh + modal xóa), modal Từ điển, modal AI, modal Chào mừng và Tour Driver.js.
 - Mục tiêu: `0` lỗi mức `serious` / `critical`.
 
-### 4. Kiểm thử Service Worker, Offline thật, Cập nhật phiên bản, Private Mode & CORS Gemini
+### 4. Kiểm thử Service Worker, Offline thật, Cập nhật phiên bản, Nâng cấp từ bản cũ, Private Mode & CORS Gemini
 ```bash
 node tools/audit_sw.js
 ```
-Kiểm chứng 4 kịch bản thực tế trên Chrome CDP:
+Kiểm chứng 5 kịch bản thực tế trên Chrome CDP:
 1. Precache `sw.js` và tải lại khi **mất mạng hoàn toàn** (`Offline`): kiểm tra 4 tab, bài học, quiz, từ điển và banner mất mạng trong modal AI.
-2. Giả lập **deploy bản cập nhật SW mới**: xác nhận banner *"Có bản cập nhật mới — bấm để tải lại"* hiện lên mà không tự reload, chỉ reload đúng 1 lần khi bấm nút và xóa sạch cache cũ.
-3. Mô phỏng **chặn `localStorage`** (chế độ ẩn danh nghiêm ngặt): xác nhận app chạy bình thường với `0` lỗi uncaught.
-4. Gọi thật từ trình duyệt tới Gemini REST API kèm header `x-goog-api-key` để xác minh CORS preflight không bị chặn.
+2. Giả lập **deploy bản cập nhật SW mới** trên tab hiện tại: xác nhận banner *"Có bản cập nhật mới — bấm để tải lại"* hiện lên mà không tự reload, chỉ reload đúng 1 lần khi bấm nút và xóa sạch cache cũ.
+3. Giả lập **tab bản cũ (V2.8 chưa có banner cập nhật)** nhận `sw.js` mới: xác nhận cơ chế `EV_BANNER_PING` tự gọi `skipWaiting()` để máy cũ không bị kẹt vĩnh viễn ở trạng thái `waiting`, tự xóa cache cũ.
+4. Mô phỏng **chặn `localStorage`** (chế độ ẩn danh nghiêm ngặt): xác nhận app chạy bình thường với `0` lỗi uncaught.
+5. Gọi thật từ trình duyệt tới Gemini REST API kèm header `x-goog-api-key` để xác minh CORS preflight không bị chặn.
+
+### 4B. Kiểm tra phủ giao diện thực tế (`tools/audit_coverage.js`)
+```bash
+node tools/audit_coverage.js
+```
+Duyệt thật trên Chrome CDP toàn bộ 6 nhánh Cây hỏi đáp (DFS đủ 30 node hỏi & 36 kết luận, qua tất cả Khóa an toàn VOM), đủ 22 ca bệnh, đủ 17 bài học, đủ 5 nhóm dây & 5 điểm bản đồ xe, Quiz, Nhật ký và các modal (~171 trạng thái) để xác nhận:
+- **181 / 181** `id` số đo trong `data/*.js` đều có nút `"Tôi đã đo thực tế"` hiển thị thực tế trên UI.
+- **100%** class xuất hiện trên DOM thật đều có mặt trong `assets/vendor/tailwind.generated.css`.
+- `0` lỗi JavaScript và `0` request `404`.
 
 ### 5. Tạo lại bộ icon PWA PNG từ favicon SVG tia sét
 ```bash

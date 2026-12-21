@@ -80,8 +80,8 @@ File này tổng hợp toàn bộ các thông số kỹ thuật điện, quy ư�
 
 ---
 
-## 8. Danh sách 6 ảnh thực tế ưu tiên cần chụp tại tiệm (`assets/photos/`)
-*(Chi tiết hướng dẫn ánh sáng & điểm chú thích SVG nằm trong `data/media_manifest.js`)*
+## 8. Danh sách 6 ảnh thực tế ưu tiên P1 cần chụp tại tiệm (`assets/photos/`)
+*(Tổng cộng `data/media_manifest.js` khai báo **10 ảnh** gồm 6 ảnh ưu tiên P1 dưới đây + 4 ảnh P2 bổ sung cho Bài 1, 8, 9, 10; chi tiết ánh sáng & điểm chú thích SVG nằm trong `data/media_manifest.js` và `assets/photos/README.md`)*
 
 | STT | Tên file lưu trong `assets/photos/` | Nội dung cần chụp | Góc chụp đề xuất |
 |---:|---|---|---|

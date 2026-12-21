@@ -1,21 +1,21 @@
-# ĐẶC TẢ DỰ ÁN: Sổ Tay Thợ Xe Điện (V3.0 — Chuẩn Thợ Mới, CSS Tĩnh Tốc Độ Cao & Quy Trình Đo Tại Tiệm)
+# ĐẶC TẢ DỰ ÁN: Sổ Tay Thợ Xe Điện (V3.0.1 — Chuẩn Thợ Mới, CSS Tĩnh Tốc Độ Cao & Quy Trình Đo Tại Tiệm)
 
 ## 1. Mục tiêu & Đối tượng sử dụng
 - Web app mobile-first dành cho **thợ mới (chưa biết gì về điện)** tại cửa hàng **Hồng Sơn** và **Xuân Nguyệt**, sử dụng trực tiếp trên điện thoại màn hình nhỏ (`360px`+) tại bàn sửa xe trong điều kiện tay dính dầu mỡ và sóng mạng yếu hoặc mất mạng hoàn toàn.
 - Phục vụ 3 mục đích cốt lõi:
-  1. **Đào tạo nhập môn & thực chiến xưởng:** Lộ trình **17 bài học** theo 3 cấp độ + 11 mô phỏng SVG tương tác + **Từ điển 23 thuật ngữ** tự động giải thích + **20 tình huống Quiz** thực tế.
+  1. **Đào tạo nhập môn & thực chiến xưởng:** Lộ trình **17 bài học** theo 3 cấp độ + **12 mô phỏng SVG tương tác** (11 trong bài học + 1 bản đồ xe 5 điểm ở Tab 2) + **Từ điển 23 thuật ngữ** tự động giải thích + **20 tình huống Quiz** thực tế.
   2. **Tra cứu & bắt bệnh nhanh tại xưởng:** **6 nhánh cây hỏi đáp Có/Không** + **22 ca bệnh phổ biến** theo mẫu đo VOM 5 giây + Sơ đồ **5 nhóm xe/hệ thống** + Trợ lý AI soi ảnh/VOM (Gemini REST API, header `x-goog-api-key`) + Nhật ký ca bệnh có Export/Import JSON.
   3. **Quy trình nâng chuẩn số liệu từ "Chưa kiểm chứng" thành "Đã đo tại tiệm":** 181 mục số đo đều có `id` ổn định + nút *"Tôi đã đo thực tế"* lưu cục bộ (`Đã đo (máy này, chờ duyệt)`) + Export JSON kiểm duyệt bằng `tools/check_measurements.js` trước khi chủ tiệm duyệt merge vào `data/*.js`.
 
 ## 2. Cấu trúc thư mục (Plug & Play)
 ```text
 App_Sua_Xe_Dien/
-├── index.html                 # Khung vỏ chính V3.0 (Header, 4 Tab Dock, Glossary Tooltip, VOM 5s Card, Lightbox, SW Update Banner)
-├── manifest.webmanifest       # Cấu hình PWA V3.0 (scope "./", 4 icon PNG any/maskable 192 & 512)
-├── sw.js                      # Service Worker ev-workshop-v3.0 (Network-First 3s cho HTML, Cache-First cho static, không cache Gemini API)
+├── index.html                 # Khung vỏ chính V3.0.1 (Header, 4 Tab Dock, Glossary Tooltip, VOM 5s Card, Lightbox, SW Update Banner & EV_BANNER_PING)
+├── manifest.webmanifest       # Cấu hình PWA V3.0.1 (scope "./", 4 icon PNG any/maskable 192 & 512)
+├── sw.js                      # Service Worker ev-workshop-v3.0.1 (Network-First 3s cho HTML, Cache-First cho static, tự thoát kẹt cho tab V2.8 cũ, không cache Gemini API)
 ├── RULES.md                   # Luật kiến trúc, chuẩn UI/UX >=48px, ngoại lệ có điều kiện & quy trình xác minh số đo
-├── SPEC.md                    # Bản đặc tả dự án khớp thực tế V3.0
-├── TODO_XAC_MINH.md           # Danh sách thông số chưa kiểm chứng (Mục 1–10), kiểm thử AI key thật & 6 ảnh cần chụp
+├── SPEC.md                    # Bản đặc tả dự án khớp thực tế V3.0.1
+├── TODO_XAC_MINH.md           # Danh sách thông số chưa kiểm chứng (Mục 1–10), kiểm thử AI key thật & 6 ảnh ưu tiên P1 (trong 10 ảnh manifest)
 ├── assets/
 │   ├── icons/                 # 4 icon PWA PNG (192/512 any & maskable sinh từ SVG tia sét)
 │   ├── vendor/                # Tài nguyên ghim phiên bản (tailwind.generated.css tĩnh ~58KB, Lucide 1.94.0, Driver.js 1.14.0)
@@ -32,7 +32,7 @@ App_Sua_Xe_Dien/
 │   ├── measurements.js        # Quy trình ghi số đo thực tế cục bộ ("Đã đo (máy này, chờ duyệt)") & Export JSON xác minh
 │   ├── theme.js               # Quản lý giao diện Sáng / Tối (mặc định Dark Mode)
 │   ├── onboarding.js          # Modal "Bắt đầu từ đây" (3 lựa chọn lớn) + Tour hướng dẫn Driver.js
-│   ├── visuals.js             # 11 hình SVG tương tác + 11 sơ đồ mini vị trí que đo VOM + hiển thị ảnh thật kèm lớp SVG
+│   ├── visuals.js             # 12 mô phỏng SVG tương tác + 11 sơ đồ mini vị trí que đo VOM + hiển thị ảnh thật kèm lớp SVG
 │   ├── diagnoser.js           # Tab 1: Bắt bệnh (6 nhánh Cây hỏi đáp + 22 Ca bệnh + Khóa an toàn VOM)
 │   ├── wiring.js              # Tab 2: Bản đồ xe 5 điểm + Tra cứu 5 nhóm màu dây + 2 bảng tra cứu
 │   ├── learning.js            # Tab 3 (Bài học): Lộ trình 17 bài / 3 cấp độ + Từ điển 23 thuật ngữ
@@ -46,7 +46,8 @@ App_Sua_Xe_Dien/
     ├── check_photos.js        # Đối chiếu data/media_manifest.js với assets/photos/ (thiếu/thừa/>300KB/WebP/SW cache)
     ├── audit_touch.js         # Đo nút chạm >=48px, ngoại lệ <mark>, không cuộn ngang ở 360/390/768px
     ├── audit_axe.js           # Kiểm tra WCAG 2.1 A/AA (axe-core) trên toàn bộ trạng thái sâu Dark + Light ở 360px
-    ├── audit_sw.js            # Kiểm thử thật Offline reload, banner cập nhật SW, chặn localStorage & CORS Gemini
+    ├── audit_sw.js            # Kiểm thử thật Offline reload, banner cập nhật SW, nâng cấp tab V2.8 cũ, chặn localStorage & CORS Gemini
+    ├── audit_coverage.js      # Duyệt thật 171 trạng thái UI xác minh 181/181 nút số đo, 100% class CSS tĩnh, 0 lỗi JS & 0 lỗi 404
     ├── generate_icons.js      # Sinh 4 icon PWA PNG từ SVG tia sét gốc
     ├── tailwind.config.js     # Cấu hình màu/font dùng để sinh lại tailwind.generated.css khi thêm class mới
     └── tailwind.input.css     # File nguồn @tailwind base/components/utilities cho Tailwind CLI standalone
