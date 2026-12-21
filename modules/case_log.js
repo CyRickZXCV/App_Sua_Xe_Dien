@@ -149,7 +149,7 @@
     try {
       var payload = {
         app: 'App_Sua_Xe_Dien',
-        version: '2.9',
+        version: '3.1',
         exportedAt: new Date().toISOString(),
         cases: state.logs
       };
@@ -293,6 +293,99 @@
     });
   }
 
+  function formatCaseForZalo(item) {
+    if (!item) return '';
+    var lines = [
+      '=== CA SỬA XE ĐIỆN — HỒNG SƠN & XUÂN NGUYỆT ===',
+      '• Xe: ' + (item.vehicle || ''),
+      '• Ngày: ' + (item.displayDate || formatDateTime(item.createdAt)),
+      '• Triệu chứng: ' + (item.symptom || ''),
+      '• Nguyên nhân thật: ' + (item.cause || '')
+    ];
+    if (item.parts) lines.push('• Linh kiện/Xử lý: ' + item.parts);
+    if (item.notes) lines.push('• Ghi chú/Đo VOM: ' + item.notes);
+    return lines.join('\n');
+  }
+
+  function legacyCopyText(text) {
+    var previousFocus = document.activeElement;
+    var field = document.createElement('textarea');
+    field.value = text;
+    field.setAttribute('readonly', '');
+    field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+    document.body.appendChild(field);
+    field.select();
+    try {
+      return document.execCommand('copy');
+    } catch (e) {
+      return false;
+    } finally {
+      field.remove();
+      if (previousFocus && typeof previousFocus.focus === 'function') {
+        try { previousFocus.focus({ preventScroll: true }); } catch (e2) {}
+      }
+    }
+  }
+
+  var copyLogTimers = new WeakMap();
+  var lastCopyMsg = '';
+
+  function copyLogToClipboard(btn, item) {
+    var text = formatCaseForZalo(item);
+    if (!text) return;
+    var card = btn && btn.closest ? btn.closest('li') : null;
+    var tip = card ? card.querySelector('[data-copy-status]') : null;
+
+    function finish(ok) {
+      if (!btn || !tip) return;
+      clearTimeout(copyLogTimers.get(btn));
+      var msg = ok ? 'Đã sao chép gửi Zalo!' : 'Không thể sao chép';
+      if (msg === lastCopyMsg) msg += '\u00A0';
+      lastCopyMsg = msg;
+      tip.textContent = '';
+      requestAnimationFrame(function () {
+        tip.textContent = msg;
+      });
+      copyLogTimers.set(btn, setTimeout(function () {
+        tip.textContent = '';
+      }, 2400));
+    }
+
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(text).then(function () {
+        finish(true);
+      }).catch(function () {
+        finish(legacyCopyText(text));
+      });
+    } else {
+      finish(legacyCopyText(text));
+    }
+  }
+
+  function renderDeliveryChecklistHtml() {
+    var wt = window.App.Data && window.App.Data.workshopTools;
+    var items = (wt && Array.isArray(wt.deliveryChecklist)) ? wt.deliveryChecklist : [];
+    if (!items.length) return '';
+    return (
+      '<details class="rounded-xl border border-emerald-300 dark:border-emerald-500/35 bg-emerald-50/60 dark:bg-emerald-950/25">' +
+      '  <summary class="min-h-[48px] px-3.5 py-2.5 font-extrabold text-sm text-emerald-950 dark:text-emerald-200 cursor-pointer flex items-center justify-between gap-2">' +
+      '    <span class="flex items-center gap-2"><i data-lucide="shield-check" aria-hidden="true" class="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0"></i><span>Checklist an toàn bàn giao xe (' + items.length + ' mục)</span></span>' +
+      '    <span class="text-xs font-bold text-emerald-800 dark:text-emerald-300 shrink-0">Mở</span>' +
+      '  </summary>' +
+      '  <div class="p-3 pt-1 space-y-2 border-t border-emerald-200 dark:border-emerald-500/20">' +
+      items.map(function (it) {
+        return (
+          '<label class="min-h-[48px] flex items-center gap-3 p-2.5 rounded-xl bg-white dark:bg-[#0B1120] border border-emerald-200 dark:border-emerald-500/25 cursor-pointer">' +
+          '  <input type="checkbox" name="deliveryCheck" value="' + esc(it.label) + '" class="w-5 h-5 accent-emerald-600 shrink-0">' +
+          '  <span class="text-sm font-medium text-slate-900 dark:text-slate-100 leading-snug">' + esc(it.label) + '</span>' +
+          '</label>'
+        );
+      }).join('') +
+      '  </div>' +
+      '</details>'
+    );
+  }
+
   function renderLogsListMarkup(logs) {
     if (logs.length === 0) {
       if (state.logs.length === 0) {
@@ -323,12 +416,20 @@
             '        <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-sky-100 text-sky-900 dark:bg-cyan-500/15 dark:text-cyan-300 border border-sky-300 dark:border-cyan-500/30">' + esc(item.vehicle) + '</span>' +
             '        <time class="text-xs font-mono text-slate-600 dark:text-slate-400">' + esc(item.displayDate || formatDateTime(item.createdAt)) + '</time>' +
             '      </div>' +
-            '      <button type="button" data-action="request-delete-log" data-log-id="' + esc(item.id) + '" ' +
-            '        aria-label="Xóa ca bệnh ' + esc(item.symptom) + '" ' +
-            '        class="min-h-[48px] min-w-[48px] px-3 rounded-xl border border-red-300 dark:border-red-800 bg-red-50 hover:bg-red-100 dark:bg-red-950/40 dark:hover:bg-red-950/70 text-red-700 dark:text-red-300 font-bold text-xs shrink-0">' +
-            '        Xóa' +
-            '      </button>' +
+            '      <div class="flex items-center gap-1.5 shrink-0">' +
+            '        <button type="button" data-action="copy-log-zalo" data-log-id="' + esc(item.id) + '" ' +
+            '          aria-label="Sao chép ca bệnh ' + esc(item.symptom) + ' gửi Zalo" ' +
+            '          class="min-h-[48px] px-3 rounded-xl border border-sky-400 dark:border-cyan-500/40 bg-sky-50 hover:bg-sky-100 dark:bg-[#182744] dark:hover:bg-[#1f3256] text-sky-900 dark:text-cyan-200 font-bold text-xs flex items-center gap-1 shrink-0">' +
+            '          <i data-lucide="copy" aria-hidden="true" class="w-3.5 h-3.5 shrink-0"></i><span>Copy</span>' +
+            '        </button>' +
+            '        <button type="button" data-action="request-delete-log" data-log-id="' + esc(item.id) + '" ' +
+            '          aria-label="Xóa ca bệnh ' + esc(item.symptom) + '" ' +
+            '          class="min-h-[48px] min-w-[48px] px-3 rounded-xl border border-red-300 dark:border-red-800 bg-red-50 hover:bg-red-100 dark:bg-red-950/40 dark:hover:bg-red-950/70 text-red-700 dark:text-red-300 font-bold text-xs shrink-0">' +
+            '          Xóa' +
+            '        </button>' +
+            '      </div>' +
             '    </div>' +
+            '    <p data-copy-status="1" role="status" aria-live="polite" class="text-xs font-bold text-emerald-800 dark:text-emerald-300 empty:hidden"></p>' +
             '    <div class="space-y-2 text-base leading-relaxed">' +
             '      <p class="text-slate-900 dark:text-slate-100"><strong class="text-slate-700 dark:text-slate-300">Triệu chứng:</strong> ' + esc(item.symptom) + '</p>' +
             '      <p class="text-emerald-950 dark:text-emerald-100 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-500/35 rounded-xl p-3">' +
@@ -400,14 +501,14 @@
         }).join('') +
         '  </ul>' +
         '</details>'
-      : '<p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Chưa có số đo nào trên máy này. Khi đo VOM thực tế ở Tab Bắt bệnh, Sơ đồ dây hoặc Bài học, bấm <strong>"Tôi đã đo thực tế"</strong> để ghi lại rồi quay về đây xuất file gửi chủ tiệm duyệt.</p>';
+      : '<p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Chưa có số đo chờ duyệt — bấm <strong>"Tôi đã đo thực tế"</strong> trên các thẻ đo VOM để lưu vào đây.</p>';
 
     var verificationSectionHtml =
-      '<section aria-labelledby="verify-measurements-heading" class="rounded-2xl border border-sky-300 dark:border-cyan-500/30 bg-white dark:bg-[#111C33]/90 dark:backdrop-blur-md p-4 shadow-sm space-y-3">' +
-      '  <div class="flex items-start justify-between gap-3 flex-wrap">' +
+      '<section aria-labelledby="verify-measurements-heading" class="rounded-2xl border border-sky-300 dark:border-cyan-500/30 bg-white dark:bg-[#111C33]/90 dark:backdrop-blur-md p-3.5 sm:p-4 shadow-sm space-y-2.5">' +
+      '  <div class="flex items-center justify-between gap-2.5 flex-wrap">' +
       '    <div class="min-w-0">' +
-      '      <h2 id="verify-measurements-heading" class="text-base font-extrabold text-slate-900 dark:text-white">Số đo xác minh tại tiệm (' + pendingMeasurements.length + ' chờ duyệt)</h2>' +
-      '      <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">Số đo thợ nhập chỉ lưu trên máy này (không tự ghi đè dữ liệu gốc toàn app) cho tới khi chủ tiệm duyệt.</p>' +
+      '      <h2 id="verify-measurements-heading" class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">Số đo xác minh tại tiệm (' + pendingMeasurements.length + ' chờ duyệt)</h2>' +
+      '      <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Chỉ lưu trên máy này cho tới khi chủ tiệm duyệt.</p>' +
       '    </div>' +
       '    <button type="button" data-action="export-measurements-json" ' +
       '      class="w-full sm:w-auto min-h-[48px] px-4 rounded-xl border border-sky-600 dark:border-cyan-400/60 bg-sky-700 hover:bg-sky-800 text-white font-bold text-sm flex items-center justify-center gap-2 shrink-0">' +
@@ -484,6 +585,7 @@
           '      placeholder="Ví dụ: Đo bình không tải 50V, kéo tải tụt còn 39V..." ' +
           '      class="w-full min-h-[84px] p-3.5 rounded-xl border border-slate-300 dark:border-cyan-500/25 bg-slate-50 dark:bg-[#0B1120] text-slate-900 dark:text-slate-100 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500">' + esc(state.draft.notes) + '</textarea>' +
           '  </div>' +
+          renderDeliveryChecklistHtml() +
           '  <button type="submit" class="w-full min-h-[52px] px-4 rounded-xl bg-gradient-to-r from-emerald-700 to-sky-700 hover:from-emerald-800 hover:to-sky-800 text-white font-extrabold text-base shadow-sm transition-all">✓ Lưu vào Nhật ký</button>' +
           '</form>'
         : '') +
@@ -595,6 +697,11 @@
         var cause = (form.elements.cause ? form.elements.cause.value : '').trim();
         var parts = (form.elements.parts ? form.elements.parts.value : '').trim();
         var notes = (form.elements.notes ? form.elements.notes.value : '').trim();
+        var checkedSafety = Array.prototype.slice.call(form.querySelectorAll('input[name="deliveryCheck"]:checked'))
+          .map(function (cb) { return '✓ ' + cb.value; });
+        if (checkedSafety.length > 0) {
+          notes = (notes ? notes + '\n' : '') + 'Bàn giao an toàn:\n' + checkedSafety.join('\n');
+        }
 
         if (!vehicle || !symptom || !cause) {
           setStatus('error', 'Vui lòng điền đủ Dòng xe, Triệu chứng và Nguyên nhân thật.');
@@ -675,6 +782,13 @@
         if (action === 'trigger-import-json') {
           var fileInput = containerRef.querySelector('#case-import-input');
           if (fileInput) fileInput.click();
+          return;
+        }
+
+        if (action === 'copy-log-zalo') {
+          var copyId = btn.getAttribute('data-log-id');
+          var targetLog = state.logs.find(function (l) { return l.id === copyId; });
+          if (targetLog) copyLogToClipboard(btn, targetLog);
           return;
         }
 

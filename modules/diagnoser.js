@@ -148,26 +148,22 @@
   }
 
   function renderHeroBanner() {
-    var lessonCount = ((window.App.Data && window.App.Data.lessons) || []).length;
-
     return (
-      '<section aria-label="Lối tắt nhanh" ' +
-      'class="rounded-2xl border border-slate-200/80 dark:border-cyan-500/25 bg-gradient-to-br from-[#0F172A] via-[#111C33] to-[#0E293D] text-white shadow-md">' +
-      '  <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
-      '    <div class="space-y-1">' +
-      '      <h2 class="text-lg sm:text-xl font-extrabold leading-snug text-white">Bắt bệnh chuẩn VOM — từng bước một</h2>' +
-      '      <p class="text-sm sm:text-base text-slate-200 leading-relaxed">Chọn đúng tình trạng xe bên dưới, hoặc chụp ảnh bó dây gửi AI soi nhanh.</p>' +
-      '    </div>' +
-      '    <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">' +
-      '      <button type="button" data-action="hero-open-ai" ' +
-      '        class="flex-1 sm:flex-none min-h-[48px] px-4 rounded-xl bg-sky-700 hover:bg-sky-600 border border-cyan-400/50 text-white font-extrabold text-sm flex items-center justify-center gap-1.5 shadow-sm transition-colors whitespace-nowrap">' +
-      '        <i data-lucide="sparkles" aria-hidden="true" class="w-4 h-4 shrink-0"></i><span>AI Soi Ảnh</span>' +
-      '      </button>' +
-      '      <button type="button" data-action="hero-go-learn" ' +
-      '        class="flex-1 sm:flex-none min-h-[48px] px-4 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-sm flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap">' +
-      '        <i data-lucide="graduation-cap" aria-hidden="true" class="w-4 h-4 shrink-0"></i><span>Học (' + lessonCount + ' bài)</span>' +
-      '      </button>' +
-      '    </div>' +
+      '<section aria-label="Tìm nhanh và công cụ xưởng" class="space-y-2">' +
+      '  <div class="flex flex-col sm:flex-row items-stretch gap-2">' +
+      '    <button type="button" data-action="open-quick-search" ' +
+      '      class="flex-1 min-h-[52px] px-4 rounded-2xl border-2 border-sky-600/35 dark:border-cyan-400/35 bg-white hover:bg-sky-50/70 dark:bg-[#111C33]/95 dark:hover:bg-[#182744] text-left flex items-center justify-between gap-2.5 shadow-sm transition-colors">' +
+      '      <span class="flex items-center gap-2.5 min-w-0">' +
+      '        <i data-lucide="search" aria-hidden="true" class="w-5 h-5 text-sky-700 dark:text-cyan-400 shrink-0"></i>' +
+      '        <span class="text-sm sm:text-base font-bold text-slate-700 dark:text-slate-200 truncate">Tìm nhanh bệnh, màu dây, mã lỗi, bài học...</span>' +
+      '      </span>' +
+      '      <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-xs font-mono font-bold bg-slate-100 dark:bg-[#0B1120] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-cyan-500/25 shrink-0">Ctrl+K</span>' +
+      '    </button>' +
+      '    <button type="button" data-action="open-workshop-tools" data-wt-open-tab="balance" ' +
+      '      class="sm:w-auto min-h-[52px] px-4 rounded-2xl border border-emerald-600/40 dark:border-emerald-400/35 bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:hover:bg-emerald-900/60 text-emerald-950 dark:text-emerald-200 font-extrabold text-sm flex items-center justify-center gap-2 shadow-sm transition-colors whitespace-nowrap shrink-0">' +
+      '      <i data-lucide="calculator" aria-hidden="true" class="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0"></i>' +
+      '      <span>Soi lệch áp bình / VOM</span>' +
+      '    </button>' +
       '  </div>' +
       '</section>'
     );
@@ -714,6 +710,33 @@
       window.addEventListener('app:measurements-updated', function () {
         if (containerRef && (state.activeBranchId || state.activeIssueId)) {
           renderContent();
+        }
+      });
+
+      window.addEventListener('app:quick-jump', function (e) {
+        var detail = (e && e.detail) || {};
+        if (detail.kind === 'branch' && detail.id) {
+          var branches = (window.App.Data && window.App.Data.decisionTree && window.App.Data.decisionTree.branches) || [];
+          var branch = branches.find(function (b) { return b.id === detail.id; });
+          if (branch) {
+            state.mode = 'tree';
+            state.activeIssueId = null;
+            state.activeBranchId = branch.id;
+            state.currentNodeId = branch.startNodeId;
+            state.history = [];
+            renderContent();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+          return;
+        }
+        if (detail.kind === 'issue' && detail.id) {
+          state.mode = 'issues';
+          state.activeBranchId = null;
+          state.currentNodeId = null;
+          state.history = [];
+          state.activeIssueId = detail.id;
+          renderContent();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         }
       });
 

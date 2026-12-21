@@ -13,7 +13,7 @@
 
 3. **Nguyên tắc Cô lập khi nâng cấp (Plug & Play):**
    - Khi sửa hoặc nâng cấp 1 module, KHÔNG chỉnh sửa các module không liên quan và KHÔNG phá vỡ cấu trúc điều hướng 4 Tab trong `index.html` (`Bắt bệnh` | `Sơ đồ dây` | `Học & Luyện` | `Nhật ký`).
-   - Liên kết giữa các module dùng `CustomEvent` chuẩn trên `window` (ví dụ `app:prefill-case`, `app:open-roadmap`, `app:open-ai-assistant`, `app:measurements-updated`).
+   - Liên kết giữa các module dùng `CustomEvent` chuẩn trên `window` (ví dụ `app:prefill-case`, `app:open-roadmap`, `app:open-ai`, `app:open-quick-search`, `app:open-workshop-tools`, `app:quick-jump`, `app:measurements-updated`).
 
 4. **Chuẩn UI/UX cho thợ mới tại xưởng (tay dính dầu mỡ, điện thoại nhỏ 360px):**
    - Mọi phần tử tương tác (nút bấm, ô tick, tab, link bấm được) phải có chiều cao tối thiểu `48px` (`min-h-[48px]`).

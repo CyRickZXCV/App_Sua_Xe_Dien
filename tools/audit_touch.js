@@ -190,7 +190,10 @@ const STATES = [
   { name: 'tab3_glossary_modal', setup: `(() => { document.querySelector('[data-action="open-glossary"]')?.click(); })()` },
   { name: 'tab3_quiz', setup: `(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); document.getElementById('subtab-btn-quiz')?.click(); })()` },
   { name: 'tab4_caselog', setup: `(() => { document.getElementById('tab-btn-caselog')?.click(); })()` },
-  { name: 'ai_modal', setup: `(() => { document.querySelector('[data-action="open-ai-modal"]')?.click(); })()` }
+  { name: 'modal_quick_search', setup: `(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); window.App.Modules.quickSearch.open('hall'); })()` },
+  { name: 'modal_workshop_tools_balance', setup: `(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); window.App.Modules.workshopTools.open('balance'); document.querySelector('[data-wt-fill-sample]')?.click(); })()` },
+  { name: 'modal_workshop_tools_vom', setup: `(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); window.App.Modules.workshopTools.open('vom'); })()` },
+  { name: 'ai_modal', setup: `(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); document.querySelector('[data-action="open-ai-modal"]')?.click(); })()` }
 ];
 
 async function main() {

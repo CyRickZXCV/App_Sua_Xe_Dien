@@ -268,9 +268,26 @@ const IN_PAGE_SCRIPT = `(async () => {
   const firstOpt = document.querySelector('#quiz-container button[data-option-id], #quiz-container [data-action="select-option"], #quiz-container [data-action="answer"]');
   if (firstOpt) { firstOpt.click(); await tick(); harvest(); }
 
-  // ---- TAB 4 + modal AI ----
+  // ---- TAB 4 + modal Quick Search + modal Workshop Tools + modal AI ----
   await click('#tab-btn-caselog');
+  const chkDet = document.querySelector('#case-log-form details');
+  if (chkDet) chkDet.open = true;
   harvest();
+  window.App.Modules.quickSearch.open('');
+  await tick();
+  harvest();
+  window.App.Modules.quickSearch.open('hall');
+  await tick();
+  harvest();
+  document.querySelectorAll('dialog[open]').forEach((d) => d.close());
+  window.App.Modules.workshopTools.open('balance');
+  await tick();
+  await click('[data-wt-fill-sample]');
+  harvest();
+  window.App.Modules.workshopTools.open('vom');
+  await tick();
+  harvest();
+  document.querySelectorAll('dialog[open]').forEach((d) => d.close());
   await click('#ai-assistant-slot button');
   harvest();
   document.querySelectorAll('dialog[open]').forEach((d) => d.close());

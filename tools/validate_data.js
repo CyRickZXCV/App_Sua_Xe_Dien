@@ -16,7 +16,8 @@ const DATA_FILES = [
   'data/lessons.js',
   'data/quiz_data.js',
   'data/glossary.js',
-  'data/media_manifest.js'
+  'data/media_manifest.js',
+  'data/workshop_tools_data.js'
 ];
 
 const ctx = { window: {} };
@@ -256,6 +257,25 @@ for (const m of D.media || []) {
   });
 }
 counts.media = { total: (D.media || []).length, available: (D.media || []).filter((m) => m.available).length };
+
+// 7B. workshop_tools_data.js
+const wt = D.workshopTools || {};
+const battSpecIds = new Set((D.wiringData.batteryChargerSpecs || []).map((r) => r.id));
+if (wt.batteryBalance) checkMeta(wt.batteryBalance, 'workshopTools.batteryBalance');
+if (wt.vomQuickReader) {
+  checkMeta(wt.vomQuickReader, 'workshopTools.vomQuickReader');
+  for (const p of wt.vomQuickReader.packs || []) {
+    if (p.specId && !battSpecIds.has(p.specId)) {
+      errors.push(`[WORKSHOP_TOOL_SPEC_BROKEN] vomQuickReader.pack="${p.id}" -> specId="${p.specId}" not in batteryChargerSpecs`);
+    }
+  }
+}
+counts.workshopTools = {
+  quickSearchChips: (wt.quickSearchChips || []).length,
+  balancePresets: (wt.batteryBalance && wt.batteryBalance.presets || []).length,
+  vomPacks: (wt.vomQuickReader && wt.vomQuickReader.packs || []).length,
+  deliveryChecklist: (wt.deliveryChecklist || []).length
+};
 
 // 8. index.html <script src>/<link href> + manifest.webmanifest icons vs sw.js CORE_ASSETS
 const indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');

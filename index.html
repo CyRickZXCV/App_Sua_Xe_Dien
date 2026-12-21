@@ -9,7 +9,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2306b6d4'/%3E%3Cstop offset='1' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M36 10L16 36h14l-2 18 20-26H34l2-18z' fill='%23fff'/%3E%3C/svg%3E">
-  <title>Sổ Tay Thợ Xe Điện — Hồng Sơn &amp; Xuân Nguyệt (V3.0.1)</title>
+  <title>Sổ Tay Thợ Xe Điện — Hồng Sơn &amp; Xuân Nguyệt (V3.1)</title>
 
   <!-- Vietnamese-optimized Google Font (non-render-blocking, font-display: swap, falls back to system-ui offline) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,15 +62,72 @@
       background-attachment: fixed;
     }
 
-    /* Native modal dialog scroll containment & backdrop */
+    /* Typography balance & legibility for Vietnamese workshop screens */
+    h1, h2, h3 {
+      text-wrap: balance;
+    }
+    p, li {
+      text-wrap: pretty;
+    }
+
+    /* Native modal dialog scroll containment, backdrop & smooth top-layer entry/exit */
     dialog:modal {
       overscroll-behavior: contain;
+    }
+    dialog {
+      opacity: 0;
+      transition-property: opacity, transform, display, overlay;
+      transition-duration: 0.12s;
+      transition-timing-function: ease-out;
+      transition-behavior: allow-discrete;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      dialog {
+        transform: translateY(8px);
+      }
+    }
+    dialog[open] {
+      opacity: 1;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      dialog[open] {
+        transform: translateY(0);
+      }
+    }
+    @starting-style {
+      dialog[open] {
+        opacity: 0;
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      @starting-style {
+        dialog[open] {
+          transform: translateY(8px);
+        }
+      }
     }
     dialog::backdrop {
       overflow: hidden;
       overscroll-behavior: contain;
-      background-color: rgba(2, 6, 23, 0.78);
+      background-color: rgba(2, 6, 23, 0);
       backdrop-filter: blur(4px);
+      transition-property: background-color, display, overlay;
+      transition-duration: 0.12s;
+      transition-timing-function: ease-out;
+      transition-behavior: allow-discrete;
+    }
+    dialog[open]::backdrop {
+      background-color: rgba(2, 6, 23, 0.78);
+    }
+    @starting-style {
+      dialog[open]::backdrop {
+        background-color: rgba(2, 6, 23, 0);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      dialog, dialog::backdrop {
+        transition-duration: 0.06s;
+      }
     }
 
     /* Driver.js Tour popover styling (Opaque EV Cockpit Dark & Light Mode + >=48px workshop targets) */
@@ -246,7 +303,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
             <h1 class="text-[15px] sm:text-lg font-extrabold text-slate-900 dark:text-white leading-tight whitespace-nowrap">Sổ Tay Thợ Xe Điện</h1>
-            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-xs font-extrabold tracking-wide bg-sky-100 text-sky-900 dark:bg-cyan-500/15 dark:text-cyan-300 border border-sky-300 dark:border-cyan-500/30">V3.0.1</span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-xs font-extrabold tracking-wide bg-sky-100 text-sky-900 dark:bg-cyan-500/15 dark:text-cyan-300 border border-sky-300 dark:border-cyan-500/30">V3.1</span>
           </div>
           <p class="text-xs font-medium text-slate-600 dark:text-slate-300 whitespace-nowrap">Hồng Sơn • Xuân Nguyệt</p>
         </div>
@@ -749,9 +806,9 @@
         },
         renderConfidenceLegendBanner: function () {
           return (
-            '<div role="note" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-100/90 dark:bg-slate-900/75 px-3.5 py-2.5 text-sm text-slate-700 dark:text-slate-300 flex items-start gap-2 leading-snug">' +
+            '<div role="note" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-100/90 dark:bg-slate-900/75 px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 flex items-start gap-2 leading-snug">' +
             '  <i data-lucide="info" aria-hidden="true" class="w-4 h-4 text-slate-600 dark:text-slate-400 shrink-0 mt-0.5"></i>' +
-            '  <span>Số liệu có nhãn <strong class="text-slate-900 dark:text-slate-100">Tham khảo</strong> (Chưa kiểm chứng) là tham khảo — luôn đo lại bằng VOM trước khi kết luận.</span>' +
+            '  <span>Số liệu nhãn <strong class="text-slate-900 dark:text-slate-100">Tham khảo</strong> (Chưa kiểm chứng) — luôn đo lại bằng VOM trước khi kết luận.</span>' +
             '</div>'
           );
         },
@@ -1106,7 +1163,7 @@
     })();
   </script>
 
-  <!-- 2. Data Layer (7 separate pure JS files attaching to window.App.Data, deferred) -->
+  <!-- 2. Data Layer (8 separate pure JS files attaching to window.App.Data, deferred) -->
   <script defer src="data/decision_tree.js"></script>
   <script defer src="data/common_issues.js"></script>
   <script defer src="data/wiring_data.js"></script>
@@ -1114,9 +1171,12 @@
   <script defer src="data/quiz_data.js"></script>
   <script defer src="data/glossary.js"></script>
   <script defer src="data/media_manifest.js"></script>
+  <script defer src="data/workshop_tools_data.js"></script>
 
-  <!-- 3. Feature Modules (10 separate pure JS files attaching to window.App.Modules, deferred) -->
+  <!-- 3. Feature Modules (12 separate pure JS files attaching to window.App.Modules, deferred) -->
   <script defer src="modules/measurements.js"></script>
+  <script defer src="modules/quick_search.js"></script>
+  <script defer src="modules/workshop_tools.js"></script>
   <script defer src="modules/theme.js"></script>
   <script defer src="modules/ai_assistant.js"></script>
   <script defer src="modules/visuals.js"></script>
@@ -1215,9 +1275,15 @@
           lessonsBadge.textContent = String(window.App.Data.lessons.length);
         }
 
-        // Init Local Workshop Measurements & Visuals SVG Helper Modules first
+        // Init Local Workshop Measurements, Quick Search, Workshop Tools & Visuals SVG Helper Modules first
         if (M.measurements) {
           M.measurements.init();
+        }
+        if (M.quickSearch) {
+          M.quickSearch.init();
+        }
+        if (M.workshopTools) {
+          M.workshopTools.init();
         }
         if (M.visuals) {
           M.visuals.init();

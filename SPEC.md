@@ -1,4 +1,4 @@
-# ĐẶC TẢ DỰ ÁN: Sổ Tay Thợ Xe Điện (V3.0.1 — Chuẩn Thợ Mới, CSS Tĩnh Tốc Độ Cao & Quy Trình Đo Tại Tiệm)
+# ĐẶC TẢ DỰ ÁN: Sổ Tay Thợ Xe Điện (V3.1 — Tìm Nhanh, Công Cụ Xưởng, CSS Tĩnh & Quy Trình Đo Tại Tiệm)
 
 ## 1. Mục tiêu & Đối tượng sử dụng
 - Web app mobile-first dành cho **thợ mới (chưa biết gì về điện)** tại cửa hàng **Hồng Sơn** và **Xuân Nguyệt**, sử dụng trực tiếp trên điện thoại màn hình nhỏ (`360px`+) tại bàn sửa xe trong điều kiện tay dính dầu mỡ và sóng mạng yếu hoặc mất mạng hoàn toàn.
@@ -10,11 +10,11 @@
 ## 2. Cấu trúc thư mục (Plug & Play)
 ```text
 App_Sua_Xe_Dien/
-├── index.html                 # Khung vỏ chính V3.0.1 (Header, 4 Tab Dock, Glossary Tooltip, VOM 5s Card, Lightbox, SW Update Banner & EV_BANNER_PING)
-├── manifest.webmanifest       # Cấu hình PWA V3.0.1 (scope "./", 4 icon PNG any/maskable 192 & 512)
-├── sw.js                      # Service Worker ev-workshop-v3.0.1 (Network-First 3s cho HTML, Cache-First cho static, tự thoát kẹt cho tab V2.8 cũ, không cache Gemini API)
+├── index.html                 # Khung vỏ chính V3.1 (Header, 4 Tab Dock, Glossary Tooltip, VOM 5s Card, Lightbox, SW Update Banner & EV_BANNER_PING)
+├── manifest.webmanifest       # Cấu hình PWA V3.1 (scope "./", 4 icon PNG any/maskable 192 & 512)
+├── sw.js                      # Service Worker ev-workshop-v3.1 (31 tài nguyên offline, Network-First 3s cho HTML, Cache-First cho static, tự thoát kẹt cho tab V2.8 cũ, không cache Gemini API)
 ├── RULES.md                   # Luật kiến trúc, chuẩn UI/UX >=48px, ngoại lệ có điều kiện & quy trình xác minh số đo
-├── SPEC.md                    # Bản đặc tả dự án khớp thực tế V3.0.1
+├── SPEC.md                    # Bản đặc tả dự án khớp thực tế V3.1
 ├── TODO_XAC_MINH.md           # Danh sách thông số chưa kiểm chứng (Mục 1–10), kiểm thử AI key thật & 6 ảnh ưu tiên P1 (trong 10 ảnh manifest)
 ├── assets/
 │   ├── icons/                 # 4 icon PWA PNG (192/512 any & maskable sinh từ SVG tia sét)
@@ -27,9 +27,12 @@ App_Sua_Xe_Dien/
 │   ├── lessons.js             # 17 bài học chia 3 Cấp độ (14 hộp đo VOM, cảnh báo an toàn đầu mục, nguồn NFPA/USFA/FDNY)
 │   ├── quiz_data.js           # 20 tình huống giả lập thực chiến (Cơ bản / Thực hành VOM / Bẫy thợ mới)
 │   ├── glossary.js            # 23 thuật ngữ thợ xe điện giải thích bình dân + từ khóa tự nhận diện
-│   └── media_manifest.js      # Kho mô tả 10 ảnh thực tế (id, file, caption, vehicle, verified, annotations SVG)
+│   ├── media_manifest.js      # Kho mô tả 10 ảnh thực tế (id, file, caption, vehicle, verified, annotations SVG)
+│   └── workshop_tools_data.js # Dữ liệu công cụ soi lệch áp 4–6 bình, đọc nhanh VOM, chip tìm nhanh & checklist bàn giao 4 điểm
 ├── modules/                   # CHỈ CHỨA LOGIC & GIAO DIỆN (window.App.Modules.*)
 │   ├── measurements.js        # Quy trình ghi số đo thực tế cục bộ ("Đã đo (máy này, chờ duyệt)") & Export JSON xác minh
+│   ├── quick_search.js        # Modal Tìm nhanh toàn sổ tay (không dấu tiếng Việt, IME-safe, nhảy thẳng tới 5 nguồn dữ liệu)
+│   ├── workshop_tools.js      # Modal Công cụ xưởng: Soi lệch áp từng bình 12V (4/5/6 bình) & Đọc nhanh số VOM 48V/60V/72V
 │   ├── theme.js               # Quản lý giao diện Sáng / Tối (mặc định Dark Mode)
 │   ├── onboarding.js          # Modal "Bắt đầu từ đây" (3 lựa chọn lớn) + Tour hướng dẫn Driver.js
 │   ├── visuals.js             # 12 mô phỏng SVG tương tác + 11 sơ đồ mini vị trí que đo VOM + hiển thị ảnh thật kèm lớp SVG
@@ -90,9 +93,11 @@ App_Sua_Xe_Dien/
 ### Module 3B: `modules/quiz.js` (Tab Học & Luyện → Sub-tab "Thử tay nghề")
 - **20 tình huống thực chiến** (`data/quiz_data.js`, mỗi câu đúng 1 đáp án) chia 3 mức, hỗ trợ **10 câu ngẫu nhiên** và **đủ 20 câu**, đồng bộ 100% nội dung kỹ thuật và an toàn mới nhất.
 
-### Module 4: `modules/case_log.js` & `modules/measurements.js` (Tab Nhật ký & Số đo xác minh)
-- **Nhật ký ca bệnh:** Form thêm ca (nhận tự động điền `app:prefill-case`), tìm kiếm, xóa có hộp thoại xác nhận `<dialog>`, Export/Import JSON chống trùng lặp.
+### Module 4: `modules/case_log.js`, `modules/measurements.js`, `modules/quick_search.js` & `modules/workshop_tools.js`
+- **Nhật ký ca bệnh:** Form thêm ca (nhận tự động điền `app:prefill-case`) kèm **Checklist 4 điểm an toàn bàn giao xe**, nút **Copy gửi Zalo** trên từng ca bệnh, tìm kiếm, xóa có `<dialog>`, Export/Import JSON chống trùng lặp.
 - **Số đo xác minh tại tiệm:** Hiển thị số lượng & danh sách số đo thợ đã ghi (`Đã đo (máy này, chờ duyệt)`), nút **Export số đo xác minh (JSON)** xuất file chứa `id`, `value`/`measuredValue`, `appliesTo`, `technician`, `measuredDate`, `note` để chủ tiệm kiểm tra bằng `tools/check_measurements.js`.
+- **Tìm nhanh toàn sổ tay (`modules/quick_search.js`):** Tìm 1 chạm (hỗ trợ không dấu, phím tắt `/` và `Ctrl+K`) ra đủ 6 nhánh bắt bệnh, 22 ca bệnh, 73 dây/6 mã lỗi, 17 bài học và 23 thuật ngữ.
+- **Công cụ đo nhanh tại xưởng (`modules/workshop_tools.js`):** Nhập áp từng bình 12V (4/5/6 bình) để tính ngay Tổng áp, Thấp nhất, Độ lệch ΔV, đẩy sang Nhật ký hoặc Copy gửi Zalo; kèm bộ đọc nhanh chỉ số VOM 48V/60V/72V theo 3 trạng thái nghỉ / vừa sạc / kéo tải.
 
 ### Module 5: `modules/ai_assistant.js` (Trợ lý AI Soi Ảnh & VOM)
 - Hỗ trợ chụp ảnh trực tiếp bằng camera điện thoại, nén Canvas tối đa `1024px`, gọi Gemini REST API bằng HTTP Header `x-goog-api-key` (đã xác minh CORS preflight không bị chặn), banner báo mất mạng tự động, gợi ý fallback model khi gặp 403/404/429, trả về chuẩn 4 mục kèm nút đẩy sang Nhật ký.

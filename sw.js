@@ -1,6 +1,6 @@
 'use strict';
 
-var CACHE_NAME = 'ev-workshop-v3.0.1';
+var CACHE_NAME = 'ev-workshop-v3.1';
 var LEGACY_PING_TIMEOUT_MS = 1500;
 var NAV_TIMEOUT_MS = 3000;
 var CORE_ASSETS = [
@@ -22,7 +22,10 @@ var CORE_ASSETS = [
   './data/quiz_data.js',
   './data/glossary.js',
   './data/media_manifest.js',
+  './data/workshop_tools_data.js',
   './modules/measurements.js',
+  './modules/quick_search.js',
+  './modules/workshop_tools.js',
   './modules/theme.js',
   './modules/ai_assistant.js',
   './modules/visuals.js',

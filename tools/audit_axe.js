@@ -338,7 +338,27 @@ async function runStatesForTheme(cdp, theme) {
     document.querySelector('[data-action="request-delete-log"]')?.click();
   })()`);
 
-  // 8. AI Assistant modal
+  // 8. Quick Search, Workshop Tools & AI Assistant modals
+  await check('modal_quick_search_empty', `(() => {
+    document.querySelectorAll('dialog[open]').forEach(d => d.close());
+    window.App.Modules.quickSearch.open('');
+  })()`);
+
+  await check('modal_quick_search_results', `(() => {
+    window.App.Modules.quickSearch.open('hall');
+  })()`);
+
+  await check('modal_workshop_tools_balance', `(() => {
+    document.querySelectorAll('dialog[open]').forEach(d => d.close());
+    window.App.Modules.workshopTools.open('balance');
+    document.querySelector('[data-wt-fill-sample]')?.click();
+  })()`);
+
+  await check('modal_workshop_tools_vom', `(() => {
+    document.querySelectorAll('dialog[open]').forEach(d => d.close());
+    window.App.Modules.workshopTools.open('vom');
+  })()`);
+
   await check('modal_ai_assistant', `(() => {
     document.querySelectorAll('dialog[open]').forEach(d => d.close());
     document.querySelector('[data-action="open-ai-modal"]')?.click();

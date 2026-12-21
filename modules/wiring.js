@@ -423,16 +423,25 @@
       : '';
 
     containerRef.innerHTML =
-      '<div class="space-y-4">' +
-      '  <div role="note" class="rounded-2xl border-2 border-amber-400 dark:border-amber-600 bg-amber-50 dark:bg-amber-950/50 p-4 shadow-sm">' +
-      '    <div class="flex items-start gap-3">' +
-      '      <i data-lucide="shield-alert" aria-hidden="true" class="w-6 h-6 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5"></i>' +
-      '      <div>' +
-      '        <p class="text-xs font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300">Quy tắc vàng tại xưởng</p>' +
-      '        <p class="text-sm sm:text-base font-bold text-amber-950 dark:text-amber-100 mt-0.5">' + esc(data.goldenRule) + '</p>' +
-      '        <p class="text-xs sm:text-sm text-amber-900/90 dark:text-amber-200/85 mt-1">' + esc(data.goldenRuleSub) + '</p>' +
+      '<div class="space-y-3.5">' +
+      '  <div role="note" class="rounded-2xl border-2 border-amber-400 dark:border-amber-600 bg-amber-50 dark:bg-amber-950/50 px-3.5 py-3 shadow-sm">' +
+      '    <div class="flex items-start gap-2.5">' +
+      '      <i data-lucide="shield-alert" aria-hidden="true" class="w-5 h-5 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5"></i>' +
+      '      <div class="space-y-0.5">' +
+      '        <p class="text-sm sm:text-base font-extrabold text-amber-950 dark:text-amber-100 leading-snug">' + esc(data.goldenRule) + '</p>' +
+      '        <p class="text-xs sm:text-sm text-amber-900 dark:text-amber-200 leading-relaxed">' + esc(data.goldenRuleSub) + '</p>' +
       '      </div>' +
       '    </div>' +
+      '  </div>' +
+      '  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
+      '    <button type="button" data-action="open-workshop-tools" data-wt-open-tab="vom" ' +
+      '      class="min-h-[48px] px-4 rounded-xl border border-emerald-600/40 dark:border-emerald-400/40 bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:hover:bg-emerald-900/60 text-emerald-950 dark:text-emerald-200 font-extrabold text-sm flex items-center justify-center gap-2 shadow-sm transition-colors">' +
+      '      <i data-lucide="calculator" aria-hidden="true" class="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0"></i><span>Soi lệch áp bình &amp; Đọc VOM</span>' +
+      '    </button>' +
+      '    <button type="button" data-action="jump-to-wire-groups" ' +
+      '      class="min-h-[48px] px-4 rounded-xl border border-sky-600/40 dark:border-cyan-400/35 bg-white hover:bg-sky-50 dark:bg-[#111C33]/90 dark:hover:bg-[#182744] text-sky-900 dark:text-cyan-200 font-extrabold text-sm flex items-center justify-center gap-2 shadow-sm transition-colors">' +
+      '      <i data-lucide="arrow-down-circle" aria-hidden="true" class="w-4 h-4 text-sky-700 dark:text-cyan-400 shrink-0"></i><span>Nhảy nhanh tới 5 nhóm màu dây</span>' +
+      '    </button>' +
       '  </div>' +
       legendHtml +
 
@@ -440,7 +449,7 @@
 
       renderPriorityMediaSection() +
 
-      '  <section aria-labelledby="wiring-group-heading" class="space-y-2">' +
+      '  <section id="wiring-groups-section" aria-labelledby="wiring-group-heading" class="space-y-2 scroll-mt-20">' +
       '    <h2 id="wiring-group-heading" class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Chọn nhóm xe / hệ thống cần tra cứu (' + data.groups.length + ' nhóm)</h2>' +
       '    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">' + groupButtonsHtml + '</div>' +
       '  </section>' +
@@ -527,7 +536,40 @@
         }
       });
 
+      window.addEventListener('app:quick-jump', function (e) {
+        var detail = (e && e.detail) || {};
+        if (detail.kind === 'wire') {
+          if (detail.groupId) state.selectedGroupId = detail.groupId;
+          state.searchQuery = detail.query || '';
+          renderContent();
+          window.setTimeout(function () {
+            var target = containerRef && containerRef.querySelector('#wiring-groups-section');
+            if (target && typeof target.scrollIntoView === 'function') {
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }, 60);
+          return;
+        }
+        if (detail.kind === 'error_code') {
+          window.setTimeout(function () {
+            var target = containerRef && containerRef.querySelector('#error-codes-heading');
+            if (target && typeof target.scrollIntoView === 'function') {
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }, 60);
+        }
+      });
+
       containerRef.addEventListener('click', function (e) {
+        var jumpGroupsBtn = e.target.closest('[data-action="jump-to-wire-groups"]');
+        if (jumpGroupsBtn) {
+          var sec = containerRef.querySelector('#wiring-groups-section');
+          if (sec && typeof sec.scrollIntoView === 'function') {
+            sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          return;
+        }
+
         var groupBtn = e.target.closest('[data-action="select-wiring-group"]');
         if (groupBtn) {
           state.selectedGroupId = groupBtn.getAttribute('data-group-id');

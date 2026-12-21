@@ -1,8 +1,8 @@
 {
-  "name": "Sổ Tay Thợ Xe Điện V3.0.1 — Hồng Sơn & Xuân Nguyệt",
+  "name": "Sổ Tay Thợ Xe Điện V3.1 — Hồng Sơn & Xuân Nguyệt",
   "short_name": "Thợ Xe Điện",
-  "version": "3.0.1",
-  "description": "Sổ tay bắt bệnh xe điện, tra màu dây, 17 bài học đo VOM và nhật ký xác minh tại xưởng (V3.0.1).",
+  "version": "3.1",
+  "description": "Sổ tay bắt bệnh xe điện, tìm nhanh toàn app, soi lệch áp bình, tra màu dây, 17 bài học đo VOM và nhật ký xưởng (V3.1).",
   "scope": "./",
   "start_url": "./index.html",
   "display": "standalone",

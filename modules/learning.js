@@ -294,7 +294,7 @@
     );
   }
 
-  function renderOverallProgressCard(lessons, groups) {
+  function renderOverallProgressCard(lessons, groups, currentLesson) {
     var total = lessons.length;
     var doneCount = lessons.filter(function (l) {
       return isCompleted(l.id);
@@ -307,16 +307,25 @@
         var gTotal = g.items.length;
         var theme = getLevelTheme(g.level.badgeColor);
         return (
-          '<div class="px-2.5 py-2 rounded-xl border bg-slate-50 dark:bg-vscode-bg ' + theme.border + ' text-center">' +
-          '  <p class="text-[11px] font-extrabold ' + theme.text + '">' + esc(g.level.code) + '</p>' +
-          '  <p class="text-xs font-mono font-extrabold text-slate-800 dark:text-slate-100 mt-0.5">' + gDone + '/' + gTotal + ' bài</p>' +
-          '</div>'
+          '<button type="button" data-action="jump-to-level" data-level-id="' + esc(g.level.id) + '" ' +
+          'class="min-h-[48px] px-2.5 py-2 rounded-xl border bg-slate-50 hover:bg-slate-100 dark:bg-vscode-bg dark:hover:bg-[#182744] ' + theme.border + ' text-center transition-colors">' +
+          '  <span class="block text-xs font-extrabold ' + theme.text + '">' + esc(g.level.code) + '</span>' +
+          '  <span class="block text-xs font-mono font-extrabold text-slate-800 dark:text-slate-100 mt-0.5">' + gDone + '/' + gTotal + ' bài</span>' +
+          '</button>'
         );
       })
       .join('');
 
+    var resumeCta = currentLesson
+      ? '<button type="button" data-action="open-lesson" data-lesson-id="' + esc(currentLesson.id) + '" ' +
+        'class="w-full min-h-[52px] px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-700 to-emerald-700 hover:from-sky-800 hover:to-emerald-800 text-white font-extrabold text-sm sm:text-base shadow-sm flex items-center justify-between gap-2 text-left transition-all">' +
+        '  <span class="min-w-0 truncate">' + (doneCount === 0 ? 'Bắt đầu ngay: ' : 'Tiếp tục học: ') + 'Bài ' + esc(currentLesson.number) + ' — ' + esc(currentLesson.title) + '</span>' +
+        '  <i data-lucide="arrow-right" aria-hidden="true" class="w-5 h-5 shrink-0"></i>' +
+        '</button>'
+      : '<p class="text-sm font-bold text-emerald-800 dark:text-emerald-300">Xuất sắc! Bạn đã hoàn thành đủ ' + total + ' bài học — chuyển sang "Thử tay nghề (Quiz)" để tự kiểm tra nhé!</p>';
+
     return (
-      '<section aria-label="Tổng tiến độ học tập" class="rounded-2xl border border-slate-200/80 dark:border-cyan-500/20 bg-white dark:bg-[#111C33]/90 dark:backdrop-blur-md p-4 sm:p-5 shadow-sm space-y-3">' +
+      '<section aria-label="Tổng tiến độ học tập" class="rounded-2xl border border-slate-200/80 dark:border-cyan-500/20 bg-white dark:bg-[#111C33]/90 dark:backdrop-blur-md p-4 shadow-sm space-y-3">' +
       '  <div class="flex items-center justify-between gap-2">' +
       '    <div class="flex items-center gap-2.5">' +
       '      <span class="w-10 h-10 rounded-xl bg-cyan-100 dark:bg-cyan-500/15 text-sky-700 dark:text-cyan-400 flex items-center justify-center shrink-0">' +
@@ -324,20 +333,18 @@
       '      </span>' +
       '      <div>' +
       '        <p class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Lộ trình thợ mới • 3 Cấp độ</p>' +
-      '        <p class="text-base font-extrabold text-slate-900 dark:text-white">Tổng hoàn thành: ' + doneCount + ' / ' + total + ' bài</p>' +
+      '        <p class="text-base font-extrabold text-slate-900 dark:text-white">Hoàn thành: ' + doneCount + ' / ' + total + ' bài</p>' +
       '      </div>' +
       '    </div>' +
       '    <span class="text-xl font-extrabold font-mono ' +
       (pct === 100 ? 'text-emerald-700 dark:text-emerald-400' : 'text-sky-700 dark:text-cyan-400') +
       '">' + pct + '%</span>' +
       '  </div>' +
-      '  <div class="w-full h-3.5 rounded-full bg-slate-200 dark:bg-[#0B1120] border border-slate-300/60 dark:border-cyan-500/20 overflow-hidden" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="Tổng phần trăm bài học đã hoàn thành">' +
+      '  <div class="w-full h-3 rounded-full bg-slate-200 dark:bg-[#0B1120] border border-slate-300/60 dark:border-cyan-500/20 overflow-hidden" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="Tổng phần trăm bài học đã hoàn thành">' +
       '    <div class="h-full rounded-full transition-all duration-500 bg-gradient-to-r from-cyan-500 to-emerald-400" style="width: ' + pct + '%"></div>' +
       '  </div>' +
-      '  <div class="grid grid-cols-3 gap-2.5">' + miniChips + '</div>' +
-      (pct === 100
-        ? '<p class="text-sm font-semibold text-emerald-800 dark:text-emerald-300">Xuất sắc! Bạn đã chinh phục trọn bộ ' + total + ' bài học — hãy qua "Thử tay nghề (Quiz)" để kiểm tra nhé!</p>'
-        : '<p class="text-sm text-slate-700 dark:text-slate-300">Mỗi bài đều có <strong>sơ đồ SVG vẽ từ số liệu thật</strong> &amp; khung đối chiếu <strong>ảnh thực tế tại xưởng</strong>. Bấm vào bài <strong>Đang học</strong> để bắt đầu!</p>') +
+      resumeCta +
+      '  <div class="grid grid-cols-3 gap-2">' + miniChips + '</div>' +
       '</section>'
     );
   }
@@ -345,11 +352,12 @@
   function renderRoadmapByLevels(lessons) {
     var groups = getLevelsWithLessons(lessons);
 
-    // Find the first uncompleted lesson across the whole 10-lesson path
+    var currentLessonObj = null;
     var currentLessonId = null;
     for (var i = 0; i < lessons.length; i++) {
       if (!isCompleted(lessons[i].id)) {
         currentLessonId = lessons[i].id;
+        currentLessonObj = lessons[i];
         break;
       }
     }
@@ -441,7 +449,7 @@
           .join('');
 
         return (
-          '<section aria-labelledby="level-heading-' + esc(lvl.id) + '" class="rounded-2xl border border-slate-200/80 dark:border-cyan-500/20 bg-white/95 dark:bg-[#111C33]/90 dark:backdrop-blur-md p-4 sm:p-5 space-y-4 shadow-sm">' +
+          '<section id="level-section-' + esc(lvl.id) + '" aria-labelledby="level-heading-' + esc(lvl.id) + '" class="rounded-2xl border border-slate-200/80 dark:border-cyan-500/20 bg-white/95 dark:bg-[#111C33]/90 dark:backdrop-blur-md p-4 sm:p-5 space-y-4 shadow-sm scroll-mt-20">' +
           '  <div class="space-y-2">' +
           '    <div class="flex items-start justify-between gap-2">' +
           '      <div class="flex items-start gap-2.5">' +
@@ -468,7 +476,7 @@
     return (
       '<div class="space-y-4">' +
       renderGlossaryTriggerButton() +
-      renderOverallProgressCard(lessons, groups) +
+      renderOverallProgressCard(lessons, groups, currentLessonObj) +
       levelsHtml +
       '</div>'
     );
@@ -699,7 +707,26 @@
         }
       });
 
+      window.addEventListener('app:quick-jump', function (e) {
+        var detail = (e && e.detail) || {};
+        if (detail.kind === 'lesson' && detail.id) {
+          state.activeLessonId = detail.id;
+          renderContent();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+
       containerRef.addEventListener('click', function (e) {
+        var jumpLvl = e.target.closest('[data-action="jump-to-level"]');
+        if (jumpLvl) {
+          var levelId = jumpLvl.getAttribute('data-level-id');
+          var sec = levelId && containerRef.querySelector('#level-section-' + levelId);
+          if (sec && typeof sec.scrollIntoView === 'function') {
+            sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          return;
+        }
+
         var openBtn = e.target.closest('[data-action="open-lesson"]');
         if (openBtn) {
           state.activeLessonId = openBtn.getAttribute('data-lesson-id');
