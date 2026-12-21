@@ -58,11 +58,12 @@
             question: 'Chuyển VOM về DC 20V đo từng bình lẻ: có thấy dây cầu nối bị đứt/cháy, hoặc có bình nào tụt dưới 10.5V (hoặc Pin Lithium đang ngắt BMS)?',
             hint: 'Chỉ cần 1 mối nối giữa 2 bình bị tuột hoặc cháy đứt là cả bộ mất điện hoàn toàn (0V). Với Pin Lithium, thử cắm sạc chính hãng 3–5 phút xem mạch BMS có mở lại không.',
             vomRange: 'V⎓ DC 20V',
-            normalSpec: 'Mỗi bình đạt 12.4V – 13.4V, cầu nối chắc chắn',
+            normalSpec: 'Mỗi bình đều áp (nghỉ vài giờ ~12.7–13.1V | vừa sạc xong ~13.3–13.8V), cầu nối chắc chắn',
             faultSpec: 'Đứt dây nối, cọc chảy chì, hoặc có bình < 10.5V / 0V',
             confidence: 'unverified',
-            appliesTo: 'Xe điện 48V / 60V / 72V (tùy đời xe)',
-            source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
+            appliesTo: 'Xe điện 48V / 60V / 72V (ắc quy chì / Graphene, tùy đời xe)',
+            source: 'Kiến thức chung - cần đo xác minh (TODO_XAC_MINH.md)',
+            referenceNote: 'Tách rõ 2 trạng thái: vừa sạc xong (áp bề mặt cao hơn) vs nghỉ sau vài giờ (áp ổn định)',
             yes: 'a_end_battery_or_bridge',
             no: 'a_end_battery_deep_discharge'
           },
@@ -150,7 +151,7 @@
             actions: [
               'Kiểm tra kỹ toàn bộ dây nối giữa các bình và giắc cắm tổng (thay dây nối bị cháy/ô-xy hóa, bấm cốt chặt).',
               'Với ắc quy chì: đo tải từng bình 12V để lọc bình chết/tụt áp, tư vấn khách thay đồng bộ nếu bình đã quá cũ.',
-              'Với Pin Lithium/LFP: cắm sạc chính hãng để đánh thức BMS; nếu không vào điện, chuyển kiểm tra mạch BMS — tuyệt đối không chập cực thử tia lửa!'
+              'Với Pin Lithium/LFP: cắm sạc chính hãng để đánh thức BMS; riêng xe VinFast còn bảo hành hoặc pin LFP có CAN-bus thì KHÔNG can thiệp BMS/CAN, chuyển trạm hãng! Tuyệt đối không chập cực thử tia lửa!'
             ],
             safetyNote: 'Khi siết cọc bình, bọc băng keo thân cờ-lê để tránh chạm khung sắt gây tia lửa nổ bình.'
           },
@@ -173,7 +174,7 @@
             summary: 'Điện từ bình đã vào tới CB/cầu chì nhưng không đi qua được sang phía xe.',
             actions: [
               'TẮT CB và rút giắc bình. Chuyển VOM sang thang Thông mạch (còi bíp) đo 2 dây nguồn đi vào IC xem có bị chập thẳng nhau không.',
-              'Nếu không bị chập phía IC -> Thay CB tổng mới đúng dòng (thường 32A–63A DC) hoặc cầu chì đúng định mức.',
+              'Nếu không bị chập phía IC -> Thay CB tổng loại DC mới đúng định mức theo công suất xe (xem Bài 14, KHÔNG dùng CB dân dụng AC) hoặc cầu chì đúng định mức.',
               'Nếu đo phía IC thấy kêu bíp liên tục (chập 0Ω) -> IC đã chết MOSFET, phải xử lý IC trước khi thay cầu chì/CB mới.'
             ],
             safetyNote: 'Cấm thay cầu chì xong bật nguồn ngay mà chưa đo chập phía IC, vì sẽ làm nổ cầu chì tiếp hoặc cháy dây.'
@@ -342,15 +343,15 @@
             type: 'question',
             stepLabel: 'Bước 6 • Đo thông mạch 3 dây pha',
             title: 'Tắt khóa, rút 3 dây pha đo cuộn dây động cơ',
-            question: 'Tắt CB/khóa điện, rút 3 dây pha to (Vàng, Xanh lá, Xanh dương) khỏi IC. Chuyển VOM về thang 200Ω / Thông mạch đo từng cặp dây pha phía động cơ: cả 3 cặp có thông đều nhau và KHÔNG chạm ra vỏ/trục bánh không?',
-            hint: 'Nhớ tắt hoàn toàn CB và rút rời khỏi IC rồi mới chuyển VOM sang thang Ohm/Thông mạch!',
+            question: 'Tắt CB/khóa điện, rút 3 dây pha to (Vàng, Xanh lá, Xanh dương) khỏi IC. Chập 2 đầu que VOM để lấy giá trị bù que đo rồi đo từng cặp dây pha phía động cơ: 3 cặp có thông đều, gần bằng nhau (chênh rất ít) và không chạm trực tiếp ra trục sắt không?',
+            hint: 'Nhớ tắt CB và rút rời khỏi IC trước khi đo thang Ω! Điện trở cuộn pha rất nhỏ (giá trị tuyệt đối tùy động cơ) và que đo cũng có điện trở nên phải chập 2 que lấy giá trị bù. Lưu ý: thang thông mạch (bíp) không bắt được rò điện trở cao (nước vào cuộn dây) — muốn đo rò ẩm cần thang MΩ hoặc đồng hồ đo cách điện (Megohmmeter, cần dụng cụ riêng).',
             vomRange: 'Ω 200Ω / Thông mạch',
-            normalSpec: 'Cả 3 cặp pha thông đều (~0.3–1.5Ω), không chạm trục/vỏ',
-            faultSpec: 'Đứt 1 cặp (OL) hoặc chạm thông ra trục sắt động cơ',
-            confidence: 'unverified',
-            appliesTo: 'Xe điện 48V / 60V / 72V (tùy đời xe)',
-            source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
-            referenceNote: 'Tham khảo, tùy loại động cơ & sai số que đo VOM (~0.3–1.5Ω cần xác minh)',
+            normalSpec: '3 cặp pha thông đều và gần bằng nhau (chênh rất ít sau khi trừ điện trở que đo), không thông trực tiếp ra trục/vỏ',
+            faultSpec: 'Đứt 1 cặp (OL), 1 cặp lệch hẳn hoặc thông trực tiếp ra trục sắt động cơ',
+            confidence: 'typical',
+            appliesTo: 'Động cơ không chổi than (BLDC) 3 pha 48V / 60V / 72V (giá trị tuyệt đối tùy từng loại động cơ)',
+            source: 'Kiến thức chung - cần đo xác minh (TODO_XAC_MINH.md)',
+            referenceNote: 'Giá trị điện trở tuyệt đối tùy loại động cơ — luôn chập 2 que lấy giá trị bù; thang bíp không bắt được rò ẩm điện trở cao (cần thang MΩ / đồng hồ đo cách điện)',
             yes: 'b_end_ic_power_fault',
             no: 'b_end_motor_phase_fault'
           },
@@ -422,7 +423,7 @@
             actions: [
               'Kiểm tra đoạn dây động cơ ngay sát trục bánh sau xem có bị xoắn, trầy đứt 1 trong 5 dây nhỏ không.',
               'Nếu dây bên ngoài nguyên vẹn, tháo nắp động cơ kiểm tra nước vào / rỉ sét và thay vỉ hoặc mắt Hall (thường mã 41F / 3144).',
-              'Nếu dùng IC đa năng chạy không cần Hall tạm thời: xe vẫn chạy được nhưng đề-pa sẽ hơi rung nhẹ.'
+              'PHẠM VI ÁP DỤNG: CHỈ áp dụng riêng cho IC đa năng có chế độ chạy không cảm biến (sensorless) mới rút giắc Hall chạy tạm được (đề-pa hơi rung). Với IC zin theo xe, rút giắc Hall có thể không chạy, giật mạnh hoặc ăn dòng cao — hãy thay mắt Hall chuẩn!'
             ],
             safetyNote: 'Khi tháo bánh sau nhớ giữ đúng vị trí long-đền chống xoay để không xoắn đứt dây động cơ (xem Bài 10).'
           },
@@ -502,9 +503,9 @@
             stepLabel: 'Bước 2B • Tách kẹt cơ khí vs chập cuộn dây động cơ',
             title: 'Kiểm tra phanh cơ & đo chạm 3 dây pha phía động cơ',
             question: 'Thử nới lỏng phanh sau / tách má phanh đĩa và quan sát bó dây ở cổ trục bánh: khi tách phanh ra bánh có quay nhẹ và hết tiếng rít không?',
-            hint: 'Nếu phanh không bó mà quay vẫn khựng từng nấc -> Đo thang Ω 200Ω xem 3 dây pha có bị chảy vỏ dính chập nhau ngay cổ trục bánh không.',
+            hint: 'Nếu phanh không bó mà quay vẫn khựng từng nấc -> Đo thang Ω 200Ω xem 3 dây pha có chảy vỏ dính chập nhau ngay cổ trục bánh không. Lưu ý: thang thông mạch (bíp) chỉ bắt chạm vỏ trực tiếp, KHÔNG bắt được rò điện trở cao khi ẩm nước — nghi vào nước cần đo thang MΩ hoặc đồng hồ đo cách điện (cần dụng cụ riêng).',
             vomRange: 'Ω 200Ω + Kiểm tra má phanh',
-            normalSpec: 'Tách phanh ra bánh trơn, 3 dây pha không chạm vỏ/không chập vỏ',
+            normalSpec: 'Tách phanh ra bánh trơn, 3 dây pha không chập nhau và không chạm vỏ trực tiếp (rò ẩm cần kiểm tra bằng thang MΩ / đồng hồ đo cách điện)',
             faultSpec: 'Phanh không bó nhưng bánh vẫn khựng hoặc kêu lạo xạo bên trong mô-tơ',
             confidence: 'unverified',
             appliesTo: 'Xe điện 48V / 60V / 72V (tùy đời xe)',
@@ -517,15 +518,15 @@
             type: 'question',
             stepLabel: 'Bước 3 • Đo thông mạch 3 dây pha & kiểm tra mô-ve',
             title: 'Đo 3 cặp dây pha động cơ và soi hộp chia pha (Đã tắt CB)',
-            question: 'Tắt CB, tháo 3 dây pha khỏi IC. Kiểm tra đầu cốt hộp chia có bị chảy đen không, rồi đo thang 200Ω 3 cặp pha (Vàng–Lá, Lá–Dương, Vàng–Dương): cả 3 cặp có thông đều (~0.3–1.5Ω) và không chạm vỏ không?',
-            hint: 'Chỉ cần lỏng 1 trong 3 ốc hộp chia pha (mô-ve) là động cơ mất 1 pha, vặn ga sẽ rung giật và kêu gừ rất to!',
+            question: 'Tắt CB, tháo 3 dây pha khỏi IC. Kiểm tra đầu cốt hộp chia có chảy đen không, chập 2 que VOM lấy giá trị bù rồi đo thang 200Ω 3 cặp pha (Vàng–Lá, Lá–Dương, Vàng–Dương): cả 3 cặp có thông đều, gần bằng nhau và không chạm vỏ trực tiếp không?',
+            hint: 'Chỉ cần lỏng 1 ốc hộp chia pha (mô-ve) là mất pha gây rung giật! Điện trở 3 pha rất nhỏ (giá trị tuyệt đối tùy động cơ) nên cần chập 2 que lấy giá trị bù trước khi đo. Lưu ý: thang bíp không bắt được rò ẩm điện trở cao — nghi nước vào cuộn dây cần thang MΩ hoặc đồng hồ đo cách điện (cần dụng cụ riêng).',
             vomRange: 'Ω 200Ω / Thông mạch',
-            normalSpec: 'Cả 3 cặp pha thông đều ~0.3–1.5Ω, đầu cốt sáng chắc',
-            faultSpec: '1 cặp báo OL (đứt pha), chạm vỏ, hoặc đầu cốt chảy đen',
-            confidence: 'unverified',
-            appliesTo: 'Xe điện 48V / 60V / 72V (tùy đời xe)',
-            source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
-            referenceNote: 'Tham khảo, tùy loại động cơ & sai số que đo VOM (~0.3–1.5Ω cần xác minh)',
+            normalSpec: '3 cặp pha thông đều và gần bằng nhau (chênh rất ít sau khi trừ điện trở que đo), không chạm vỏ trực tiếp, đầu cốt sáng chắc',
+            faultSpec: '1 cặp báo OL (đứt pha), 1 cặp lệch hẳn, chạm vỏ trực tiếp, hoặc đầu cốt chảy đen',
+            confidence: 'typical',
+            appliesTo: 'Động cơ không chổi than (BLDC) 3 pha 48V / 60V / 72V (giá trị tuyệt đối tùy từng loại động cơ)',
+            source: 'Kiến thức chung - cần đo xác minh (TODO_XAC_MINH.md)',
+            referenceNote: 'Giá trị điện trở tuyệt đối tùy loại động cơ — luôn chập 2 que lấy giá trị bù; thang bíp không bắt được rò ẩm điện trở cao (cần thang MΩ / đồng hồ đo cách điện)',
             yes: 'c4_hall_voltage',
             no: 'c_end_phase_open_or_move'
           },
@@ -637,7 +638,7 @@
             stepLabel: 'Bước 1 • Kiểm tra cục sạc ngoài xe',
             title: 'Cắm cục sạc vào ổ 220V và đo điện áp đầu ra (hoặc thử sạc sống)',
             question: 'Cắm cục sạc vào điện 220V: đèn nguồn trên sạc có sáng và đo đầu ra (DC 200V) có đạt đúng chuẩn (48V: 55–59V | 60V: 69–73.5V | 72V: 83–88V) không? (Nếu sạc thông minh tự ngắt không tải, thử cắm cục sạc dự phòng sống vào xe)',
-            hint: 'Cẩn thận khi chọc que vào giắc 3 chấu — tuyệt đối không để 2 đầu que chạm nhau gây chập nổ sạc!',
+            hint: 'Cẩn thận khi chọc que vào giắc 3 chấu — không để 2 đầu que chạm nhau! Lưu ý: quy ước màu đèn báo sạc (đỏ/xanh/nhấp nháy) khác nhau giữa các hãng sạc — KHÔNG kết luận chỉ từ màu đèn, luôn đo điện áp bằng VOM hoặc thử chéo sạc chuẩn.',
             vomRange: 'V⎓ DC 200V',
             normalSpec: '48V: 55–59V | 60V: 69–73.5V | 72V: 83–88V (đúng đời xe)',
             faultSpec: '0V, đèn tắt ngóm, hoặc áp vọt cao quá ngưỡng chuẩn',
@@ -672,11 +673,12 @@
             question: 'Mở cốp kiểm tra từng bình: có bình nào bị PHỒNG/NÓNG, chênh áp quá 1V so với các bình còn lại, hoặc khi dựng chống giữa kéo ga + rà nhẹ phanh bị tụt dưới 10.0V (hoặc tổng tụt dưới 42V/52V) không?',
             hint: 'Chỉ cần 1 bình chết/chập cell trong bộ là sạc không bao giờ đạt ngưỡng đầy (đỏ mãi làm phồng cả bộ) và chạy 1km là tụt hết vạch!',
             vomRange: 'V⎓ DC 20V (từng bình) & DC 200V (tổng)',
-            normalSpec: 'Các bình đều áp (~12.8–13.3V), kéo tải mỗi bình giữ ≥ 11.0V',
+            normalSpec: 'Các bình đều áp (nghỉ vài giờ ~12.7–13.1V | vừa sạc xong ~13.3–13.8V), kéo tải mỗi bình giữ ≥ 11.0V',
             faultSpec: 'Có bình phồng, lệch >1V hoặc kéo tải tụt thẳng < 10.0V',
             confidence: 'unverified',
-            appliesTo: 'Xe điện 48V / 60V / 72V (tùy đời xe)',
-            source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
+            appliesTo: 'Xe điện 48V / 60V / 72V (ắc quy chì / Graphene, tùy đời xe)',
+            source: 'Kiến thức chung - cần đo xác minh (TODO_XAC_MINH.md)',
+            referenceNote: 'Tách rõ áp vừa sạc xong vs nghỉ sau vài giờ; luôn so sánh các bình ở cùng một trạng thái',
             yes: 'd_end_battery_unbalanced',
             no: 'd4_hot_or_drag'
           },
@@ -686,7 +688,7 @@
             stepLabel: 'Bước 4 • Kiểm tra sạc quá áp & bó phanh cơ',
             title: 'Kiểm tra bánh quay tự do & mạch tự ngắt cục sạc',
             question: 'Bình vẫn cân áp và chịu tải tốt. Quay tay cả 2 bánh xe trước/sau: có bị bó phanh nặng làm xe tốn điện gấp đôi không?',
-            hint: 'Nếu 2 bánh quay nhẹ mà sạc cắm qua đêm vẫn nóng không chuyển xanh thì mạch tự ngắt trên cục sạc cũ đã bị trôi sai ngưỡng.',
+            hint: 'Nếu 2 bánh quay nhẹ mà sạc cắm qua đêm vẫn nóng ran và điện áp không hạ về ngưỡng duy trì -> mạch tự ngắt trên cục sạc cũ có thể bị trôi sai ngưỡng (KHÔNG kết luận chỉ từ màu đèn xanh/đỏ vì quy ước màu khác nhau giữa các hãng sạc).',
             vomRange: 'Quay tay 2 bánh + Theo dõi sạc',
             normalSpec: 'Cả 2 bánh quay nhẹ tênh, không rít phanh',
             faultSpec: 'Bánh trước hoặc bánh sau bị kẹt phanh đĩa/bố thắng rít nặng',
@@ -717,7 +719,7 @@
             actions: [
               'Mở nhựa soi mặt sau cổng sạc trên xe: rất hay tuột mối hàn, lỏng chốt đồng hoặc cháy đen chân sạc.',
               'Kiểm tra cầu chì nhánh sạc (thường nằm dọc dây Đỏ từ ổ sạc về cực dương bình) và đảm bảo CB tổng đang bật ON.',
-              'Nếu là Pin Lithium/LFP: đo trực tiếp giắc pin; nếu BMS đang khóa bảo vệ quá xả, cần kích sạc đúng chuẩn hoặc báo thợ chính kiểm tra BMS.'
+              'Nếu là Pin Lithium/LFP: đo trực tiếp giắc pin; riêng xe VinFast còn bảo hành hoặc pin LFP có CAN-bus thì KHÔNG can thiệp BMS/CAN, chuyển trạm hãng! Với pin ngoài bảo hành, nếu BMS khóa quá xả cần kích sạc đúng chuẩn hoặc giao thợ chuyên pin.'
             ],
             safetyNote: 'Tắt CB và rút bình trước khi hàn lại chân cổng sạc 3 chấu.'
           },
@@ -748,11 +750,11 @@
           d_end_charger_no_cutoff: {
             type: 'result',
             severity: 'medium',
-            diagnosis: 'Hỏng mạch tự ngắt (chuyển xanh) của cục sạc hoặc kẹt quạt tản nhiệt',
+            diagnosis: 'Hỏng mạch tự ngắt của cục sạc hoặc kẹt quạt tản nhiệt',
             summary: 'Bình vẫn tốt nhưng cục sạc bị lỗi mạch báo đầy / kẹt quạt làm nóng ran suốt đêm.',
             actions: [
               'Kiểm tra quạt tản nhiệt sau đít cục sạc có bị bụi tóc quấn kẹt cứng không.',
-              'Đo dòng/áp sạc ở cuối chu kỳ đầy: nếu áp vượt quá ngưỡng chuẩn (vd 48V > 60V) thì thay ngay cục sạc mới để bảo vệ tuổi thọ bình.'
+              'Đo dòng/áp sạc ở cuối chu kỳ (không kết luận chỉ từ màu đèn xanh/đỏ vì quy ước màu khác nhau theo hãng sạc): nếu áp vượt ngưỡng chuẩn hoặc bình nóng rát thì thay ngay cục sạc mới để bảo vệ bình.'
             ],
             safetyNote: 'Cục sạc hỏng tự ngắt để sạc qua đêm rất dễ làm phồng cháy cả bộ bình mới.'
           }
@@ -976,7 +978,7 @@
             actions: [
               'Dùng VOM thang DC 20V đo tải từng bình 12V lẻ để chỉ rõ những bình tụt dưới 10V.',
               'Tư vấn khách thay bình đồng bộ (và kiểm tra luôn điện áp bộ sạc cũ).',
-              'Với Pin Lithium/LFP: lệch áp giữa các chuỗi cell làm BMS ngắt sớm -> Chuyển cân bằng cell hoặc kiểm tra BMS.'
+              'Với Pin Lithium/LFP: lệch áp giữa các chuỗi cell làm BMS ngắt sớm -> Riêng xe VinFast còn bảo hành hoặc pin LFP có CAN-bus thì KHÔNG can thiệp BMS/CAN, chuyển trạm hãng; pin phổ thông chuyển cân bằng cell/kiểm tra BMS.'
             ],
             safetyNote: 'Không chạm chập cực Pin Lithium và không kích sạc sai chủng loại.'
           },
@@ -987,7 +989,7 @@
             summary: 'Điểm tiếp xúc kém sinh nhiệt lớn làm sập nguồn hoặc nhảy CB sau khi chạy 1 đoạn.',
             actions: [
               'Thay giắc nguồn bị nóng chảy bằng đầu cốt đồng bấm chặt hoặc giắc Anderson chịu dòng cao.',
-              'Siết chặt toàn bộ ốc cầu nối bình và thay CB tổng mới đúng dòng (32A–63A DC) nếu CB cũ tự nhảy khi tải nhẹ.',
+              'Siết chặt toàn bộ ốc cầu nối bình và thay CB tổng loại DC mới đúng định mức theo công suất xe (xem Bài 14, KHÔNG dùng CB dân dụng AC) nếu CB cũ tự nhảy khi tải nhẹ.',
               'Kiểm tra lắc thử chìa ổ khóa xem có gây tắt điện chập chờn không.'
             ],
             safetyNote: 'Xử lý triệt để điểm mô-ve nóng chảy để phòng ngừa cháy xe.'

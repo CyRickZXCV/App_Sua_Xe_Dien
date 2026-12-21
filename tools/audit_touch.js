@@ -133,8 +133,9 @@ const INSPECT_EXPR = `(() => {
       const hasTab = el.getAttribute('tabindex') === '0' && el.getAttribute('role') === 'button';
       const nestedInteractive = Boolean(el.closest('button, a[href], summary, label'));
       const container = el.closest('[data-tab-panel], dialog') || document;
-      const pairedChip = container.querySelector('button[data-glossary-term="' + termId + '"]');
-      const chipOk = pairedChip && pairedChip.getBoundingClientRect().height >= 47.5;
+      const pairedChips = Array.from(container.querySelectorAll('button[data-glossary-term="' + termId + '"]'))
+        .filter((b) => !b.closest('[hidden]') && getComputedStyle(b).display !== 'none');
+      const chipOk = pairedChips.some((b) => b.getBoundingClientRect().height >= 47.5);
       if (!hasTab || nestedInteractive || !chipOk) {
         markIssues.push({
           termId,

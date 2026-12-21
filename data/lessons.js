@@ -25,7 +25,7 @@
       id: 'level_3',
       code: 'Cấp 3',
       title: 'Cấp 3: Thực chiến xưởng',
-      subtitle: 'Đo tải chống bẫy bình chai, Pin Lithium, độ IC đa năng, xe ngập nước & tháo bánh an toàn.',
+      subtitle: 'Đo tải, Pin Lithium, độ IC đa năng, pha-Hall, động cơ chổi than, chọn dây/CB DC, kìm dòng & sơ cứu xưởng.',
       badgeColor: 'emerald',
       icon: 'wrench'
     }
@@ -114,12 +114,12 @@
           vomBox: {
             id: 'lvom_lesson_02_vom_2_hai_thang_do_quan_trong_nh',
             range: 'V⎓ DC 200V & DC 20V | Ω Thông mạch',
-            normal: 'Đo áp bộ 4 bình (DC 200V): ~48V–54V | Đo dây liền (Thông mạch): kêu BÍP & báo ~0.0Ω',
+            normal: 'Đo áp bộ 4 bình (DC 200V): vừa sạc xong ~54–55V | nghỉ vài giờ ~51–52.4V • Đo dây liền (Thông mạch): kêu BÍP & báo gần giá trị bù khi chập 2 que',
             fault: 'Màn hình hiện số 1 hoặc OL khi đo áp: chọn thang quá nhỏ (vd để 20V đo bình 48V) -> Chuyển ngay lên 200V!',
             confidence: 'unverified',
-            appliesTo: 'Xe đạp điện 48V / Xe máy điện phổ thông (tùy đời xe)',
-            source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
-            referenceNote: 'Tham khảo, tùy loại động cơ và sai số que đo VOM (~0.3–1.5Ω cần xác minh)'
+            appliesTo: 'Xe đạp điện 48V / Xe máy điện phổ thông (tùy loại bình và thời điểm đo)',
+            source: 'Kiến thức chung - cần đo xác minh (TODO_XAC_MINH.md)',
+            referenceNote: 'Tách rõ áp vừa sạc xong vs nghỉ sau vài giờ; luôn chập 2 que VOM để biết điện trở riêng của que đo khi đo thang Ω'
           }
         },
         {
@@ -154,10 +154,10 @@
         {
           heading: '1. Nguyên tắc đấu nối tiếp (+ nối -) bộ bình ắc quy',
           points: [
-            'Mỗi bình ắc quy xe điện có điện áp danh định 12V (sạc đầy thực tế khoảng 13.0V–13.4V).',
+            'Mỗi bình ắc quy chì 12V có điện áp đầy phụ thuộc thời điểm đo: lúc VỪA SẠC XONG áp bề mặt cao (~13.5V–13.8V), còn sau khi NGHỈ VÀI GIỜ áp ổn định thực tế khoảng ~12.7V–13.1V (tham khảo, tùy loại bình chì / Graphene).',
             'Để tăng điện áp, ta đấu nối tiếp các bình như nắm tay xếp hàng: Cực DƯƠNG (+) bình 1 nối sang cực ÂM (-) bình 2; DƯƠNG (+) bình 2 nối sang ÂM (-) bình 3... cho đến bình cuối cùng.',
-            'Cuối cùng luôn dư đúng 2 cực tự do ở 2 đầu: 1 cực DƯƠNG TỔNG (+ nối vào dây Đỏ qua CB tổng) và 1 cực ÂM TỔNG (- nối vào dây Đen tổng).',
-            '• 4 bình nối tiếp = 48V (cần 3 dây cầu nối, đầy ~53–54V).\n• 5 bình nối tiếp = 60V (cần 4 dây cầu nối, đầy ~66–67V).\n• 6 bình nối tiếp = 72V (cần 5 dây cầu nối, đầy ~79–81V).'
+            'Cuối cùng luôn dư đúng 2 cực tự do ở 2 đầu: 1 cực DƯƠNG TỔNG (+ nối vào dây Đỏ qua CB tổng loại DC) và 1 cực ÂM TỔNG (- nối vào dây Đen tổng).',
+            '• 4 bình nối tiếp = 48V (3 dây cầu nối | vừa sạc xong ~54–55V, nghỉ vài giờ ~51–52.4V).\n• 5 bình nối tiếp = 60V (4 dây cầu nối | vừa sạc xong ~67.5–69V, nghỉ vài giờ ~63.5–65.5V).\n• 6 bình nối tiếp = 72V (5 dây cầu nối | vừa sạc xong ~81–82.8V, nghỉ vài giờ ~76.2–78.6V).'
           ]
         },
         {
@@ -174,7 +174,8 @@
           points: [
             'Điện áp đầu ra của bộ sạc LUÔN cao hơn áp danh định bộ bình 15–20% để đẩy điện vào bình.',
             'Vặn VOM về DC 200V, cắm sạc vào ổ 220V và đo 2 chân (+) và (-) đầu giắc sạc (cẩn thận không để 2 đầu que chạm nhau!).',
-            'Lưu ý sạc thông minh đời mới (VinFast, YADEA đời cao): có rơ-le bảo vệ chống chập nên đo không tải sẽ ra 0V, chỉ mở điện khi cắm vào xe có áp bình ngược.'
+            'Lưu ý sạc thông minh đời mới (VinFast, YADEA đời cao — tùy đời): nhiều loại có rơ-le chống chập nên đo không tải ra 0V, chỉ mở điện khi cắm vào xe có áp bình ngược.',
+            'KHÔNG kết luận chỉ dựa vào màu đèn xanh/đỏ của cục sạc: quy ước màu đèn khác nhau giữa các hãng sạc. Muốn chắc chắn điện đang nạp vào bình, hãy đo điện áp tại cọc bình trước và khi cắm sạc (áp phải tăng lên rõ rệt) hoặc đo bằng kìm đo dòng DC.'
           ],
           vomBox: {
             id: 'lvom_lesson_03_battery_charger_3_cach_do_kiem_tra_bo_sac_ba',
@@ -276,18 +277,18 @@
           heading: '2. Phép đo 1: Kiểm tra 3 dây pha & loại trừ chập IC (TẮT ĐIỆN!)',
           points: [
             'Tắt CB tổng và tháo rời 3 dây pha to khỏi IC. Quay thử bánh sau bằng tay trước: nếu trước đó xe đẩy nặng khựng từng nấc mà rút 3 dây pha ra bánh bỗng quay nhẹ tênh → Chắc chắn chập MOSFET trong IC!',
-            'Chuyển VOM sang thang Ω 200Ω / Thông mạch đo 3 cặp dây pha phía động cơ (Vàng–Xanh lá, Xanh lá–Xanh dương, Vàng–Xanh dương): cả 3 cặp phải thông mạch đều nhau (~0.3Ω–1.5Ω).',
-            'Đo cách điện vỏ: Đặt 1 que vào từng dây pha, que kia chọc vào phần sắt sạch của trục bánh xe -> Phải hoàn toàn KHÔNG thông mạch (OL). Nếu kêu bíp là cuộn dây bị chạm vỏ!'
+            'Chuyển VOM sang thang Ω 200Ω: TRƯỚC KHI ĐO hãy chập 2 đầu que đo lại để biết điện trở riêng của dây que đo (giá trị bù). Sau đó đo 3 cặp dây pha phía động cơ (Vàng–Xanh lá, Xanh lá–Xanh dương, Vàng–Xanh dương): điện trở pha rất nhỏ (giá trị tuyệt đối tùy từng loại động cơ), yêu cầu quan trọng nhất là cả 3 cặp phải gần bằng nhau (chênh nhau rất ít)!',
+            'Đo chạm vỏ: Đặt 1 que vào từng dây pha, que kia chạm phần sắt sạch trên trục bánh xe -> Không được kêu bíp (phải OL). LƯU Ý QUAN TRỌNG: Thang thông mạch (bíp) chỉ phát hiện chạm vỏ trực tiếp, KHÔNG bắt được rò điện trở cao (như nước ngấm ẩm vào cuộn dây). Muốn kiểm tra rò cách điện ẩm cần chuyển sang thang MΩ (Mega-Ohm) trên VOM hoặc dùng đồng hồ đo cách điện chuyên dụng (Megohmmeter — cần dụng cụ riêng).'
           ],
           vomBox: {
             id: 'lvom_lesson_05_hall_phase_2_phep_do_1_kiem_tra_3_day_p',
-            range: 'Ω 200Ω / Thông mạch (ĐÃ TẮT CB)',
-            normal: '3 cặp pha thông đều (~0.3–1.5Ω) | Đo ra trục sắt = OL (không chạm vỏ)',
-            fault: '1 cặp báo OL (đứt dây pha) hoặc thông ra trục sắt (cháy/rò cuộn dây)',
-            confidence: 'unverified',
-            appliesTo: 'Xe đạp điện 48V / Xe máy điện phổ thông (tùy đời xe)',
-            source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
-            referenceNote: 'Tham khảo, tùy loại động cơ và sai số que đo VOM (~0.3–1.5Ω cần xác minh)'
+            range: 'Ω 200Ω / Thông mạch & MΩ (ĐÃ TẮT CB)',
+            normal: '3 cặp pha thông đều, gần bằng nhau (chênh rất ít sau khi trừ giá trị bù que đo) | Không thông trực tiếp ra trục sắt (OL)',
+            fault: '1 cặp báo OL (đứt dây pha), 1 cặp lệch hẳn, hoặc thông ra trục sắt (chạm vỏ trực tiếp — rò ẩm cần đo thêm thang MΩ / đồng hồ đo cách điện)',
+            confidence: 'typical',
+            appliesTo: 'Động cơ không chổi than (BLDC) 3 pha (giá trị điện trở tuyệt đối tùy từng loại động cơ)',
+            source: 'Kiến thức chung - cần đo xác minh (TODO_XAC_MINH.md)',
+            referenceNote: 'Giá trị tuyệt đối tùy động cơ — luôn chập 2 que lấy giá trị bù trước khi đọc; thang bíp không bắt được rò điện trở cao (cần thang MΩ / Megohmmeter)'
           }
         },
         {
@@ -419,10 +420,10 @@
           points: [
             'TUYỆT ĐỐI KHÔNG CHẠM CHẬP: Pin Lithium/LFP có dòng xả tức thời hàng trăm Ampe. Chạm nhầm 2 cực phát tia lửa dữ dội, gây bỏng nặng và dễ kích hoạt thoát nhiệt (thermal runaway).',
             'KHÔNG DÙNG SẠC ẮC QUY CHÌ SẠC CHO PIN LITHIUM: Sai điện áp ngắt và sai thuật toán sạc sẽ làm hỏng BMS, phồng cell và gây cháy nổ.',
-            'HIỂU MẠCH BMS NGẮT BẢO VỆ: Bên trong khối pin có mạch BMS quản lý. Khi pin cạn sâu, lệch cell hoặc chập tải, BMS tự khóa ngõ ra (đo ngoài giắc ra 0V hoặc áp ảo rất thấp) -> Không vội kết luận chết pin, cần cắm sạc zin đánh thức BMS hoặc báo thợ chính kiểm tra.',
+            'HIỂU MẠCH BMS NGẮT BẢO VỆ: Bên trong khối pin có mạch BMS quản lý. Khi pin cạn sâu, lệch cell hoặc chập tải, BMS tự khóa ngõ ra (đo ngoài giắc ra 0V hoặc áp ảo rất thấp) -> Không vội kết luận chết pin. Riêng xe VinFast còn bảo hành hoặc dùng Pin LFP có CAN-bus: KHÔNG can thiệp BMS/CAN, chuyển trạm hãng!',
             'Giữ pin xa tia lửa máy hàn/máy mài, không tự ý chọc mở vỏ pin, và nếu thấy pin phồng, rít xì, nóng bất thường hay bốc khói phải rút sạc (nếu an toàn) rồi sơ tán ra xa ngay.'
           ],
-          dangerBox: 'AN TOÀN KHI PIN LITHIUM BỐC KHÓI / CHÁY: Nếu pin đã ngắt khỏi điện lưới 220V và còn ở giai đoạn đầu, dùng NHIỀU NƯỚC phun liên tục từ xa để hạ nhiệt khối pin (ngăn cháy lan sang các cell kế cận). TUYỆT ĐỐI đứng xa, KHÔNG đứng xuôi chiều gió hít khói độc từ pin; nếu có khói dày, tiếng nổ hoặc cháy lan, sơ tán ngay và GỌI CỨU HỎA 114 (cảnh giác pin có thể bùng cháy lại sau khi dập). Nguồn: NFPA (National Fire Protection Association) & U.S. Fire Administration / FDNY.'
+          dangerBox: 'AN TOÀN KHI PIN LITHIUM BỐC KHÓI / CHÁY: Người chưa qua huấn luyện: ưu tiên sơ tán, gọi 114, không lại gần đám cháy. TUYỆT ĐỐI không đứng xuôi chiều gió hít khói độc và không dùng bình chữa cháy cầm tay thông thường để ép dập sát pin vì pin Lithium có thể phát nổ hoặc bùng cháy lại. Lực lượng chuyên trách xử lý cháy pin Lithium bằng lượng NHIỀU NƯỚC phun liên tục từ khoảng cách an toàn để hạ nhiệt ngăn cháy lan (khi đã ngắt điện lưới 220V) và theo dõi nguy cơ tái cháy. Nguồn kiểm tra ngày 21/12/2026: NFPA (nfpa.org/education-and-research/energy-transition/lithium-Ion-batteries), USFA/FEMA (usfa.fema.gov/prevention/home-fires/prevent-fires/batteries/) & FDNY Smart (fdnysmart.org/be-fdnysmart-when-using-any-devices-powered-by-lithium-ion-batteries/).'
         }
       ],
       keyTakeaway: 'Muốn biết bình còn ngon hay đã chai, BẮT BUỘC đo lúc CÓ TẢI. Gặp Pin Lithium/LFP: Không chạm chập — Không cắm nhầm sạc chì — Tôn trọng mạch BMS!'
@@ -510,7 +511,7 @@
             'Bước 1 (TẮT NGUỒN NGAY): Lập tức tắt chìa khóa, gạt OFF CB tổng và rút giắc nguồn bình/pin ra khỏi xe. TUYỆT ĐỐI không bật khóa hay cố vặn ga thử khi xe còn ướt (rất dễ chập nổ IC và mạch BMS!).',
             'Bước 2 (Xì khô & vệ sinh giắc): Tháo yên/sàn, rút hết giắc IC, giắc 5 dây Hall, giắc tay ga, giắc phanh; dùng súng hơi xì thật khô nước đọng trong lỗ giắc và hộp nhựa.',
             'Bước 3 (Kiểm tra nước trong động cơ & hộc bình): Nếu xe ngập quá trục bánh sau, PHẢI mở nắp động cơ đổ nước ra, sấy khô cuộn dây đồng & vỉ mắt Hall, tra mỡ lại 2 vòng bi trục bánh (để qua đêm là rỉ cứng nam châm ngay!).',
-            'Bước 4 (Đo kiểm an toàn trước khi cấp điện lại): Dùng VOM đo không chạm vỏ động cơ, kiểm tra bình không bị ngấm nước chập cực, rồi mới cắm từng cụm và bật CB thử.'
+            'Bước 4 (Đo kiểm an toàn trước khi cấp điện lại): Dùng VOM đo không chạm vỏ trực tiếp ở động cơ (LƯU Ý: thang thông mạch bíp không bắt được rò ẩm điện trở cao trong cuộn dây ướt — muốn kiểm tra rò cách điện ẩm phải sấy thật khô rồi đo bằng thang MΩ hoặc đồng hồ đo cách điện chuyên dụng nếu có dụng cụ), kiểm tra bình không bị ngấm nước chập cực, rồi mới cắm từng cụm và bật CB thử.'
           ],
           dangerBox: 'Xe ngập nước mà vẫn bật khóa vặn ga hoặc đem đi cắm sạc ngay là nguyên nhân số 1 gây nổ IC, hỏng vỉ Hall và cháy bộ sạc!'
         },
@@ -553,16 +554,345 @@
           dangerBox: 'Lắp thiếu hoặc lệch long-đền chống xoay: ngay phát vặn ga đầu tiên trục động cơ sẽ tự xoay ngược, xoắn đứt nát toàn bộ 8 sợi dây ngay sát cổ trục!'
         },
         {
-          heading: '2. Đọc nhanh 4 biểu tượng lỗi hay gặp trên đồng hồ YADEA / VinFast',
+          heading: '2. Đọc nhanh 4 biểu tượng lỗi hay gặp trên đồng hồ YADEA / VinFast (Tham khảo tùy đời xe)',
           points: [
-            'Biểu tượng chữ P (Parking): Xe đang ở chế độ khóa ga an toàn — KHÔNG phải hỏng xe! Hãy gạt hết chân chống cạnh lên và bấm nút P (hoặc bóp thả phanh 1 lần) cho hiện READY.',
+            'Biểu tượng chữ P (Parking): Xe đang ở chế độ khóa ga an toàn — KHÔNG phải hỏng xe! Cách thoát nút P thay đổi tùy đời xe YADEA / VinFast (thường là gạt hết chân chống cạnh rồi bấm nút P hoặc bóp thả phanh 1 lần cho hiện READY — mang tính tham khảo theo đời xe).',
             'Biểu tượng Hình tay ga: Lỗi cảm biến tay ga (áp thả ga bị lệch >1.2V, đứt dây Đen/Đỏ tay ga, hoặc khách đang giữ ga sẵn lúc bật khóa).',
             'Biểu tượng Chữ M / Hình động cơ: Lỗi cảm biến mắt Hall trong động cơ hoặc nước bắn vào làm ẩm giắc 5 chân Hall dưới gầm xe -> Xì khô giắc trước khi báo thay Hall!',
-            'Biểu tượng Hình cờ lê / IC / ECU: Lỗi IC điều tốc, mất tín hiệu dây giao tiếp đồng hồ (SIF/CAN), hoặc điện áp bình/pin tụt quá yếu.'
+            'Biểu tượng Hình cờ lê / IC / ECU: Lỗi IC điều tốc, mất tín hiệu dây giao tiếp đồng hồ (SIF/CAN), hoặc điện áp bình/pin tụt quá yếu. Riêng xe VinFast còn bảo hành hoặc dùng Pin LFP có CAN-bus: KHÔNG can thiệp BMS/CAN, chuyển trạm hãng!'
           ]
         }
       ],
-      keyTakeaway: 'Tháo bánh nhớ rút dây trước & lắp chuẩn long-đền chống xoay. Gặp xe báo lỗi trên đồng hồ: đọc đúng biểu tượng P / Tay ga / M / Cờ lê rồi mới khoanh vùng đo VOM!'
+      keyTakeaway: 'Tháo bánh nhớ rút dây trước & lắp chuẩn long-đền chống xoay. Ký hiệu đồng hồ & cách thoát nút P thay đổi tùy đời xe — riêng VinFast còn bảo hành / pin LFP có CAN-bus phải chuyển trạm hãng!'
+    },
+
+    // =========================================================================
+    // CẤP 3 MỞ RỘNG: 7 CHỦ ĐỀ THỰC CHIẾN CHUYÊN SÂU (Bài 11 - Bài 17)
+    // =========================================================================
+    {
+      id: 'lesson_11_phase_hall_order',
+      number: 11,
+      levelId: 'level_3',
+      level: 'Cấp 3: Thực chiến xưởng',
+      title: 'Tổ hợp dây Pha – Hall & Thứ tự dây khi thay IC hoặc động cơ',
+      duration: '5 phút đọc',
+      summary: 'Hiểu tại sao nối sai thứ tự 3 dây pha hoặc 3 dây tín hiệu Hall làm động cơ rung giật, ăn dòng cao và nóng nhanh; nắm quy trình thử tổ hợp an toàn tại bàn.',
+      objectives: [
+        'Nhận biết dấu hiệu sai tổ hợp pha–Hall khi thay IC hoặc đổi động cơ khác hãng.',
+        'Biết khi nào dùng dây học lệnh (IC đa năng) và khi nào phải dò tổ hợp dây thủ công.',
+        'Biết cách thử từng tổ hợp an toàn tránh quá dòng cháy MOSFET.'
+      ],
+      sections: [
+        {
+          heading: '1. Tại sao sai thứ tự pha–Hall làm xe rung giật & nóng rất nhanh?',
+          dangerBox: 'BẮT BUỘC dựng vững chân chống giữa cho bánh sau hổng đất và TẮT CB tổng trước mỗi lần đổi dây pha hoặc dây Hall! KHÔNG giữ tay ga kéo dài khi bánh đang rung giật hoặc kêu lớn — dòng điện tăng vọt rất nhanh có thể làm nóng cháy MOSFET IC chỉ trong vài giây!',
+          points: [
+            'Động cơ BLDC có 3 dây pha to (6 cách sắp xếp màu) và 3 dây tín hiệu mắt Hall nhỏ (6 cách sắp xếp màu), tạo thành 36 tổ hợp ghép nối khác nhau.',
+            'Trong 36 tổ hợp đó, chỉ một vài tổ hợp đúng mới giúp bánh quay êm (chiều tiến hoặc chiều lùi); các tổ hợp sai còn lại làm IC đóng mở xung lệch nhịp so với nam châm rô-to.',
+            'Triệu chứng sai tổ hợp pha–Hall: vặn nhẹ ga bánh rung giật khựng tại chỗ, kêu rào/gừ lớn, quay ngược chiều, hoặc quay yếu nhưng ăn dòng không tải cao bất thường và vỏ IC/dây pha nóng lên rất nhanh.'
+          ]
+        },
+        {
+          heading: '2. Quy trình tìm đúng thứ tự pha–Hall an toàn tại xưởng',
+          points: [
+            'Bước 1 (Chụp ảnh & đánh dấu trước khi tháo): Luôn chụp ảnh giắc zin trước khi rút dây. Với IC zin + động cơ zin cùng hãng, đấu đúng màu Vàng–Vàng, Xanh lá–Xanh lá, Xanh dương–Xanh dương.',
+            'Bước 2 (Nếu thay IC đa năng có dây học lệnh): Nối cùng màu trước, dựng chống giữa và cắm 2 dây trắng học lệnh theo Bài 8 để IC tự học góc pha đúng chiều tiến rồi RÚT HẲN RA — không cần đổi dây thủ công.',
+            'Bước 3 (Nếu thay IC không có học lệnh / ghép động cơ khác hãng): Tắt CB trước mỗi lần hoán đổi 2 dây pha hoặc 2 dây tín hiệu Hall. Bật khóa chỉ NHÍCH RẤT NHẸ tay ga 1–2 giây để thử: nếu thấy khựng/rung/kêu lớn lập tức thả ga tắt khóa ngay!',
+            'Tổ hợp CHUẨN là tổ hợp bánh quay ĐÚNG chiều tiến, chạy êm nhất và khi đo bằng kìm đo dòng DC có dòng chạy không tải thấp nhất (chênh lệch rõ so với tổ hợp chạy được nhưng lệch pha).'
+          ],
+          vomBox: {
+            id: 'lvom_lesson_11_phase_hall_order_check',
+            range: 'Kìm dòng DC (A⎓) + Thử nhích ga trên chống giữa',
+            blackProbe: 'Tắt CB trước mỗi lần hoán đổi dây pha / dây Hall (không dùng que đo trực tiếp lên dây pha đang bật điện).',
+            redProbe: 'Kẹp kìm đo dòng DC vào 1 sợi dây nguồn tổng (Đỏ hoặc Đen) sau khi bấm ZERO để so sánh dòng không tải giữa các tổ hợp.',
+            diagramType: 'phase_3wire',
+            normal: 'Bánh quay đúng chiều tiến, chạy êm không gừ, dòng chạy không tải ở mức thấp và ổn định (so với tổ hợp sai)',
+            fault: 'Bánh rung giật, khựng tại chỗ, quay ngược chiều hoặc dòng không tải vọt cao làm nóng nhanh dây pha/IC',
+            confidence: 'typical',
+            appliesTo: 'Động cơ BLDC 3 pha 5 dây Hall khi thay IC không học lệnh hoặc ghép khác hãng',
+            source: 'Kiến thức chung - cần đo xác minh (TODO_XAC_MINH.md)',
+            referenceNote: 'Quy trình tương đối (so sánh độ êm & dòng không tải thấp nhất); trị số dòng không tải cụ thể khác nhau theo công suất động cơ — cần đo đối chiếu tại tiệm'
+          }
+        }
+      ],
+      keyTakeaway: 'Sai tổ hợp pha–Hall gây rung giật, ăn dòng cao và nóng cháy IC rất nhanh. Dùng IC đa năng thì ưu tiên dây học lệnh; dò thủ công phải tắt CB mỗi lần đổi dây, chỉ nhích ga 1–2 giây và chọn tổ hợp quay tiến êm + dòng không tải thấp nhất!'
+    },
+    {
+      id: 'lesson_12_brushed_motor',
+      number: 12,
+      levelId: 'level_3',
+      level: 'Cấp 3: Thực chiến xưởng',
+      title: 'Động cơ chổi than (xe đời cũ) & Phân biệt động cơ đùm có/không hộp số',
+      duration: '5 phút đọc',
+      summary: 'Cách nhận biết và kiểm tra chổi than, vành góp trên xe đạp điện đời cũ 2 dây, đồng thời phân biệt động cơ đùm có hộp số hành tinh vs truyền trực tiếp.',
+      objectives: [
+        'Phân biệt ngay động cơ chổi than (2 dây nguồn, không có Hall) với động cơ BLDC (3 pha + 5 Hall).',
+        'Biết quy trình kiểm tra độ mòn chổi than, lò xo ép và vệ sinh vành góp (cổ góp).',
+        'Phân biệt đặc điểm động cơ đùm có hộp số (Geared Hub) và không hộp số (Direct-drive).'
+      ],
+      sections: [
+        {
+          heading: '1. Kiểm tra chổi than & vành góp trên động cơ chổi than (xe đời cũ)',
+          dangerBox: 'BẮT BUỘC tắt CB tổng và rút rời hoàn toàn nguồn bình trước khi mở nắp động cơ hoặc đo thông mạch! Khi vệ sinh bụi than bên trong, đeo khẩu trang tránh hít bụi than và không xịt dung môi dễ cháy gần tia lửa điện.',
+          points: [
+            'Nhận diện nhanh: Động cơ chổi than (hay gặp trên xe đạp điện đời cũ, xe chạy nhông xích/cơ cấu truyền dây curoa cũ) chỉ có đúng 2 DÂY TO (Đỏ/Đen hoặc Đỏ/Xanh) cấp điện DC từ bo điều tốc 2 dây, hoàn toàn KHÔNG có bó 5 dây mắt Hall.',
+            'Dấu hiệu mòn chổi than: Xe chạy yếu hẳn, vặn ga chập chờn lúc chạy lúc không (đôi khi gõ nhẹ vào vỏ mô-tơ lại chạy tạm), phát tiếng rẹt rẹt hoặc có tia lửa bên trong.',
+            'Kiểm tra chổi than & lò xo: Mở nắp kiểm tra xem viên than còn đủ chiều dài không, lò xo ép có bị gãy/kẹt không và dây đồng bện nối than có đứt cháy không — nếu mòn ngắn sát giới hạn hoặc nứt vỡ thì thay đồng bộ cả cặp chổi than đúng kích cỡ.',
+            'Kiểm tra vành góp (cổ góp đồng): Quan sát các lam đồng xem có bị cháy đen, sứt mẻ hay bám đầy bụi than bít kín khe cách điện giữa các lam không. Lau sạch bụi than bằng khăn khô/cồn chuyên dụng, thông sạch khe giữa các lam đồng; nếu vành góp cháy rỗ sâu hoặc chập cuộn rô-to thì cần thay mô-tơ.'
+          ],
+          vomBox: {
+            id: 'lvom_lesson_12_brushed_motor_check',
+            range: 'Ω 200Ω / Thông mạch & MΩ (ĐÃ TẮT CB & THÁO RỜI IC)',
+            blackProbe: '1 trong 2 dây nguồn của động cơ chổi than (hoặc vỏ sắt động cơ khi đo chạm vỏ).',
+            redProbe: 'Dây còn lại của động cơ (xoay chậm trục mô-tơ xem trị số điện trở có liên tục hay bị ngắt quãng OL tại góc chết).',
+            diagramType: 'phase_3wire',
+            normal: '2 dây thông mạch ổn định (điện trở nhỏ tùy công suất động cơ), không bị ngắt OL khi xoay trục; không chạm vỏ trực tiếp',
+            fault: 'Báo OL (đứt mạch do mòn hết chổi than/kẹt lò xo/đứt cuộn) hoặc thông trực tiếp ra vỏ (chạm vỏ — rò ẩm cần đo thêm thang MΩ)',
+            confidence: 'unverified',
+            appliesTo: 'Động cơ chổi than DC 2 dây trên xe đạp điện đời cũ (giá trị điện trở tuyệt đối tùy công suất mô-tơ)',
+            source: 'Kiến thức chung - cần đo xác minh (TODO_XAC_MINH.md)',
+            referenceNote: 'Giá trị điện trở cuộn dây và giới hạn chiều dài chổi than thay đổi theo từng loại động cơ cũ; thang bíp không bắt được rò ẩm điện trở cao'
+          }
+        },
+        {
+          heading: '2. Phân biệt động cơ đùm CÓ hộp số vs KHÔNG hộp số',
+          points: [
+            'Động cơ đùm CÓ hộp số hành tinh (Geared Hub — thường gặp trên xe đạp điện nhỏ/xe trợ lực): Lõi mô-tơ quay nhanh qua bộ bánh răng nhựa/thép và khớp 1 chiều (ly hợp). Đặc điểm: gọn nhẹ, đề-pa bốc, dắt tới rất nhẹ (không có lực hãm từ), nhưng dắt lùi có thể nặng hơn; hay gặp bệnh mòn/vỡ bánh răng nhựa hoặc khô mỡ kêu rào rào.',
+            'Động cơ đùm KHÔNG hộp số truyền trực tiếp (Direct-drive Hub — phổ biến trên hầu hết xe máy điện 133S, Xmen, YADEA, VinFast): Vành nam châm gắn thẳng vào mâm bánh xe, không có bánh răng trung gian. Đặc điểm: vỏ to nặng hơn, ít chi tiết mòn cơ khí, chạy êm bền và hỗ trợ thu hồi điện năng (phanh tái sinh); khi chập MOSFET IC bánh sẽ khựng từng nấc cả 2 chiều tiến và lùi.'
+          ]
+        }
+      ],
+      keyTakeaway: 'Động cơ chổi than cũ chỉ có 2 dây, không có Hall — bệnh phổ biến nhất là mòn chổi than, kẹt lò xo và bẩn khe vành góp. Phân biệt đúng đùm có hộp số (bánh răng + khớp 1 chiều) vs đùm trực tiếp để kiểm tra đúng nguyên nhân tiếng kêu!'
+    },
+    {
+      id: 'lesson_13_legacy_12v_tap',
+      number: 13,
+      levelId: 'level_3',
+      level: 'Cấp 3: Thực chiến xưởng',
+      title: 'Xe đời cũ lấy 12V trực tiếp từ 1 bình (không có DC-DC) & Hệ quả lệch áp',
+      duration: '4 phút đọc',
+      summary: 'Nhận biết kiểu đấu câu 12V trực tiếp từ 1 bình ắc quy trên xe đời cũ (hoặc xe đấu tắt), hiểu tại sao kiểu này nhanh phá hỏng cả bộ bình và cách khắc phục chuẩn.',
+      objectives: [
+        'Nhận diện dây câu 12V trực tiếp từ 1 bình ắc quy trong hộc bình.',
+        'Hiểu rõ cơ chế gây lệch áp 1 bình dẫn tới chai sớm và làm phồng các bình còn lại khi sạc.',
+        'Biết cách chuyển đổi an toàn sang Bộ đổi nguồn hạ áp 12V (DC-DC).'
+      ],
+      sections: [
+        {
+          heading: '1. Nguyên lý & Hệ quả phá bình khi câu 12V từ duy nhất 1 bình lẻ',
+          dangerBox: 'BẮT BUỘC tắt CB tổng và tháo gọn cực bình khi kiểm tra dây trong hộc bình! TUYỆT ĐỐI không tự ý câu thêm đèn trợ sáng, còi công suất lớn hay cổng sạc USB lấy trực tiếp từ 2 cọc của 1 bình 12V trong bộ 4–5 bình nối tiếp!',
+          points: [
+            'Ở một số xe đạp điện đời rất cũ (hoặc xe bị đấu tắt khi hỏng cục đổi nguồn 12V), nguồn nuôi đèn pha, còi và xi nhan không đi qua cục Đổi nguồn DC-DC mà câu thẳng 2 dây từ cọc (+) và (−) của DUY NHẤT 1 bình 12V trong chuỗi 4 bình 48V.',
+            'Hệ quả 1 (Xả lệch & chai sớm 1 bình): Bình bị câu đèn/còi vừa phải gánh dòng kéo động cơ cùng 3 bình kia, vừa phải gánh riêng toàn bộ đèn/còi → luôn cạn điện nhanh hơn hẳn và nhanh chai nhất bộ.',
+            'Hệ quả 2 (Sạc lệch & phồng 3 bình còn lại): Khi cắm sạc 48V cả bộ, bình bị câu 12V nạp mãi chưa đầy nên tổng áp chưa chạm ngưỡng ngắt, khiến 3 bình khỏe còn lại bị ép sạc quá áp, nóng rực và phồng hỏng theo rất nhanh!'
+          ]
+        },
+        {
+          heading: '2. Cách kiểm tra phát hiện & khắc phục triệt để tại xưởng',
+          points: [
+            'Kiểm tra trực quan hộc bình: Nếu ngoài 2 dây tổng (Đỏ tổng ở bình đầu và Đen tổng ở bình cuối) thấy có thêm dây phụ nhỏ câu vào cọc giữa của 1 bình lẻ → xe đang câu 12V trực tiếp từ 1 bình.',
+            'Kiểm tra bằng VOM (DC 20V): Đo điện áp từng bình lẻ ở cùng trạng thái (đã nghỉ vài giờ) và khi kéo tải — bình bị câu 12V thường thấp áp hơn hẳn các bình còn lại.',
+            'Giải pháp chuẩn xưởng: Tháo bỏ dây câu trực tiếp ở bình lẻ, lắp 1 Bộ đổi nguồn hạ áp 12V (DC-DC) lấy điện đều từ nguồn tổng sau ổ khóa (48V/60V) rồi cấp ra nhánh đèn/còi, và sạc cân bằng lại từng bình (hoặc thay bộ bình nếu đã chai nặng).'
+          ],
+          vomBox: {
+            id: 'lvom_lesson_13_legacy_12v_tap_check',
+            range: 'V⎓ DC 20V (Đo so sánh từng bình lẻ)',
+            blackProbe: 'Cực ÂM (−) của từng bình 12V lẻ trong bộ (đo lần lượt cả 4–5 bình ở cùng trạng thái nghỉ vài giờ).',
+            redProbe: 'Cực DƯƠNG (+) của chính bình đó để so sánh độ lệch áp giữa bình bị câu 12V với các bình còn lại.',
+            diagramType: 'single_battery',
+            normal: 'Không có dây câu phụ ở cọc giữa; các bình cân áp đều nhau ở cùng trạng thái (chênh rất nhỏ) và đều chịu tải tốt',
+            fault: 'Có dây phụ câu tải 12V vào 1 bình lẻ và bình đó có điện áp nghỉ / áp khi tải tụt thấp hơn hẳn các bình còn lại',
+            confidence: 'typical',
+            appliesTo: 'Xe đạp điện đời cũ hoặc xe từng bị thợ đấu tắt 12V trực tiếp vào 1 bình',
+            source: 'Kiến thức chung - cần đo xác minh (TODO_XAC_MINH.md)',
+            referenceNote: 'Nguyên lý lệch áp mạch nối tiếp; mức lệch cụ thể phụ thuộc công suất tải 12V và thời gian sử dụng'
+          }
+        }
+      ],
+      keyTakeaway: 'Lấy 12V từ 1 bình lẻ sẽ làm 1 bình chết đói điện và 3 bình kia bị sạc quá áp phồng theo! Thấy dây phụ câu giữa hộc bình, hãy tư vấn khách lắp ngay cục Đổi nguồn DC-DC chuẩn để bảo vệ cả bộ bình.'
+    },
+    {
+      id: 'lesson_14_wire_gauge_dc_cb',
+      number: 14,
+      levelId: 'level_3',
+      level: 'Cấp 3: Thực chiến xưởng',
+      title: 'Chọn tiết diện dây, cầu chì & CB loại DC theo công suất xe',
+      duration: '5 phút đọc',
+      summary: 'Nguyên tắc chọn dây đồng chịu tải, cầu chì và đặc biệt là lý do BẮT BUỘC phải dùng CB loại DC (không dùng CB dân dụng AC) cho mạch điện xe điện.',
+      objectives: [
+        'Hiểu tại sao điện một chiều DC bắt buộc phải dùng CB loại DC, cấm thay bằng CB điện nhà AC.',
+        'Nắm nguyên tắc chọn tiết diện dây đồng và dòng định mức cầu chì/CB theo công suất động cơ.',
+        'Biết cách kiểm tra sụt áp & nhiệt độ mối nối dây tải lớn.'
+      ],
+      sections: [
+        {
+          heading: '1. Cảnh báo sống còn: BẮT BUỘC dùng CB loại DC (Cấm dùng CB dân dụng AC!)',
+          dangerBox: 'BẮT BUỘC DÙNG CB LOẠI DC (ký hiệu DC trên thân CB)! TUYỆT ĐỐI KHÔNG dùng CB điện dân dụng AC (220V xoay chiều nhà ở) lắp cho mạch bình 48V–72V vì điện một chiều DC không có điểm đi qua 0 nên kéo hồ quang điện rất dai — CB AC không dập tắt được hồ quang khi ngắn mạch, dễ dính chặt tiếp điểm hoặc bốc cháy nổ CB!',
+          points: [
+            'Kiểm tra nhãn trên thân CB trước khi lắp: phải ghi rõ định mức điện áp DC phù hợp (cao hơn áp sạc đầy của xe) và dòng cắt DC. Chú ý nhiều CB DC có phân cực (+) / (−) in trên vỏ — phải đấu đúng chiều cực tính để buồng dập hồ quang hoạt động đúng!',
+            'Nhiệm vụ của CB và cầu chì là BẢO VỆ DÂY DẪN không bị cháy khi ngắn mạch hoặc quá tải: dòng định mức của CB/cầu chì phải lớn hơn dòng làm việc bình thường của IC một khoảng dự phòng, nhưng PHẢI NHỎ HƠN dòng chịu tải tối đa của dây đồng.'
+          ]
+        },
+        {
+          heading: '2. Tham khảo tương đối chọn dây tải & CB theo nhóm công suất (Cần đo xác minh)',
+          points: [
+            'Nguyên tắc chung: Động cơ công suất (W) càng cao — hoặc cùng công suất nhưng điện áp bộ bình thấp hơn — thì dòng điện (A) chạy qua dây nguồn và 3 dây pha càng lớn, đòi hỏi tiết diện dây đồng lớn hơn, đầu cốt dày hơn và CB DC cỡ lớn hơn.',
+            '• Nhóm xe đạp điện công suất nhỏ (khoảng 250W–500W, hệ 48V): Dòng đỉnh thấp–trung bình → chọn dây đồng mềm chịu nhiệt có tiết diện tối thiểu bằng hoặc lớn hơn dây zin theo xe và CB DC định mức tương ứng tem dòng giới hạn trên IC (tham khảo, cần xác minh tại tiệm).',
+            '• Nhóm xe máy điện phổ thông (khoảng 800W–1200W, hệ 48V–60V): Dòng đỉnh lớn hơn rõ rệt khi đề-pa/leo dốc → bắt buộc dùng dây đồng mềm tải lớn tương đương/hơn dây zin, ép đầu cốt đồng chắc chắn và dùng CB DC khớp với giới hạn dòng của IC (chưa kiểm chứng bảng chuẩn — xem TODO_XAC_MINH.md).',
+            '• Nhóm xe công suất lớn (≥ 1500W, hệ 60V–72V): Dòng đỉnh rất cao → yêu cầu dây chịu nhiệt tiết diện lớn, giắc dòng cao/bắt ốc cốt vòng và CB DC chuyên dụng đúng thông số dòng đỉnh của IC & BMS (kiểm tra thực tế bằng tem IC và kìm dòng DC).',
+            'Mẹo thực chiến an toàn khi thay dây bị cháy: luôn so sánh lõi đồng thật (không nhìn lớp vỏ nhựa dày đánh lừa!) và chọn dây đồng mềm nhiều sợi có tiết diện BẰNG HOẶC LỚN HƠN lõi dây zin.'
+          ],
+          vomBox: {
+            id: 'lvom_lesson_14_wire_gauge_dc_cb_check',
+            range: 'V⎓ DC 200V (Đo sụt áp) + Kiểm tra nhiệt thực tế',
+            blackProbe: 'Dây ÂM tổng (−) bộ bình (hoặc 1 đầu dây/CB cần kiểm tra sụt áp).',
+            redProbe: 'So sánh điện áp đầu VÀO và đầu RA của CB tổng / đoạn dây nối mới trong lúc kéo ga tạo tải nhẹ trên chống giữa.',
+            diagramType: 'fuse_cb',
+            normal: 'Dây và CB mát tay khi chạy tải, chênh lệch điện áp trước–sau CB / mối nối rất nhỏ',
+            fault: 'Dây hoặc CB nóng nhanh bất thường, sụt áp lớn giữa 2 đầu (chọn dây quá nhỏ, mô-ve đầu cốt hoặc CB tiếp điểm kém)',
+            confidence: 'unverified',
+            appliesTo: 'Mạch nguồn chính & 3 dây pha xe điện 48V / 60V / 72V theo công suất (cần xác minh bảng chuẩn theo từng đời xe)',
+            source: 'Kiến thức chung - cần đo xác minh (TODO_XAC_MINH.md)',
+            referenceNote: 'Chưa có bảng tiết diện dây / dòng CB đo xác minh tại tiệm — luôn đối chiếu lõi đồng dây zin, tem dòng giới hạn IC và chọn đúng CB loại DC (xem TODO_XAC_MINH.md)'
+          }
+        }
+      ],
+      keyTakeaway: 'Luôn dùng CB loại DC (đúng cực tính nếu có) và chọn dây đồng mềm lõi to bằng hoặc lớn hơn dây zin theo công suất xe — tuyệt đối không dùng CB AC dân dụng hay nhìn vỏ nhựa dày mà nhầm lõi đồng nhỏ!'
+    },
+    {
+      id: 'lesson_15_ic_spark_precharge',
+      number: 15,
+      levelId: 'level_3',
+      level: 'Cấp 3: Thực chiến xưởng',
+      title: 'Tia lửa khi cắm nguồn IC & Cách xả tụ / nạp mồi chống tia lửa',
+      duration: '4 phút đọc',
+      summary: 'Giải thích hiện tượng nẹt tia lửa khi chạm dây nguồn IC, cách xả tụ an toàn trước khi đo Ohm và cách dùng điện trở nạp mồi / giắc chống tia lửa.',
+      objectives: [
+        'Phân biệt tia lửa nạp tụ bình thường với tia lửa ngắn mạch do chập MOSFET IC.',
+        'Thực hiện đúng quy trình xả tụ IC trước khi tháo lắp hoặc đo thang Ohm.',
+        'Biết cách nạp mồi (pre-charge) qua bóng đèn/điện trở và công dụng của giắc chống tia lửa.'
+      ],
+      sections: [
+        {
+          heading: '1. Vì sao cắm nguồn IC hay nổ "tạch" tia lửa & Cách phân biệt an toàn',
+          dangerBox: 'TUYỆT ĐỐI không cắm sống giắc nguồn IC khi tay ướt hoặc gần bình ắc quy đang sạc (có khí dễ cháy)! Tia lửa mạnh không chỉ làm cháy rỗ đầu giắc/ốc đồng mà còn dễ gây giật mình làm trượt dây chạm chập 2 cực bình!',
+          points: [
+            'Bên trong IC điều tốc có các tụ điện lọc nguồn dung lượng lớn nối thẳng với 2 dây nguồn chính (Đỏ to – Đen to). Khi tụ đang rỗng (0V), khoảnh khắc vừa chạm nguồn 48V–72V vào, tụ hút một xung dòng nạp tức thời rất lớn gây ra 1 tiếng "tạch" và tia lửa nhỏ.',
+            'Phân biệt sống còn: Tia lửa NHẸ 1 cái ngắn rồi hết hẳn (rút ra chạm lại ngay sau 1 giây không còn nổ nữa) thường là nạp tụ bình thường. Ngược lại, tia lửa NỔ DỮ DỘI kéo dài, dính chảy đầu dây hoặc làm nhảy CB ngay lập tức → IC đang bị CHẬP MOSFET bên trong (dừng lại, tắt CB và đo Diode/Ohm ngay!).'
+          ]
+        },
+        {
+          heading: '2. Quy trình xả tụ trước khi tháo & nạp mồi (Pre-charge) chống tia lửa khi lắp',
+          points: [
+            'Xả tụ trước khi tháo/đo Ohm: Gạt CB tổng về OFF và rút giắc nguồn bình. Bật chìa khóa điện ON vài giây (để đèn/mạch taplo rút bớt điện tích trong tụ) hoặc chờ tối thiểu 30 giây, sau đó đo lại bằng VOM thang DC 200V trên 2 dây nguồn IC xác nhận điện áp đã về gần 0V rồi mới tháo lắp hay đo thang Ω.',
+            'Cách nạp mồi (Pre-charge) êm khi cắm lại nguồn IC: Thay vì quẹt thẳng 2 đầu dây trần to vào nhau, hãy ưu tiên tắt CB tổng -> bắt chặt ốc 2 dây nguồn Đỏ/Đen trước -> sau đó mới gạt CB đóng điện. Hoặc dùng 1 điện trở công suất / bóng đèn sợi đốt chịu đúng điện áp xe nối tạm qua điểm hở 2–3 giây cho tụ trong IC nạp đầy từ từ lên gần bằng áp bình, rồi mới cắm/siết dây chính — sẽ gần như KHÔNG có tia lửa!',
+            'Giắc chống tia lửa (như XT90-S hoặc giắc nguồn chuyên dụng có chân pre-charge): Bên trong đầu giắc tích hợp sẵn điện trở nạp mồi tiếp xúc trước khi chân đồng chính chạm vào nhau, rất hữu ích cho xe dùng pin tháo rời thường xuyên rút/cắm.'
+          ],
+          vomBox: {
+            id: 'lvom_lesson_15_ic_spark_precharge_check',
+            range: 'V⎓ DC 200V (Kiểm tra xả tụ & nạp mồi)',
+            blackProbe: 'Dây ĐEN to (Âm nguồn) ngay phía cục IC.',
+            redProbe: 'Dây ĐỎ to (Dương nguồn) ngay phía cục IC sau khi đã tắt CB và rút nguồn bình.',
+            diagramType: 'fuse_cb',
+            normal: 'Trước khi tháo/đo Ω: tụ xả về gần 0V | Sau khi nạp mồi (pre-charge): áp 2 đầu tụ tăng êm lên gần bằng áp bộ bình trước khi đóng mạch chính',
+            fault: 'Vẫn còn giữ điện áp cao (chưa xả tụ hết — chọc thang Ω vào sẽ hỏng VOM!) hoặc nạp mồi mà bóng đèn thử sáng rực mãi không tắt (nghi chập MOSFET trong IC!)',
+            confidence: 'typical',
+            appliesTo: 'Mọi IC điều tốc 48V / 60V / 72V có tụ lọc nguồn đầu vào',
+            source: 'Kiến thức chung - cần đo xác minh (TODO_XAC_MINH.md)',
+            referenceNote: 'Giá trị điện trở/bóng đèn nạp mồi phụ thuộc điện áp xe (48V–72V) — cần thử thực tế tại tiệm để chọn bóng/điện trở phù hợp (TODO_XAC_MINH.md)'
+          }
+        }
+      ],
+      keyTakeaway: 'Trước khi tháo IC/đo Ohm: tắt CB + xả tụ về gần 0V. Khi lắp lại nguồn IC: siết dây khi CB đang OFF hoặc nạp mồi qua điện trở/bóng đèn thử (hoặc dùng giắc chống tia lửa) để bảo vệ đầu cốt và phát hiện sớm IC chập!'
+    },
+    {
+      id: 'lesson_16_dc_clamp_meter',
+      number: 16,
+      levelId: 'level_3',
+      level: 'Cấp 3: Thực chiến xưởng',
+      title: 'Đo dòng bằng Kìm đo dòng DC: Tách kẹt phanh / chập pha / bình chai',
+      duration: '5 phút đọc',
+      summary: 'Cách dùng Ampe kìm một chiều (DC Clamp Meter) kết hợp đo áp VOM để tách bạch nhanh 3 ca bệnh rất dễ nhầm: kẹt phanh cơ, chập pha/IC và bình ắc quy chai.',
+      objectives: [
+        'Biết chọn đúng kìm đo dòng DC (có thang A⎓ / DCA) và thao tác bấm ZERO trước khi kẹp.',
+        'Nắm nguyên tắc chỉ kẹp 1 sợi dây đơn (Đỏ tổng hoặc Đen tổng), không kẹp cả 2 dây.',
+        'Đọc kết hợp Dòng (A) + Điện áp (V) để phân biệt kẹt phanh, chập pha/IC hay chai bình.'
+      ],
+      sections: [
+        {
+          heading: '1. Cách thao tác Kìm đo dòng DC chuẩn xác & an toàn',
+          dangerBox: 'PHẢI dùng KÌM ĐO DÒNG DC (ký hiệu A⎓ / DCA — kìm chỉ đo AC không đo được dòng bình ắc quy!). Dựng vững chân chống giữa, giữ tay và thân kìm tránh xa bánh xe đang quay; chỉ kẹp ĐÚNG 1 sợi dây đơn (Đỏ tổng hoặc Đen tổng) — kẹp chung cả 2 dây Đỏ + Đen từ trường triệt tiêu nhau máy sẽ báo 0A!',
+          points: [
+            'Bước 1: Xoay núm kìm sang thang DC A (chọn thang lớn hơn dòng tối đa trên tem IC, ví dụ thang 200A hoặc 400A DC).',
+            'Bước 2 (BẮT BUỘC bấm ZERO / REL): Đưa hàm kìm lại gần vị trí sợi dây nguồn (chưa kẹp dây) rồi bấm nút ZERO/REL cho màn hình về 0.0A để khử nhiễu từ trường nền.',
+            'Bước 3: Mở hàm kìm kẹp gọn vào duy nhất 1 sợi dây Đỏ tổng (hoặc Đen tổng) giữa bình và IC, đóng kín hàm kìm rồi quan sát số Ampe khi bánh chạy không tải và khi tạo tải.'
+          ]
+        },
+        {
+          heading: '2. Đọc kết hợp Dòng (A) & Áp (V) để tách bạch 3 bệnh hay nhầm',
+          points: [
+            'Trường hợp 1 — Dòng chạy không tải trên chống giữa CAO BẤT THƯỜNG (so với xe khỏe cùng công suất): Thử thả lỏng/tách phanh cơ rồi đo lại. Nếu tách phanh mà dòng hạ hẳn về mức thấp → BỆNH KẸT PHANH ĐĨA / BÓ BỐ THẮNG! Nếu tách phanh rồi mà dòng không tải vẫn cao kèm kêu/nóng → kiểm tra rỉ cạ nam châm, vỡ bạc đạn, sai tổ hợp pha–Hall hoặc chập nhẹ cuộn dây.',
+            'Trường hợp 2 — Vừa nhích ga dòng VỌT LÊN RẤT CAO (chạm trần giới hạn IC), bánh giật khựng, dây pha/IC nóng nhanh: Nghi CHẬP PHA, lỗi tổ hợp pha–Hall, kẹt cứng cơ khí hoặc hỏng tầng công suất IC — thả ga tắt khóa ngay để tránh cháy IC!',
+            'Trường hợp 3 — Khi kéo tải, ĐIỆN ÁP bình sụt thảm xuống ngưỡng cắt nhưng DÒNG đo được lại KHÔNG cao (thậm chí thấp hơn mức bình thường của xe khỏe): Chắc chắn động cơ và phanh KHÔNG ăn dòng — thủ phạm là BÌNH ẮC QUY CHAI (nội trở cao) hoặc mô-ve lỏng cọc bình/giắc nguồn!'
+          ],
+          vomBox: {
+            id: 'lvom_lesson_16_dc_clamp_meter_check',
+            range: 'Kìm dòng DC (A⎓ / DCA) + VOM DC 200V',
+            blackProbe: 'Bấm ZERO/REL trên kìm đo dòng DC trước khi kẹp; kẹp đồng thời VOM (DC 200V) ở 2 cực tổng bộ bình để đọc song song Áp (V).',
+            redProbe: 'Kẹp hàm kìm gọn vào DUY NHẤT 1 dây nguồn tổng (Đỏ to hoặc Đen to) giữa bình và IC — không kẹp cả 2 dây cùng lúc.',
+            diagramType: 'battery_pack',
+            normal: 'Không tải (chống giữa): dòng ở mức thấp êm, ổn định; kéo tải: dòng tăng tương ứng tải, áp bình giữ vững không sụt thảm',
+            fault: 'Không tải dòng cao bất thường (kẹt phanh / cạ mô-tơ / sai pha–Hall) | Dòng vọt kịch trần + giật (chập pha/IC) | Áp sụt thảm nhưng dòng thấp (bình chai / mô-ve nguồn)',
+            confidence: 'unverified',
+            appliesTo: 'Mọi xe đạp điện & xe máy điện 48V / 60V / 72V (trị số Ampe chuẩn thay đổi theo công suất động cơ)',
+            source: 'Kiến thức chung - cần đo xác minh (TODO_XAC_MINH.md)',
+            referenceNote: 'Đánh giá tương đối theo quy luật Áp–Dòng; cần đo lấy mức dòng không tải & dòng đỉnh chuẩn trên xe khỏe cùng loại tại tiệm để làm mốc đối chiếu (TODO_XAC_MINH.md)'
+          }
+        }
+      ],
+      keyTakeaway: 'Kìm đo dòng DC (nhớ bấm ZERO và chỉ kẹp 1 dây đơn!) kết hợp VOM giúp nhìn xuyên bệnh: Áp sụt mà dòng thấp = bình chai; Dòng không tải cao = kẹt phanh hoặc động cơ/pha–Hall; Dòng vọt kịch trần + giật = chập pha hoặc IC!'
+    },
+    {
+      id: 'lesson_17_workshop_first_aid',
+      number: 17,
+      levelId: 'level_3',
+      level: 'Cấp 3: Thực chiến xưởng',
+      title: 'Sơ cứu & An toàn xưởng sửa xe điện (Điện giật, Bỏng axit, Cháy Pin)',
+      duration: '5 phút đọc',
+      summary: 'Hướng dẫn ứng phó nhanh và an toàn khi xảy ra 3 tai nạn nghiêm trọng nhất tại xưởng sửa xe điện: điện giật 220V, bắn axit ắc quy chì và sự cố bốc khói/cháy Pin Lithium.',
+      objectives: [
+        'Nắm chắc trình tự ngắt nguồn trước khi cứu người bị điện giật tại xưởng.',
+        'Thực hiện đúng thao tác xả rửa nước sạch liên tục khi bị axit ắc quy bắn vào da hoặc mắt.',
+        'Tuân thủ quy tắc sơ tán, gọi 114 và khuyến cáo chính thức về cháy Pin Lithium (đồng bộ Bài 7).'
+      ],
+      sections: [
+        {
+          heading: '1. Xử lý khẩn cấp khi xảy ra sự cố Cháy / Bốc khói Pin Lithium (Đồng bộ Bài 7)',
+          dangerBox: 'AN TOÀN KHI PIN LITHIUM BỐC KHÓI / CHÁY: Người chưa qua huấn luyện: ưu tiên sơ tán, gọi 114, không lại gần đám cháy. TUYỆT ĐỐI không đứng xuôi chiều gió hít khói độc và không dùng bình chữa cháy cầm tay thông thường để ép dập sát pin vì pin Lithium có thể phát nổ hoặc bùng cháy lại. Lực lượng chuyên trách xử lý cháy pin Lithium bằng lượng NHIỀU NƯỚC phun liên tục từ khoảng cách an toàn để hạ nhiệt ngăn cháy lan (khi đã ngắt điện lưới 220V) và theo dõi nguy cơ tái cháy. Nguồn kiểm tra ngày 21/12/2026: NFPA (nfpa.org/education-and-research/energy-transition/lithium-Ion-batteries), USFA/FEMA (usfa.fema.gov/prevention/home-fires/prevent-fires/batteries/) & FDNY Smart (fdnysmart.org/be-fdnysmart-when-using-any-devices-powered-by-lithium-ion-batteries/).',
+          points: [
+            'Dấu hiệu cảnh báo sớm cần dừng thao tác ngay: khối pin phồng rộp, biến dạng, nóng rát bất thường, có mùi hóa chất ngọt/khét lạ hoặc phát tiếng xì rít.',
+            'Nếu an toàn, ngắt cầu dao điện lưới 220V của ổ sạc từ xa; TUYỆT ĐỐI không chạm tay trần vào khối pin đang nóng/bốc khói, không nhốt pin đang xì khói trong phòng kín.',
+            'Người chưa qua huấn luyện: ưu tiên sơ tán mọi người ra khỏi khu vực nguy hiểm, đứng ngược chiều gió tránh khói độc và GỌI NGAY 114. Cảnh giác pin Lithium có thể bùng cháy lại nhiều giờ sau khi ngọn lửa ban đầu tắt.'
+          ]
+        },
+        {
+          heading: '2. Xử lý khi có người bị Điện giật (từ ổ sạc 220V / rò điện xưởng)',
+          points: [
+            'Bước 1 (TỰ BẢO VỆ — KHÔNG CHẠM TAY TRẦN): Tuyệt đối không lao vào kéo nạn nhân bằng tay trần khi chưa chắc chắn đã cắt điện!',
+            'Bước 2 (NGẮT NGUỒN ĐIỆN): Gạt ngay cầu dao/CB tổng nguồn điện 220V của xưởng hoặc rút phích cắm. Nếu không thể ngắt ngay, dùng vật khô cách điện hoàn toàn (gậy gỗ khô, cán chổi khô, ghế nhựa khô) gạt tách dây điện khỏi nạn nhân trong khi chân đứng trên nền khô cách điện.',
+            'Bước 3 (GỌI 115 & SƠ CỨU): Gọi cấp cứu 115 ngay lập tức. Đưa nạn nhân ra chỗ thoáng, kiểm tra ý thức và nhịp thở; nếu nạn nhân ngừng thở/ngừng tim và có người đã qua huấn luyện sơ cứu tại chỗ thì tiến hành ép tim ngoài lồng ngực (CPR) liên tục đến khi xe cấp cứu tới.'
+          ]
+        },
+        {
+          heading: '3. Sơ cứu Bỏng axit ắc quy chì (khi bình nứt vỡ hoặc nổ cọc)',
+          points: [
+            'Phòng ngừa trước khi làm: Khi gặp bộ bình phồng rộp, nóng bỏng hoặc nứt chảy nước, phải rút sạc, mở cốp để nguội hẳn ở nơi thoáng khí và đeo kính bảo hộ + găng tay chống hóa chất trước khi tháo.',
+            'Axit bắn vào DA: Nhanh chóng cởi bỏ quần áo/găng tay dính axit (tránh dính thêm lên tay trần), xả rửa liên tục dưới vòi nước sạch mát ít nhất 15–20 phút để pha loãng và trôi hết axit. KHÔNG tự bôi kem đánh răng, dầu gió hay đổ hóa chất kiềm mạnh lên vết bỏng.',
+            'Axit bắn vào MẮT: Xả rửa ngay lập tức bằng dòng nước sạch nhẹ hoặc nước muối sinh lý liên tục tối thiểu 15–20 phút (mở mí mắt, nghiêng đầu về phía mắt bị dính để nước chảy ra ngoài không tràn sang mắt lành), sau đó đưa ngay đến cơ sở y tế gần nhất!'
+          ]
+        }
+      ],
+      keyTakeaway: 'An toàn con người là trên hết: Điện giật → ngắt cầu dao 220V trước, gọi 115; Bỏng axit → xả nước sạch liên tục 15–20 phút, đi viện nếu vào mắt; Cháy Pin Lithium → Người chưa qua huấn luyện: ưu tiên sơ tán, gọi 114, không lại gần đám cháy!'
     }
   ];
 
@@ -588,7 +918,7 @@
       redProbe: 'Lần lượt 3 dây Vàng, Xanh lá, Xanh dương (xoay bánh xem nhảy 0V↔4.8V hoặc đo 3 cặp dây pha).',
       diagramType: 'hall_5pin'
     },
-    'lesson_06_lights_12v': {
+    'lesson_06_converter_12v': {
       blackProbe: 'Dây ĐEN (Âm chung) trên giắc 3 dây cục Đổi nguồn 12V.',
       redProbe: 'Dây ĐỎ (đầu vào 48–72V, thang DC 200V) và dây VÀNG (đầu ra 12V, thang DC 20V).',
       diagramType: 'converter_12v'

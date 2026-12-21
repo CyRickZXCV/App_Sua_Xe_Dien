@@ -13,17 +13,17 @@
     {
       id: 'ebike48',
       label: 'Xe đạp điện 48V',
-      voltageHint: 'Hệ 4 bình 12V = 48V (đầy ~54V, cắt áp ~42V). Chú ý đứt dây cổ lái, cọc bình lỏng, phanh mức thấp.'
+      voltageHint: 'Hệ 4 bình 12V = 48V (vừa sạc xong ~54–55V | nghỉ vài giờ ~51–52.4V | cắt áp ~42V). Chú ý đứt dây cổ lái, cọc bình lỏng, phanh mức thấp.'
     },
     {
       id: 'yadea',
       label: 'Xe máy điện YADEA',
-      voltageHint: 'Hệ 60V/72V TTFAR. Luôn kiểm tra chữ P, chân chống điện, hộp chống trộm NFC và giắc Hall chống nước dưới gầm.'
+      voltageHint: 'Hệ 60V/72V (tham khảo tùy đời xe — cần xác minh). Kiểm tra chữ P, chân chống điện, hộp chống trộm NFC và giắc Hall chống nước dưới gầm.'
     },
     {
       id: 'vinfast',
       label: 'Xe máy điện VinFast',
-      voltageHint: 'Hệ 48V–72V (Ắc quy hoặc Pin LFP có BMS/CAN-bus). Bắt buộc gạt chống + bấm P hiện READY; tuyệt đối không chạm chập pin LFP.'
+      voltageHint: 'Hệ 48V–72V (tùy đời xe: ắc quy hoặc pin LFP). VinFast còn bảo hành / pin LFP có CAN-bus: KHÔNG can thiệp BMS/CAN, chuyển trạm hãng!'
     }
   ];
 
@@ -66,12 +66,12 @@
           stepTitle: 'Đo điện áp tổng tại 2 cọc bộ bình / giắc pin',
           vomRange: 'V⎓ DC 200V',
           probeSetup: 'Que Đỏ vào cực (+) tổng, Que Đen vào cực (-) tổng.',
-          normalSpec: '48V: 46–54V | 60V: 58–67V | 72V: 70–80V',
+          normalSpec: '48V: nghỉ ~51–52.4V / vừa sạc ~54–55V | 60V: nghỉ ~63.5–65.5V / vừa sạc ~67.5–69V | 72V: nghỉ ~76.2–78.6V / vừa sạc ~81–82.8V',
           faultSpec: '0V hoặc tụt sâu (< 40V ở xe 48V)',
           confidence: 'unverified',
-          appliesTo: 'Các dòng xe áp dụng của ca bệnh này (tùy đời xe)',
-          source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
-          referenceNote: 'Tham khảo, tùy loại bình (chì / Graphene / LFP) và thời điểm đo sau sạc',
+          appliesTo: 'Ắc quy chì / Graphene 48V–72V (Pin LFP có ngưỡng riêng theo từng đời xe)',
+          source: 'Kiến thức chung - cần đo xác minh (TODO_XAC_MINH.md)',
+          referenceNote: 'Tách rõ áp vừa rút sạc (áp bề mặt cao hơn) và áp sau khi nghỉ vài giờ; tùy loại bình chì / Graphene / LFP',
           action: 'Nếu 0V: kiểm tra đứt cầu nối từng bình, đo từng bình ở thang DC 20V, hoặc kiểm tra BMS trên Pin Lithium.'
         },
         {
@@ -100,7 +100,7 @@
           action: 'Nối tắt thử 2 chân ổ khóa: nếu xe lên điện ngay thì thay ổ khóa mới.'
         }
       ],
-      workshopTip: 'Với VinFast dùng pin LFP/Lithium: nếu đo giắc pin thấy áp ảo thấp bất thường, đừng vội kết luận chết pin — hãy kiểm tra cầu chì, công tắc nguồn cốp và cắm sạc zin để đánh thức BMS.'
+      workshopTip: 'Với VinFast dùng pin LFP có CAN-bus hoặc xe còn bảo hành: kiểm tra cầu chì, CB và thử sạc zin trước; nếu vẫn mất nguồn TUYỆT ĐỐI KHÔNG can thiệp BMS/CAN — chuyển trạm hãng!'
     },
     {
       id: 'issue_02_no_throttle',
@@ -179,13 +179,13 @@
           id: 'chk_issue_03_jerky_motor_kiem_tra_giac_hop_chia_3_day',
           stepTitle: 'Kiểm tra giắc hộp chia 3 dây pha & đo thông mạch cuộn dây',
           vomRange: 'Ω 200Ω / Thông mạch',
-          probeSetup: 'Tắt CB, rút 3 dây pha khỏi IC. Kiểm tra đầu cốt có bị chảy đen không rồi đo từng cặp 3 dây pha phía động cơ.',
-          normalSpec: '3 cặp pha thông đều nhau (~0.3–1.5Ω), cốt đồng sáng chắc',
-          faultSpec: '1 cặp không thông (OL) hoặc đầu cốt chảy nhựa mô-ve',
-          confidence: 'unverified',
-          appliesTo: 'Các dòng xe áp dụng của ca bệnh này (tùy đời xe)',
-          source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
-          referenceNote: 'Tham khảo, tùy loại động cơ & sai số que đo VOM (~0.3–1.5Ω cần xác minh)',
+          probeSetup: 'Tắt CB, rút 3 dây pha khỏi IC. Chập 2 que VOM lấy giá trị bù que đo rồi kiểm tra đầu cốt và đo từng cặp 3 dây pha phía động cơ (lưu ý: thang bíp không bắt được rò vỏ ẩm điện trở cao, nghi ẩm nước cần thang MΩ / đồng hồ đo cách điện).',
+          normalSpec: '3 cặp pha thông đều, điện trở rất nhỏ và gần bằng nhau (chênh rất ít sau khi trừ giá trị bù que đo), cốt đồng sáng chắc',
+          faultSpec: '1 cặp không thông (OL), 1 cặp lệch hẳn, chạm vỏ trực tiếp hoặc đầu cốt chảy nhựa mô-ve',
+          confidence: 'typical',
+          appliesTo: 'Động cơ BLDC 3 pha (giá trị tuyệt đối tùy từng loại động cơ)',
+          source: 'Kiến thức chung - cần đo xác minh (TODO_XAC_MINH.md)',
+          referenceNote: 'Giá trị điện trở tuyệt đối tùy loại động cơ — luôn chập 2 que lấy giá trị bù trước khi đọc; rò ẩm điện trở cao cần thang MΩ / đồng hồ đo cách điện (cần dụng cụ riêng)',
           action: 'Cắt bỏ đầu cốt cháy, bấm cốt mới / hàn thiếc chắc chắn. Nếu đứt pha trong trục -> Kiểm tra bó dây trục bánh.'
         },
         {
@@ -208,13 +208,13 @@
           normalSpec: 'Cả 3 pha lên chỉ số đi-ốt đều nhau (~0.400–0.600V), không kêu bíp 0Ω',
           faultSpec: '1 pha lệch hẳn trị số, 0Ω kêu bíp hoặc đứt mạch (OL)',
           confidence: 'unverified',
-          appliesTo: 'Các dòng xe áp dụng của ca bệnh này (tùy đời xe)',
-          source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
-          referenceNote: 'Tham khảo, tùy loại động cơ & sai số que đo VOM (~0.3–1.5Ω cần xác minh)',
+          appliesTo: 'IC điều tốc động cơ 3 pha BLDC (tùy loại MOSFET)',
+          source: 'Kiến thức chung - cần đo xác minh (TODO_XAC_MINH.md)',
+          referenceNote: 'Tham khảo: điện áp rơi đi-ốt nội MOSFET giữa 3 pha phải đều nhau (chỉ số tuyệt đối thay đổi tùy mã MOSFET & nhiệt độ)',
           action: 'Chắc chắn hỏng IC điều tốc -> Thay IC mới đúng dòng.'
         }
       ],
-      workshopTip: 'Cách thử nhanh siêu hiệu quả với IC đa năng: rút giắc 5 dây Hall ra rồi vặn nhẹ ga. Nếu rút Hall mà bánh quay trơn (chỉ hơi ồn nhẹ lúc đề-pa) thì 99% là chết mắt Hall trong động cơ!'
+      workshopTip: 'PHẠM VI ÁP DỤNG: Mẹo rút giắc 5 dây Hall rồi vặn nhẹ ga (trên chân chống giữa) CHỈ áp dụng cho IC đa năng có chế độ chạy không cảm biến (sensorless). Với IC zin theo xe, rút Hall có thể làm xe KHÔNG chạy, giật mạnh hoặc ăn dòng cao — KHÔNG dùng mẹo này cho IC zin mà hãy đo VOM 3 dây Hall!'
     },
     {
       id: 'issue_04_heavy_wheel',
@@ -239,10 +239,10 @@
           probeSetup: 'Tắt CB tổng. Tháo hẳn 3 dây pha (Vàng, Xanh lá, Xanh dương) khỏi hộp chia / IC rồi quay bánh sau bằng tay.',
           normalSpec: 'Bánh quay nhẹ tênh trở lại ngay → Động cơ TỐT, lỗi do chập IC!',
           faultSpec: 'Đã rút 3 dây pha nhưng bánh vẫn nặng khựng từng nấc',
-          confidence: 'unverified',
-          appliesTo: 'Các dòng xe áp dụng của ca bệnh này (tùy đời xe)',
-          source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
-          referenceNote: 'Tham khảo, tùy loại động cơ & sai số que đo VOM (~0.3–1.5Ω cần xác minh)',
+          confidence: 'typical',
+          appliesTo: 'Động cơ đùm BLDC 3 pha (tắt CB & rút rời 3 dây pha khỏi IC)',
+          source: 'Kiến thức chung - cần đo xác minh (TODO_XAC_MINH.md)',
+          referenceNote: 'Phép thử cơ-điện loại trừ nhanh chập MOSFET IC trước khi mở động cơ',
           action: 'Nếu quay nhẹ lại: đo MOSFET IC xác nhận rồi thay IC. Nếu vẫn khựng: kiểm tra chập bó dây pha vào trục hoặc mở động cơ kiểm tra rỉ/vòng bi/phanh.'
         },
         {
@@ -252,10 +252,10 @@
           probeSetup: 'Khi đã rút sạch dây khỏi IC, đo giữa cực Dương (+)/Âm (-) của IC với từng dây pha.',
           normalSpec: 'Không kêu bíp ngắn mạch (0Ω), trị số đi-ốt 3 pha đều nhau',
           faultSpec: 'Kêu bíp thông thẳng (0Ω) giữa nguồn và 1 hoặc nhiều dây pha',
-          confidence: 'unverified',
-          appliesTo: 'Các dòng xe áp dụng của ca bệnh này (tùy đời xe)',
-          source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
-          referenceNote: 'Tham khảo, tùy loại động cơ & sai số que đo VOM (~0.3–1.5Ω cần xác minh)',
+          confidence: 'typical',
+          appliesTo: 'IC điều tốc 3 pha đã ngắt hoàn toàn nguồn và xả tụ',
+          source: 'Kiến thức chung - cần đo xác minh (TODO_XAC_MINH.md)',
+          referenceNote: 'Chỉ số đi-ốt 3 nhánh MOSFET phải gần bằng nhau; báo 0Ω kêu bíp là chập MOSFET',
           action: 'MOSFET trong IC đã chết chập -> Bắt buộc thay IC mới (không cố bật khóa vặn ga kẻo cháy dây!).'
         }
       ],
@@ -308,8 +308,8 @@
     {
       id: 'issue_06_charger_always_green',
       number: 6,
-      title: 'Sạc luôn báo đèn xanh, không vào điện',
-      shortSymptom: 'Cắm sạc vào xe nhưng đèn trên cục sạc giữ màu xanh mãi (không chuyển đỏ), quạt sạc không quay và xe không tăng pin.',
+      title: 'Sạc báo xanh (hoặc không chuyển trạng thái), không vào điện',
+      shortSymptom: 'Cắm sạc vào xe nhưng đèn báo giữ nguyên như lúc chưa sạc, quạt không quay và bình không tăng điện (Lưu ý: quy ước màu đèn xanh/đỏ khác nhau giữa các hãng sạc — luôn đo VOM để xác nhận).',
       vehicles: ['ebike48', 'yadea', 'vinfast'],
       requiresSafetyGate: true,
       severity: 'medium',
@@ -349,13 +349,13 @@
           action: 'Mở nhựa kiểm tra mặt sau lỗ sạc (rất hay tuột mối hàn hoặc cháy đen), kiểm tra cầu chì đường sạc.'
         }
       ],
-      workshopTip: 'Cẩn thận khi chọc que đo vào giắc sạc 3 chấu: 2 chân rất sát nhau, nếu để đầu que trượt chập sang nhau sẽ nổ tia lửa và đứt cầu chì hoặc cháy cổng sạc ngay!'
+      workshopTip: 'KHÔNG kết luận sạc hỏng hay bình đầy chỉ từ màu đèn xanh/đỏ vì quy ước màu đèn khác nhau giữa các hãng sạc — luôn đo VOM đầu ra sạc và áp tại cổng sạc/cọc bình! Cẩn thận không để 2 đầu que trượt chạm nhau trong cổng sạc 3 chấu!'
     },
     {
       id: 'issue_07_charger_hot_no_cutoff',
       number: 7,
       title: 'Sạc rất nóng, sạc mãi không tự ngắt',
-      shortSymptom: 'Cắm sạc qua đêm 10–12 tiếng đèn vẫn đỏ rực không chuyển xanh, bình ắc quy nóng ran, có mùi khét/chua nhẹ.',
+      shortSymptom: 'Cắm sạc qua đêm 10–12 tiếng sạc vẫn nóng và không ngắt, bình ắc quy nóng ran, có mùi khét/chua nhẹ (không chỉ nhìn màu đèn vì quy ước màu khác nhau theo hãng sạc).',
       vehicles: ['ebike48', 'yadea', 'vinfast'],
       requiresSafetyGate: true,
       severity: 'high',
@@ -386,7 +386,7 @@
           stepTitle: 'Kiểm tra từng bình ắc quy (nhiệt độ, độ phồng & điện áp riêng)',
           vomRange: 'V⎓ DC 20V',
           probeSetup: 'Rút sạc, để nguội bớt rồi mở cốp sờ tay kiểm tra độ phồng và đo áp từng bình 12V.',
-          normalSpec: 'Vỏ bình phẳng, các bình cân áp đều nhau (~13.0–13.4V sau sạc)',
+          normalSpec: 'Vỏ bình phẳng, các bình cân áp đều nhau (vừa rút sạc ~13.3–13.8V | sau khi nghỉ vài giờ ~12.7–13.1V)',
           faultSpec: 'Bình phồng rộp, nóng bỏng tay, hoặc có bình tụt dưới 11.5V trong khi bình khác >13.5V',
           confidence: 'unverified',
           appliesTo: 'Các dòng xe áp dụng của ca bệnh này (tùy đời xe)',
@@ -534,9 +534,9 @@
           normalSpec: 'Hall nhảy đủ 3 pha; Tay ga thả 0.8V → kéo 4.2V',
           faultSpec: 'Hall đứng im 1 dây / giắc lỏng nước vào; Tay ga lệch áp khi thả',
           confidence: 'unverified',
-          appliesTo: 'Các dòng xe áp dụng của ca bệnh này (tùy đời xe)',
-          source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
-          referenceNote: 'Tham khảo, tùy loại động cơ & sai số que đo VOM (~0.3–1.5Ω cần xác minh)',
+          appliesTo: 'YADEA, VinFast và xe máy điện đời mới (tùy từng đời xe)',
+          source: 'Kiến thức chung - cần đo xác minh (TODO_XAC_MINH.md)',
+          referenceNote: 'Tham khảo, dải áp tay ga & tín hiệu Hall có thể hơi khác tùy đời xe YADEA / VinFast',
           action: 'Xì khô vệ sinh giắc chống nước (hay bị mưa bắn vào gầm xe YADEA/VinFast), sau đó thay mắt Hall hoặc tay ga nếu đo hỏng.'
         },
         {
@@ -553,7 +553,7 @@
           action: 'Vệ sinh giắc bằng dung dịch tiếp xúc RP7/xịt mạch, sạc đủ bình rồi tắt/mở lại CB để reset lỗi.'
         }
       ],
-      workshopTip: 'Trên xe YADEA và VinFast đời mới, chỉ cần rửa xe xịt nước áp lực cao vào gầm hoặc cổ lái là giắc Hall / giắc Tay ga bị ẩm gây báo lỗi M ngay. Luôn kiểm tra và xì khô giắc trước khi báo thay linh kiện!'
+      workshopTip: 'Trên xe YADEA và VinFast đời mới, rửa xe xịt áp lực cao vào gầm/cổ lái rất dễ làm ẩm giắc Hall/Tay ga gây báo lỗi M — luôn xì khô giắc trước! Riêng VinFast còn bảo hành hoặc pin LFP có CAN-bus: KHÔNG can thiệp BMS/CAN, chuyển trạm hãng!'
     },
     {
       id: 'issue_11_unbalanced_cell',
@@ -576,11 +576,12 @@
           stepTitle: 'Đo điện áp không tải từng bình 12V trong bộ',
           vomRange: 'V⎓ DC 20V',
           probeSetup: 'Mở hộc bình, đo lần lượt từng bình 12V từ Bình 1 đến Bình 4/5 và ghi số ra giấy.',
-          normalSpec: 'Các bình đều nhau (~12.7V–13.3V), chênh lệch giữa các bình < 0.3V',
+          normalSpec: 'Các bình đều nhau ở cùng trạng thái (nghỉ vài giờ ~12.7–13.1V | vừa sạc xong ~13.3–13.8V), chênh lệch giữa các bình < 0.3V',
           faultSpec: 'Có 1 bình tụt hẳn dưới 11.5V (chập 1 ngăn 2V) trong khi các bình khác > 13V',
           confidence: 'unverified',
-          appliesTo: 'Các dòng xe áp dụng của ca bệnh này (tùy đời xe)',
-          source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
+          appliesTo: 'Bộ bình ắc quy chì / Graphene 48V–72V (tùy đời xe)',
+          source: 'Kiến thức chung - cần đo xác minh (TODO_XAC_MINH.md)',
+          referenceNote: 'Luôn so sánh các bình ở cùng trạng thái (cùng vừa sạc xong hoặc cùng đã nghỉ vài giờ)',
           action: 'Khoanh tròn đúng bình lệch áp và chuyển sang bước đo tải xác nhận.'
         },
         {
@@ -798,14 +799,14 @@
         {
           id: 'chk_issue_16_rain_wash_glitch_do_kiem_ro_vo_dong_co_tin_hi',
           stepTitle: 'Đo kiểm rò vỏ động cơ & tín hiệu 5V sau khi xì khô',
-          vomRange: 'Ω 200Ω & V⎓ DC 20V',
-          probeSetup: 'Trước khi bật điện: đo 3 dây pha với trục bánh (phải OL). Bật điện: đo lại tín hiệu tay ga (0.8V→4.2V) và 3 dây Hall.',
+          vomRange: 'Ω 200Ω / MΩ & V⎓ DC 20V',
+          probeSetup: 'Trước khi bật điện: đo 3 dây pha với trục bánh (phải OL). LƯU Ý: thang thông mạch bíp chỉ bắt chạm vỏ trực tiếp, KHÔNG bắt được rò điện trở cao khi nước ngấm cuộn dây — muốn đo rò ẩm cần thang MΩ trên VOM hoặc đồng hồ đo cách điện (Megohmmeter, cần dụng cụ riêng). Sau khi sấy khô mới bật điện đo tay ga & Hall.',
           normalSpec: 'Động cơ không rò vỏ; tay ga & Hall hoạt động mượt, hết báo lỗi trên taplo',
-          faultSpec: 'Động cơ rò vỏ hoặc nghe tiếng nước óc ách trong mâm bánh sau',
-          confidence: 'unverified',
-          appliesTo: 'Các dòng xe áp dụng của ca bệnh này (tùy đời xe)',
-          source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
-          referenceNote: 'Tham khảo, tùy loại động cơ & sai số que đo VOM (~0.3–1.5Ω cần xác minh)',
+          faultSpec: 'Động cơ chạm vỏ trực tiếp, rò cách điện ở thang MΩ hoặc nghe tiếng nước óc ách trong mâm bánh sau',
+          confidence: 'typical',
+          appliesTo: 'Động cơ BLDC & hệ thống điện xe sau khi đi mưa/ngập nước',
+          source: 'Kiến thức chung - cần đo xác minh (TODO_XAC_MINH.md)',
+          referenceNote: 'Thang thông mạch (bíp) không phát hiện được rò điện trở cao do nước ẩm trong cuộn dây — cần thang MΩ hoặc đồng hồ đo cách điện chuyên dụng (cần dụng cụ riêng)',
           action: 'Bắt buộc tháo nắp động cơ xả nước, sấy khô cuộn dây và tra mỡ 2 vòng bi ngay trong ngày tránh rỉ cứng nam châm!'
         }
       ],
@@ -879,21 +880,22 @@
           normalSpec: 'Lõi dây đồng sáng màu, mềm dẻo',
           faultSpec: 'Lõi đồng đen xỉn, cứng giòn (nếu hàn hay bấm cốt trên lõi đồng cháy sẽ nhanh mô-ve lại!)',
           confidence: 'unverified',
-          appliesTo: 'Các dòng xe áp dụng của ca bệnh này (tùy đời xe)',
-          source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
-          action: 'Cắt bỏ sạch đoạn đồng cháy xỉn; nếu dây quá ngắn cần nối thêm đoạn dây đồng chịu tải tương đương (2.5–4mm²).'
+          appliesTo: 'Dây nguồn chính & dây pha chịu tải cao (chọn tiết diện theo công suất động cơ)',
+          source: 'Kiến thức chung - cần đo xác minh (TODO_XAC_MINH.md)',
+          referenceNote: 'Tiết diện dây tải lớn phụ thuộc công suất động cơ và dòng thực tế — chưa kiểm chứng bảng chuẩn tại tiệm (xem Bài 14 & TODO_XAC_MINH.md)',
+          action: 'Cắt bỏ sạch đoạn đồng cháy xỉn; nếu dây quá ngắn phải nối thêm dây đồng mềm có tiết diện bằng hoặc lớn hơn dây zin, chọn theo công suất động cơ (cần xác minh theo công suất — xem Bài 14).'
         },
         {
           id: 'chk_issue_18_melted_connector_do_chap_3_day_pha_2_day_nguo',
           stepTitle: 'Đo chập 3 dây pha & 2 dây nguồn sau khi làm lại mối nối',
           vomRange: 'Ω Thông mạch / 200Ω',
-          probeSetup: 'Trước khi bật lại CB, đo kiểm tra chắc chắn 2 dây nguồn không chập nhau và 3 dây pha không dính chạm vào nhau/vỏ.',
-          normalSpec: 'Không chập nguồn; 3 dây pha thông đều nhau, cách điện kín hoàn toàn',
+          probeSetup: 'Trước khi bật lại CB, chập 2 que VOM lấy giá trị bù rồi đo chắc chắn 2 dây nguồn không chập nhau và 3 dây pha thông đều gần bằng nhau, không chạm vỏ.',
+          normalSpec: 'Không chập nguồn; 3 cặp dây pha gần bằng nhau (chênh rất ít sau khi trừ điện trở que đo), cách điện kín hoàn toàn',
           faultSpec: 'Báo chập 0Ω (vỏ nhựa chảy làm dính chập sâu bên trong bó dây hoặc chết theo IC)',
-          confidence: 'unverified',
-          appliesTo: 'Các dòng xe áp dụng của ca bệnh này (tùy đời xe)',
-          source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
-          referenceNote: 'Tham khảo, tùy loại động cơ & sai số que đo VOM (~0.3–1.5Ω cần xác minh)',
+          confidence: 'typical',
+          appliesTo: 'Dây nguồn chính & 3 dây pha động cơ sau khi sửa mối nối',
+          source: 'Kiến thức chung - cần đo xác minh (TODO_XAC_MINH.md)',
+          referenceNote: 'Giá trị điện trở 3 pha tuyệt đối tùy động cơ — luôn chập 2 que lấy giá trị bù trước khi đo; đo rò ẩm cần thang MΩ / đồng hồ đo cách điện',
           action: 'Bấm đầu cốt đồng mới + lắp hộp chia pha sứ/nhựa chịu nhiệt hoặc hàn thiếc ngấu + bọc 2 lớp ống gen co nhiệt.'
         }
       ],
@@ -975,13 +977,14 @@
         {
           id: 'chk_issue_20_motor_grinding_noise_do_cach_dien_thong_mach_3_ph',
           stepTitle: 'Đo cách điện & thông mạch 3 pha sau khi mở nắp động cơ',
-          vomRange: 'Ω 200Ω / Thông mạch',
-          probeSetup: 'Kiểm tra lõi cuộn dây đồng xem có bị nam châm bong ra cào xước đứt dây hay không; đo lại 3 pha với nhau và với vỏ trục.',
-          normalSpec: 'Cuộn đồng còn nguyên lớp men cách điện, 3 pha thông đều, không chạm vỏ',
-          faultSpec: 'Cuộn đồng bị cào trầy chạm vỏ hoặc đứt sợi đồng',
-          confidence: 'unverified',
-          appliesTo: 'Các dòng xe áp dụng của ca bệnh này (tùy đời xe)',
-          source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
+          vomRange: 'Ω 200Ω / MΩ (Đo cách điện)',
+          probeSetup: 'Kiểm tra lõi cuộn đồng xem có bị nam châm cào xước không; chập 2 que lấy giá trị bù rồi đo 3 cặp pha gần bằng nhau và đo với vỏ trục. Lưu ý: thang thông mạch (bíp) không bắt được rò điện trở cao khi ẩm nước — muốn đo rò ẩm cần thang MΩ hoặc đồng hồ đo cách điện (cần dụng cụ riêng).',
+          normalSpec: 'Cuộn đồng còn nguyên lớp men cách điện, 3 cặp pha gần bằng nhau, không chạm vỏ trực tiếp (và không rò ở thang MΩ nếu ẩm)',
+          faultSpec: 'Cuộn đồng bị cào trầy chạm vỏ, rò cách điện hoặc đứt sợi đồng',
+          confidence: 'typical',
+          appliesTo: 'Động cơ đùm BLDC sau khi mở nắp kiểm tra',
+          source: 'Kiến thức chung - cần đo xác minh (TODO_XAC_MINH.md)',
+          referenceNote: 'Luôn chập 2 que lấy giá trị bù khi đo 3 cặp pha; thang bíp không phát hiện rò điện trở cao do nước/ẩm (cần thang MΩ hoặc Megohmmeter)',
           action: 'Thay cặp vòng bi tốt (SKF/NSK đúng mã 6202/6203/6004...), thay phốt chắn nước mới, dán lại nam châm bằng keo AB/epoxy chịu nhiệt nếu bong.'
         }
       ],
@@ -1008,7 +1011,7 @@
           stepTitle: 'Thử đối chiếu bằng 1 cục sạc chuẩn khác (đúng loại Chì / Lithium)',
           vomRange: 'V⎓ DC 200V + Thử chéo sạc',
           probeSetup: 'Đo áp đầu ra cục sạc cũ và cắm thử 1 cục sạc sống đúng chuẩn vào xe/pin xem còn hiện tượng nháy ngắt liên tục không.',
-          normalSpec: 'Cắm sạc mới vào lên đèn đỏ ổn định, quạt quay đều → Hỏng cục sạc cũ!',
+          normalSpec: 'Cắm sạc chuẩn mới vào chạy ổn định, quạt quay đều và đo thấy điện áp bình/pin tăng dần (KHÔNG kết luận chỉ từ màu đèn xanh/đỏ vì quy ước màu khác nhau theo hãng sạc) → Hỏng cục sạc cũ!',
           faultSpec: 'Cắm sạc chuẩn mới vào vẫn nháy ngắt liên tục → Lỗi nằm ở khối Pin / mạch BMS / bộ bình!',
           confidence: 'unverified',
           appliesTo: 'Các dòng xe áp dụng của ca bệnh này (tùy đời xe)',
@@ -1027,7 +1030,7 @@
           appliesTo: 'YADEA, VinFast hoặc IC có LED báo lỗi (tùy đời xe)',
           source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
           referenceNote: 'Tham khảo, tùy loại IC & từng đời xe YADEA / VinFast',
-          action: 'Tuyệt đối không dùng sạc ắc quy chì kích bừa! Bàn giao thợ chuyên pin mở kiểm tra cân bằng từng hàng cell và reset/thay mạch BMS.'
+          action: 'Tuyệt đối không dùng sạc ắc quy chì kích bừa! Riêng xe VinFast còn bảo hành hoặc pin LFP có CAN-bus: KHÔNG can thiệp BMS/CAN, chuyển trạm hãng! Pin phổ thông bàn giao thợ chuyên pin kiểm tra cân bằng cell & BMS.'
         }
       ],
       workshopTip: 'Với Pin Lithium để bỏ không 2–3 tháng bị tụt sâu: kích sạc sai dòng hoặc cắm sạc ắc quy chì có thể gây phồng nổ pin ngay lập tức — luôn kiểm tra đúng loại sạc trước khi cắm!'
@@ -1072,7 +1075,7 @@
           appliesTo: 'YADEA, VinFast hoặc IC có LED báo lỗi (tùy đời xe)',
           source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
           referenceNote: 'Tham khảo, tùy loại IC & từng đời xe YADEA / VinFast',
-          action: 'Với xe VinFast còn bảo hành/dùng Pin LFP mạng CAN: tránh cắt nối dây CAN zin, kiểm tra lỗi chuyên sâu MCU/BMS.'
+          action: 'Với xe VinFast còn bảo hành hoặc dùng Pin LFP có CAN-bus: KHÔNG can thiệp BMS/CAN, chuyển trạm hãng! (Ký hiệu lỗi và cách thoát nút P thay đổi tùy từng đời xe YADEA / VinFast — luôn đo VOM kiểm chứng).'
         }
       ],
       workshopTip: 'Mẹo nhanh: 50% ca báo lỗi Hình Tay ga trên YADEA/VinFast là do tay ga bị kẹt không hồi hết về vị trí 0 (áp thả > 1.1V) hoặc nước mưa chui vào công tắc tay ga!'

@@ -17,25 +17,26 @@ File này tổng hợp toàn bộ các thông số kỹ thuật điện, quy ư�
 
 ---
 
-## 2. Điện trở 3 cặp dây pha động cơ (`~0.3–1.5Ω` / `~0.5–1.5Ω`)
-- **Vị trí trong code:** `data/wiring_data.js` (`three_phase` ở các nhóm xe), `data/common_issues.js` (`issue_03_jerky_motor`, `issue_04_heavy_wheel`), `data/decision_tree.js` (`c3_measure_3phase`), `data/lessons.js` (`lesson_05_hall_phase`).
-- **Lý do cần xác minh:** Điện trở thực tế của cuộn dây pha động cơ đùm rất nhỏ (thường dưới `0.5Ω`), cộng thêm điện trở cặp que đo VOM số tại tiệm (~`0.2–0.6Ω`) nên số hiển thị trên màn hình VOM khác nhau tùy đồng hồ và công suất động cơ (350W vs 800W vs 1500W).
+## 2. Điện trở 3 cặp dây pha động cơ & Đo rò cách điện ẩm (MΩ / Megohmmeter)
+- **Vị trí trong code:** `data/wiring_data.js` (`three_phase` ở các nhóm xe & `hotspot_motor_hall`), `data/common_issues.js` (`issue_03_jerky_motor`, `issue_16_rain_wash_glitch`, `issue_18_melted_connector`, `issue_20_motor_grinding_noise`), `data/decision_tree.js` (`b6_phase_check`, `c2b_mech_or_motor_short`, `c3_phase_continuity`), `data/lessons.js` (`lesson_05_hall_phase`, `lesson_09_water_wiring_joint`).
+- **Đã chỉnh ở Giai đoạn 7:** Đã bỏ con số tuyệt đối `~0.3–1.5Ω` / `~0.5–1.5Ω` / `~0.2–1.0Ω` / `~0.2–0.8Ω`, đổi sang phát biểu tương đối (*3 cặp pha gần bằng nhau sau khi chập 2 que VOM lấy giá trị bù*) và bổ sung cảnh báo thang thông mạch (bíp) không bắt được rò điện trở cao khi ẩm nước (cần thang `MΩ` hoặc đồng hồ đo cách điện).
 - **Cần kiểm tra thực tế tại tiệm:**
   - [ ] Chập 2 đầu que đo VOM của tiệm ở thang `200Ω` để biết sai số que đo (Offset = `_____ Ω`).
   - [ ] Đo 3 cặp dây pha (Vàng–Lá, Lá–Dương, Vàng–Dương) sau khi rút khỏi IC trên:
-    - Xe đạp điện 48V (350W–500W): `_____ Ω`
-    - Xe máy điện 60V (800W–1000W): `_____ Ω`
-    - Xe máy điện công suất lớn (1200W–1500W+): `_____ Ω`
+    - Xe đạp điện 48V (350W–500W): `_____ Ω` (sau trừ offset)
+    - Xe máy điện 60V (800W–1000W): `_____ Ω` (sau trừ offset)
+    - Xe máy điện công suất lớn (1200W–1500W+): `_____ Ω` (sau trừ offset)
+  - [ ] Xác nhận đồng hồ VOM tại tiệm có thang `20MΩ` / `200MΩ` hoặc có đồng hồ đo cách điện (Megohmmeter) để kiểm tra động cơ ngập nước hay không.
 
 ---
 
 ## 3. Điện áp "khi đầy", ngưỡng cắt thấp & điện áp đầu ra cục sạc chuẩn
 - **Vị trí trong code:** `data/wiring_data.js` (`batteryChargerSpecs`), `data/common_issues.js` (`issue_01_no_power`, `issue_09_cutoff_running`, `issue_11_single_weak_battery`, `issue_17_full_bars_fast_drop`), `data/decision_tree.js` (`a2_battery_voltage`, `d1_charger_output`, `d3_individual_cells`), `data/lessons.js` (`lesson_03_battery`, `lesson_07_load_lithium`).
 - **Lý do cần xác minh:** Điện áp "đầy" khác nhau rõ rệt giữa lúc **vừa rút sạc** (áp bề mặt cao hơn) và **sau khi nghỉ 1–2 giờ**, cũng khác giữa **ắc quy chì thường**, **ắc quy Graphene (TTFAR)** và **Pin Lithium / LFP**.
-- **Cần đo thực tế tại tiệm (DC 200V & DC 20V):**
-  - [ ] Bộ **48V – 12Ah / 20Ah** (4 bình mới): Sau sạc đầy nghỉ 1h = `_____ V` | Đầu ra cục sạc (không tải) = `_____ V` | Tải kéo ga = `_____ V`.
-  - [ ] Bộ **60V – 20Ah** (5 bình mới, chì vs Graphene): Sau sạc đầy nghỉ 1h = `_____ V` | Đầu ra cục sạc = `_____ V` | Tải kéo ga = `_____ V`.
-  - [ ] Bộ **72V – 20Ah** (6 bình mới): Sau sạc đầy nghỉ 1h = `_____ V` | Đầu ra cục sạc = `_____ V` | Tải kéo ga = `_____ V`.
+- **Cần đo thực tế tại tiệm (DC 200V & DC 20V — tách rõ 2 trạng thái "vừa sạc xong" và "nghỉ sau vài giờ"):**
+  - [ ] Bộ **48V – 12Ah / 20Ah** (4 bình mới): Vừa rút sạc = `_____ V` | Nghỉ 2–4h = `_____ V` | Đầu ra cục sạc = `_____ V` | Tải kéo ga = `_____ V`.
+  - [ ] Bộ **60V – 20Ah** (5 bình mới, chì vs Graphene): Vừa rút sạc = `_____ V` | Nghỉ 2–4h = `_____ V` | Đầu ra cục sạc = `_____ V` | Tải kéo ga = `_____ V`.
+  - [ ] Bộ **72V – 20Ah** (6 bình mới): Vừa rút sạc = `_____ V` | Nghỉ 2–4h = `_____ V` | Đầu ra cục sạc = `_____ V` | Tải kéo ga = `_____ V`.
   - [ ] Ngưỡng điện áp IC tự cắt bảo vệ bình thực tế đo được trên xe tại tiệm: 48V = `_____ V` | 60V = `_____ V` | 72V = `_____ V`.
 
 ---
@@ -90,3 +91,28 @@ File này tổng hợp toàn bộ các thông số kỹ thuật điện, quy ư�
 | 4 | `04_hop_chia_3pha.jpg` | Hộp chia 3 dây pha đã mở nắp thấy rõ 3 ốc siết cốt (Vàng / Xanh lá / Xanh dương) | Chụp thẳng từ trên xuống hộp chia 3 cực đã mở nắp nhựa |
 | 5 | `05_cuc_binh_cb_tong.jpg` | Cực dương (+), âm (−) tổng bộ bình, dây cầu nối tiếp và CB tổng (Aptomat) | Góc cao bao quát toàn bộ hộc bình và CB trong cùng 1 khung hình |
 | 6 | `06_bo_day_doi_nguon_12v.jpg` | Thân cục nhôm đổi nguồn 12V (rõ tem thông số) và giắc 3 dây Đỏ – Đen – Vàng | Kéo cục đổi nguồn ra chỗ sáng, chụp cận cả thân tem và giắc 3 dây |
+
+---
+
+## 9. Tiết diện dây tải lớn, Cầu chì & CB loại DC theo công suất (Mới bổ sung Giai đoạn 7)
+- **Vị trí trong code:** `data/lessons.js` (`lesson_14_wire_gauge_dc_cb`), `data/wiring_data.js` (`ebike48.main_power`, `scooter_common.main_power`), `data/common_issues.js` (`issue_18_melted_connector`).
+- **Lý do cần xác minh:** Đã bỏ con số cố định `2.5–4mm²` / `4mm²` và chuyển sang nguyên tắc chọn theo công suất/dòng tải và lõi dây zin. Cần đo xác minh thực tế trên các nhóm xe đang làm tại tiệm để điền bảng chuẩn:
+  - [ ] Nhóm **250W–500W (48V)**: Dòng giới hạn ghi trên tem IC = `_____ A` | Tiết diện lõi dây zin = `_____ mm²` | Định mức CB DC / cầu chì thực tế = `_____ A (DC)`.
+  - [ ] Nhóm **800W–1200W (48V–60V)**: Dòng giới hạn trên tem IC = `_____ A` | Tiết diện lõi dây zin = `_____ mm²` | Định mức CB DC thực tế = `_____ A (DC)`.
+  - [ ] Nhóm **≥ 1500W (60V–72V)**: Dòng giới hạn trên tem IC = `_____ A` | Tiết diện lõi dây zin = `_____ mm²` | Định mức CB DC thực tế = `_____ A (DC)`.
+
+---
+
+## 10. Các thông số thực chiến bổ sung ở Giai đoạn 7 (Bài 11 – Bài 16)
+- **Vị trí trong code:** `data/lessons.js` (`lesson_11_phase_hall_order` → `lesson_16_dc_clamp_meter`).
+- **Cần đo thực tế tạo mốc tham chiếu tại tiệm (hiện để mức tương đối / `unverified`):**
+  - [ ] **Kìm đo dòng DC (Bài 11 & Bài 16):** Đo dòng chạy không tải (trên chân chống giữa) và dòng đỉnh khi kéo tải chuẩn của xe khỏe:
+    - Xe đạp điện 48V (350W–500W): Không tải = `_____ A` | Kéo tải = `_____ A`.
+    - Xe máy điện 60V (800W–1200W): Không tải = `_____ A` | Kéo tải = `_____ A`.
+    - Xe công suất lớn 72V (≥1500W): Không tải = `_____ A` | Kéo tải = `_____ A`.
+  - [ ] **Động cơ chổi than đời cũ (Bài 12):** Ghi lại điện trở 2 dây đo thực tế (trừ offset que đo) và chiều dài chổi than tối thiểu cần thay cho các mẫu xe cũ còn gặp tại tiệm.
+  - [ ] **Nạp mồi chống tia lửa IC (Bài 15):** Thử thực tế điện trở công suất / bóng đèn sợi đốt nạp mồi (ví dụ 220V hoặc 48V–72V) tại tiệm và ghi lại thông số an toàn, thời gian nạp tụ.
+  - [ ] **An toàn cháy Pin Lithium (Bài 7 & Bài 17):** Đã xác minh trực tiếp 3 nguồn chính thức ngày `21/12/2026` (HTTP 200):
+    - NFPA: `https://www.nfpa.org/education-and-research/energy-transition/lithium-Ion-batteries`
+    - USFA / FEMA: `https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/batteries/`
+    - FDNY Smart: `https://www.fdnysmart.org/be-fdnysmart-when-using-any-devices-powered-by-lithium-ion-batteries/`

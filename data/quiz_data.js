@@ -25,10 +25,10 @@
       },
       {
         minPercent: 0,
-        title: 'Chưa an toàn — Cần học lại Lộ trình 10 bài trước khi đụng xe khách!',
+        title: 'Chưa an toàn — Cần học kỹ lại Lộ trình bài học trước khi đụng xe khách!',
         badge: 'Cần ôn lại',
         color: 'red',
-        advice: 'Đừng vội tháo xe khách ngay! Hãy quay lại tab "Bài học (10)" thực hành VOM ảo, tay ga ảo và đo tải rồi vào thử lại nhé.'
+        advice: 'Đừng vội tháo xe khách ngay! Hãy quay lại tab "Bài học" thực hành VOM ảo, tay ga ảo và đo tải rồi vào thử lại nhé.'
       }
     ],
     questions: [
@@ -55,14 +55,14 @@
             label: 'B',
             text: 'Vặn về thang V⎓ DC 200V (điện áp một chiều, ngưỡng lớn hơn 48V).',
             isCorrect: true,
-            explanation: 'Chính xác! Bộ 4 bình 48V khi sạc đầy đạt khoảng 53V–54V (điện một chiều DC), nên bắt buộc chọn thang DC 200V để đọc chính xác và bảo vệ an toàn cho đồng hồ VOM.'
+            explanation: 'Chính xác! Bộ 4 bình 48V khi sạc đầy đạt khoảng ~54V–55V lúc vừa rút sạc (và ổn định khoảng ~51V–52.4V sau khi nghỉ vài giờ, điện một chiều DC), nên bắt buộc chọn thang DC 200V để đọc chính xác và bảo vệ an toàn cho đồng hồ VOM.'
           },
           {
             id: 'c',
             label: 'C',
             text: 'Vặn về thang V⎓ DC 20V để màn hình hiện nhiều số lẻ hơn.',
             isCorrect: false,
-            consequence: 'QUÁ TẢI ĐỒNG HỒ! Áp bộ bình ~48V–54V lớn hơn gấp đôi ngưỡng 20V khiến màn hình báo quá tải ("1" hoặc "OL") và dễ làm hỏng mạch bảo vệ của VOM giá rẻ.'
+            consequence: 'QUÁ TẢI ĐỒNG HỒ! Áp bộ bình 48V (nghỉ ~51–52.4V, vừa sạc xong ~54–55V) lớn hơn gấp đôi ngưỡng 20V khiến màn hình báo quá tải ("1" hoặc "OL") và dễ làm hỏng mạch bảo vệ của VOM giá rẻ.'
           },
           {
             id: 'd',
@@ -109,7 +109,7 @@
             label: 'D',
             text: 'Bật tắt CB tổng liên tục nhiều lần để xóa chữ P trên màn hình.',
             isCorrect: false,
-            consequence: 'KHÔNG TẮT ĐƯỢC CHẾ ĐỘ P & HẠI CB! Chữ P tự bật lại mỗi khi mở khóa xe YADEA, bật tắt CB liên tục còn dễ nẹt tia lửa hỏng tiếp điểm CB.'
+            consequence: 'KHÔNG TẮT ĐƯỢC CHẾ ĐỘ P & HẠI CB! Chữ P trên nhiều đời xe YADEA tự bật lại khi mở khóa (tùy đời xe), bật tắt CB liên tục còn dễ nẹt tia lửa hỏng tiếp điểm CB.'
           }
         ],
         correctOptionId: 'b',
@@ -135,7 +135,7 @@
             label: 'B',
             text: 'Đấu nối tiếp cực (+) bình này sang (−) bình kế bên bằng 4 dây cầu nối ngắn, chừa 1 cực (+) tổng ra dây Đỏ qua CB và 1 cực (−) tổng ra dây Đen.',
             isCorrect: true,
-            explanation: 'Chuẩn bài! 5 bình 12V nối tiếp (+ nối −) cần đúng 4 dây cầu nối ở giữa để cộng dồn thành 60V (đầy thực tế ~66–67V), và dây Đỏ tổng luôn đi qua CB tổng.'
+            explanation: 'Chuẩn bài! 5 bình 12V nối tiếp (+ nối −) cần đúng 4 dây cầu nối ở giữa để cộng dồn thành 60V (vừa sạc xong ~67.5–69V, nghỉ sau vài giờ ~63.5–65.5V), và dây Đỏ tổng luôn đi qua CB tổng loại DC.'
           },
           {
             id: 'c',
@@ -497,9 +497,9 @@
           {
             id: 'b',
             label: 'B',
-            text: 'Tắt CB, tháo rời 3 dây pha khỏi IC: đo 3 cặp dây pha phải thông đều nhau (~0.3–1.5Ω), và đo từng dây pha với phần sắt trục bánh phải KHÔNG thông (OL).',
+            text: 'Tắt CB, tháo rời 3 dây pha khỏi IC, chập 2 que VOM lấy giá trị bù trước: đo 3 cặp dây pha phải thông đều và gần bằng nhau (điện trở rất nhỏ, tùy động cơ), và đo từng dây pha với phần sắt trục bánh phải KHÔNG thông trực tiếp (OL).',
             isCorrect: true,
-            explanation: 'Chuẩn kỹ thuật! 3 cuộn dây pha nối sao/tam giác luôn thông đều nhau với điện trở rất nhỏ và phải cách điện hoàn toàn (OL) với vỏ/trục sắt động cơ.'
+            explanation: 'Chuẩn kỹ thuật! Điện trở 3 cặp pha rất nhỏ và tùy động cơ nên cần chập 2 que lấy giá trị bù rồi kiểm tra 3 cặp gần bằng nhau (chênh rất ít) và không thông trực tiếp ra trục (OL). Lưu ý: thang thông mạch (bíp) không bắt được rò điện trở cao khi ẩm nước — muốn đo rò ẩm cần thang MΩ hoặc đồng hồ đo cách điện.'
           },
           {
             id: 'c',
@@ -565,7 +565,7 @@
         level: 'Thực hành VOM',
         tag: 'Sạc nóng & Lệch áp bình',
         vehicle: 'Bộ 4 bình ắc quy 48V',
-        scenario: 'Khách phản ánh cắm sạc 12 tiếng đèn vẫn đỏ rực không chuyển xanh, mở cốp thấy mùi hơi chua và ắc quy rất nóng. Đo cục sạc vẫn chuẩn 58V, đo riêng từng bình (DC 20V) thấy: Bình 1 = 13.8V, Bình 2 = 13.7V, Bình 3 = 10.6V, Bình 4 = 13.8V. Nguyên nhân gốc là gì?',
+        scenario: 'Khách phản ánh cắm sạc 12 tiếng bình rất nóng, sạc không ngắt và mở cốp có mùi hơi chua (lưu ý: không chỉ nhìn màu đèn xanh/đỏ vì quy ước màu khác nhau theo hãng sạc). Bạn đo trực tiếp bằng VOM: cục sạc vẫn chuẩn ~58V, đo từng bình (DC 20V) ngay sau khi rút sạc thấy: Bình 1 = 13.8V, Bình 2 = 13.7V, Bình 3 = 10.6V, Bình 4 = 13.8V. Nguyên nhân gốc là gì?',
         options: [
           {
             id: 'a',
@@ -586,7 +586,7 @@
             label: 'C',
             text: 'Bình 1, 2 và 4 bị hư vì điện áp cao quá 12V, chỉ có Bình 3 là còn tốt.',
             isCorrect: false,
-            consequence: 'HIỂU NGƯỢC THÔNG SỐ ẮC QUY! Bình 12V khi vừa sạc xong luôn đạt 13.0V–13.5V (khi đang bị ép quá sạc lên 13.8V); bình tụt xuống 10.6V mới chính là bình chết!'
+            consequence: 'HIỂU NGƯỢC THÔNG SỐ ẮC QUY! Bình 12V lúc vừa sạc xong thường đạt khoảng ~13.3V–13.8V (và sau khi nghỉ vài giờ ổn định khoảng ~12.7V–13.1V); bình tụt xuống 10.6V mới chính là bình chết chập ngăn!'
           },
           {
             id: 'd',
@@ -715,9 +715,9 @@
           {
             id: 'd',
             label: 'D',
-            text: 'Do bộ bình mới sạc đầy quá 54V làm IC bị thừa điện tự chạy.',
+            text: 'Do bộ bình vừa sạc xong đạt ~54–55V làm IC bị thừa điện tự chạy.',
             isCorrect: false,
-            consequence: 'KHÔNG ĐÚNG! Bộ 4 bình 48V đầy 54V là hoàn toàn bình thường, không bao giờ làm xe tự chạy.'
+            consequence: 'KHÔNG ĐÚNG! Bộ 4 bình 48V vừa sạc xong đạt ~54–55V (và ổn định ~51–52.4V sau khi nghỉ vài giờ) là hoàn toàn bình thường, không bao giờ làm xe tự chạy.'
           }
         ],
         correctOptionId: 'b',
@@ -788,9 +788,9 @@
           {
             id: 'c',
             label: 'C',
-            text: 'Hiểu rằng 0V ở giắc ngoài rất có thể do mạch BMS đang ngắt bảo vệ quá xả -> Thử cắm sạc Lithium/LFP chính hãng đúng chuẩn hoặc bàn giao kiểm tra cân bằng cell & BMS, tuyệt đối không câu tắt bỏ qua BMS.',
+            text: 'Hiểu rằng 0V ở giắc ngoài rất có thể do mạch BMS đang ngắt bảo vệ quá xả -> Thử cắm sạc Lithium/LFP chính hãng đúng chuẩn; riêng xe VinFast còn bảo hành hoặc pin LFP có CAN-bus thì KHÔNG can thiệp BMS/CAN mà chuyển trạm hãng, tuyệt đối không câu tắt bỏ qua BMS.',
             isCorrect: true,
-            explanation: 'An toàn tuyệt đối! Mạch BMS khóa ngõ ra để bảo vệ khối pin khỏi hư hại/cháy nổ khi điện áp quá thấp. Tôn trọng BMS và dùng đúng sạc chuyên dụng là nguyên tắc sống còn.'
+            explanation: 'An toàn tuyệt đối! Mạch BMS khóa ngõ ra để bảo vệ khối pin khỏi hư hại/cháy nổ khi điện áp quá thấp. Tôn trọng BMS, dùng đúng sạc chuyên dụng và chuyển trạm hãng với VinFast còn bảo hành / pin LFP có CAN-bus là nguyên tắc sống còn.'
           },
           {
             id: 'd',
@@ -823,7 +823,7 @@
             label: 'B',
             text: 'Nối dây pha bằng bấm đầu cốt đồng chắc chắn (hoặc hàn thiếc ngấu + 2 lớp gen co nhiệt), và lắp bánh sau BẮT BUỘC đặt đúng mấu long-đền chống xoay khít vào rãnh càng + hướng cổ dây chúi nhẹ xuống tránh nước.',
             isCorrect: true,
-            explanation: 'Tuyệt đỉnh thợ chuẩn! Làm đủ 2 quy tắc này giúp mối nối mát rượi ở dòng 40A–50A, trục bánh khóa cứng an toàn và không bao giờ bị nước mưa chảy theo dây vào động cơ.'
+            explanation: 'Tuyệt đỉnh thợ chuẩn! Làm đủ 2 quy tắc này giúp mối nối mát rượi khi chạy dòng tải lớn, trục bánh khóa cứng an toàn và không bao giờ bị nước mưa chảy theo dây vào động cơ.'
           },
           {
             id: 'c',

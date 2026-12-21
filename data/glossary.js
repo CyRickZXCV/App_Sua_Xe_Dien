@@ -81,9 +81,9 @@
       shortAlias: 'Cầu dao tổng chống chập',
       category: 'An toàn điện',
       matchTerms: ['CB tổng', 'Aptomat', 'CB'],
-      simpleExplain: 'Là công tắc gạt ON/OFF chịu dòng lớn (thường 32A–63A DC) gắn ngay trong cốp yên. Khi xe bị chập điện hoặc quá tải quá nặng, CB sẽ tự nhảy "tách" về OFF để cắt nguồn cứu cả xe khỏi cháy dây.',
-      workshopExample: 'Bước đầu tiên trước khi tháo IC hoặc đấu bình luôn là: Gạt CB tổng về OFF!',
-      watchOut: 'CB dùng lâu có thể cháy tiếp điểm bên trong (gạt ON nhưng đầu ra vẫn 0V) — luôn đo đầu vào & đầu ra bằng VOM.'
+      simpleExplain: 'Là công tắc gạt ON/OFF chịu dòng lớn (BẮT BUỘC dùng CB loại DC — một chiều, không dùng CB dân dụng AC) gắn ngay trong cốp yên. Khi xe bị chập điện hoặc quá tải quá nặng, CB sẽ tự nhảy "tách" về OFF để cắt nguồn cứu cả xe khỏi cháy dây.',
+      workshopExample: 'Bước đầu tiên trước khi tháo IC hoặc đấu bình luôn là: Gạt CB tổng về OFF! Khi thay CB mới, kiểm tra rõ nhãn DC và cực tính (+)/(−) trên thân CB.',
+      watchOut: 'CB dân dụng AC không dập được hồ quang điện 1 chiều DC dễ cháy nổ! Ngoài ra CB dùng lâu có thể cháy tiếp điểm bên trong (gạt ON nhưng đầu ra vẫn 0V) — luôn đo bằng VOM.'
     },
     {
       id: 'gl_ic_types',
@@ -204,6 +204,36 @@
       simpleExplain: 'Hiểu đơn giản như đường ống nước bị đóng cặn: bình mới nội trở rất nhỏ nên dòng điện chảy ra mạnh; bình cũ bị sunfat hóa (đóng cặn chì) làm nội trở tăng cao → đứng yên vẫn đủ 12.6V nhưng kéo ga là tụt áp ngay.',
       workshopExample: 'Bình có nội trở cao thường sạc rất mau đầy (mới cắm 30 phút đã báo xanh) nhưng chạy vài trăm mét là tụt sạch.',
       watchOut: 'Đồng hồ VOM thường không đo trực tiếp được nội trở — hãy kiểm tra bằng phép đo tải!'
+    },
+    {
+      id: 'gl_dc_clamp_meter',
+      term: 'Kìm đo dòng DC',
+      shortAlias: 'Ampe kìm một chiều (DCA / A⎓)',
+      category: 'Đo VOM',
+      matchTerms: ['kìm đo dòng DC', 'kìm dòng DC', 'ampe kìm'],
+      simpleExplain: 'Là đồng hồ dạng hàm kẹp đo được cường độ dòng điện một chiều (Ampe — ký hiệu A⎓) mà không cần cắt dây điện. Rất mạnh khi dùng cùng VOM để tách kẹt phanh, chập pha hay bình chai.',
+      workshopExample: 'Kẹp kìm đo dòng DC vào duy nhất 1 dây Đỏ tổng (nhớ bấm ZERO trước): nếu áp sụt thảm mà dòng thấp là bình chai; dòng không tải cao là kẹt phanh hoặc lỗi động cơ/pha–Hall.',
+      watchOut: 'Kìm chỉ đo dòng AC (xoay chiều) KHÔNG đo được dòng điện bình xe điện; không bao giờ kẹp cả 2 dây Đỏ và Đen cùng lúc.'
+    },
+    {
+      id: 'gl_brushed_commutator',
+      term: 'Chổi than & Vành góp',
+      shortAlias: 'Bộ tiếp điện trong động cơ 2 dây đời cũ',
+      category: 'Động cơ & Tay ga',
+      matchTerms: ['chổi than', 'vành góp', 'cổ góp'],
+      simpleExplain: 'Trong động cơ chổi than đời cũ (chỉ 2 dây, không có mắt Hall), cặp viên than ép sát vào vành góp bằng đồng đang quay để dẫn điện vào cuộn dây. Sau thời gian dài viên than bị mòn ngắn đi và bụi than bám khe đồng làm mô-tơ yếu hoặc chập chờn.',
+      workshopExample: 'Xe đạp điện đời cũ vặn ga lúc chạy lúc không, gõ nhẹ vào vỏ mô-tơ lại quay → rất hay bị mòn hết chổi than hoặc kẹt lò xo ép than.',
+      watchOut: 'Tắt CB và rút nguồn trước khi mở nắp động cơ; đeo khẩu trang tránh hít bụi than.'
+    },
+    {
+      id: 'gl_megohmmeter',
+      term: 'Đồng hồ đo cách điện (Megohmmeter)',
+      shortAlias: 'Dụng cụ đo rò ẩm điện trở cao (MΩ)',
+      category: 'Đo VOM',
+      matchTerms: ['đồng hồ đo cách điện', 'Megohmmeter', 'thang MΩ'],
+      simpleExplain: 'Là dụng cụ đo điện trở cách điện rất lớn (đơn vị MΩ — triệu Ohm) để phát hiện tình trạng cuộn dây động cơ bị ẩm nước hoặc suy giảm lớp men cách điện mà thang thông mạch (còi bíp) thông thường không bắt được.',
+      workshopExample: 'Xe ngập nước đo thang thông mạch không kêu bíp nhưng vẫn hay giật/rò điện → cần sấy thật khô cuộn dây và kiểm tra lại bằng thang MΩ hoặc đồng hồ đo cách điện chuyên dụng.',
+      watchOut: 'BẮT BUỘC tháo rời hoàn toàn bó dây động cơ khỏi IC và ngắt điện trước khi đo cách điện.'
     }
   ];
 })();

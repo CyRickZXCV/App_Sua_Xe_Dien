@@ -47,11 +47,11 @@
       shape: '4–6 bình hộp chữ nhật đấu nối tiếp (+ nối -) thành 48V/60V/72V; CB tổng là công tắc gạt ON/OFF màu đen/trắng.',
       location: 'Hay giấu dưới sàn để chân (xe đạp điện 48V, 133S) hoặc hộc đáy cốp dưới yên (YADEA, VinFast); CB tổng nằm ngay trong cốp yên.',
       vomRange: 'V⎓ DC 200V',
-      quickSpec: '4 bình đầy ~53–54V (ngắt ở ~42V). Đo từng bình (DC 20V): ≥12.5V đứng yên và ≥11.0V khi kéo tải!',
+      quickSpec: '4 bình 48V: vừa sạc xong ~54–55V | nghỉ vài giờ ~51–52.4V (ngắt ở ~42V). Đo từng bình (DC 20V): nghỉ đầy ~12.7–13.1V, kéo tải giữ ≥11.0V!',
       confidence: 'unverified',
       appliesTo: 'Bộ 4 bình ắc quy chì 48V (12Ah/20Ah); loại 60V/72V và pin Lithium có ngưỡng khác',
-      source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
-      referenceNote: 'Tham khảo, tùy loại bình (chì/Graphene/LFP) và thời điểm đo sau sạc'
+      source: 'Kiến thức chung - cần đo xác minh (TODO_XAC_MINH.md)',
+      referenceNote: 'Tách rõ 2 trạng thái vừa sạc xong (áp bề mặt cao hơn) vs nghỉ sau vài giờ; tùy loại bình chì / Graphene / LFP'
     },
     {
       id: 'hotspot_ic_dcdc',
@@ -79,11 +79,11 @@
       shape: 'Động cơ đùm tròn nằm kín giữa mâm bánh sau; 1 bó dây đen dày (3 dây pha to + 5 dây Hall nhỏ) chui ra từ lỗ giữa trục bánh.',
       location: 'Nằm trong bánh sau; hộp chia 3 dây pha và giắc 5 chân Hall thường đặt ở đáy cốp yên hoặc dọc càng sau.',
       vomRange: 'Ω 200Ω & DC 20V',
-      quickSpec: 'Tắt điện đo 3 cặp pha thông đều ~0.3–1.5Ω, không chạm trục; Bật điện quay chậm bánh 3 dây Hall nhảy đều 0V ↔ ~4.8V.',
+      quickSpec: 'Tắt điện, chập 2 que VOM lấy giá trị bù rồi đo 3 cặp pha phải gần bằng nhau (chênh rất ít) và không chạm vỏ trực tiếp (rò ẩm cần thang MΩ / đồng hồ đo cách điện); Bật điện quay chậm bánh 3 dây Hall nhảy đều 0V ↔ ~4.8V.',
       confidence: 'unverified',
       appliesTo: 'Động cơ không chổi than (BLDC) 3 pha có 5 dây cảm biến Hall',
-      source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
-      referenceNote: 'Tham khảo, tùy loại động cơ và điện trở que đo VOM (~0.3–1.5Ω cần đo xác minh)'
+      source: 'Kiến thức chung - cần đo xác minh (TODO_XAC_MINH.md)',
+      referenceNote: 'Giá trị điện trở pha tuyệt đối tùy động cơ — luôn chập 2 que lấy giá trị bù; thang bíp không bắt được rò ẩm điện trở cao (cần thang MΩ / Megohmmeter)'
     }
   ];
 
@@ -95,7 +95,7 @@
         id: 'ebike48',
         name: 'Xe đạp điện 48V',
         subtitle: 'Asama, Hitasa, Martin 107, Nijia, 133S (4 bình 12V = 48V)',
-        systemVoltage: '48V DC (Đầy: ~53–54V | Cắt áp thấp: ~42V)',
+        systemVoltage: '48V DC (Vừa sạc xong ~54–55V | Nghỉ vài giờ ~51–52.4V | Cắt áp thấp ~42V)',
         generalNote: 'Đa số dùng IC phổ thông 350W–500W, bố trí dây khá chuẩn theo quy ước Trung Quốc. Hay gãy ngầm dây ở vùng cổ lái và trục bánh sau.',
         confidence: 'unverified',
         appliesTo: 'Xe đạp điện 48V phổ thông',
@@ -118,7 +118,7 @@
                 source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 referenceNote: 'Tham khảo, tùy loại bình (chì thường / Graphene / LFP) và thời điểm đo sau sạc',
                 faultSpec: '0V hoặc < 42V',
-                note: 'Dây tiết diện lớn nhất (2.5–4mm²). Tắt CB trước khi tháo lắp!'
+                note: 'Dây tiết diện lớn nhất trên xe — chọn tiết diện dây đồng tương đương hoặc lớn hơn dây zin theo công suất động cơ (cần xác minh theo công suất — xem Bài 14). Tắt CB trước khi tháo lắp!'
               },
               {
                 id: 'wire_ebike48_main_power_den_to',
@@ -167,12 +167,12 @@
                 hex: '#eab308',
                 function: 'Pha A động cơ',
                 vomRange: 'Ω 200Ω',
-                normalSpec: 'Thông đều với Xanh lá & Xanh dương (~0.5–1.5Ω)',
-                confidence: 'unverified',
-                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
-                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
-                referenceNote: 'Tham khảo, tùy loại động cơ và điện trở que đo VOM (~0.3–1.5Ω cần đo xác minh)',
-                faultSpec: 'Đứt mạch (OL) hoặc chạm vỏ trục (0Ω ra sườn)',
+                normalSpec: '3 cặp pha thông đều và gần bằng nhau (điện trở rất nhỏ — chập 2 que VOM lấy giá trị bù trước khi đo)',
+                confidence: 'typical',
+                appliesTo: 'Xe đạp điện 48V (giá trị điện trở tuyệt đối tùy từng động cơ)',
+                source: 'Kiến thức chung - cần đo xác minh (TODO_XAC_MINH.md)',
+                referenceNote: 'Giá trị tuyệt đối tùy động cơ — chập 2 que lấy giá trị bù; đo rò ẩm điện trở cao cần thang MΩ / đồng hồ đo cách điện (cần dụng cụ riêng)',
+                faultSpec: 'Đứt mạch (OL), lệch hẳn 1 cặp, hoặc chạm vỏ trực tiếp (rò ẩm không kêu bíp — cần thang MΩ / Megohmmeter)',
                 note: 'Nối qua hộp chia pha 3 ốc; siết chặt tránh mô-ve nóng chảy.'
               },
               {
@@ -181,12 +181,12 @@
                 hex: '#22c55e',
                 function: 'Pha B động cơ',
                 vomRange: 'Ω 200Ω',
-                normalSpec: 'Thông đều với 2 pha còn lại (~0.5–1.5Ω)',
-                confidence: 'unverified',
-                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
-                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
-                referenceNote: 'Tham khảo, tùy loại động cơ và điện trở que đo VOM (~0.3–1.5Ω cần đo xác minh)',
-                faultSpec: 'Đứt mạch (OL) hoặc chạm vỏ trục',
+                normalSpec: 'Thông đều và gần bằng 2 pha còn lại (chênh rất ít sau khi trừ giá trị bù que đo)',
+                confidence: 'typical',
+                appliesTo: 'Xe đạp điện 48V (giá trị điện trở tuyệt đối tùy từng động cơ)',
+                source: 'Kiến thức chung - cần đo xác minh (TODO_XAC_MINH.md)',
+                referenceNote: 'Giá trị tuyệt đối tùy động cơ — chập 2 que lấy giá trị bù; đo rò ẩm điện trở cao cần thang MΩ / đồng hồ đo cách điện',
+                faultSpec: 'Đứt mạch (OL) hoặc chạm vỏ trực tiếp (rò ẩm cần kiểm tra bằng thang MΩ / đồng hồ đo cách điện)',
                 note: 'Rút cả 3 dây khỏi IC rồi quay bánh để thử chập IC.'
               },
               {
@@ -195,12 +195,12 @@
                 hex: '#3b82f6',
                 function: 'Pha C động cơ',
                 vomRange: 'Ω 200Ω',
-                normalSpec: 'Thông đều với 2 pha còn lại (~0.5–1.5Ω)',
-                confidence: 'unverified',
-                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
-                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
-                referenceNote: 'Tham khảo, tùy loại động cơ và điện trở que đo VOM (~0.3–1.5Ω cần đo xác minh)',
-                faultSpec: 'Đứt mạch (OL) hoặc chạm vỏ trục',
+                normalSpec: 'Thông đều và gần bằng 2 pha còn lại (chênh rất ít sau khi trừ giá trị bù que đo)',
+                confidence: 'typical',
+                appliesTo: 'Xe đạp điện 48V (giá trị điện trở tuyệt đối tùy từng động cơ)',
+                source: 'Kiến thức chung - cần đo xác minh (TODO_XAC_MINH.md)',
+                referenceNote: 'Giá trị tuyệt đối tùy động cơ — chập 2 que lấy giá trị bù; đo rò ẩm điện trở cao cần thang MΩ / đồng hồ đo cách điện',
+                faultSpec: 'Đứt mạch (OL) hoặc chạm vỏ trực tiếp (rò ẩm cần kiểm tra bằng thang MΩ / đồng hồ đo cách điện)',
                 note: 'Không phân biệt màu khi chạy dây học lệnh trên IC đa năng.'
               }
             ]
@@ -430,7 +430,7 @@
         name: 'Xe máy điện YADEA',
         subtitle: 'Xmen Neo, G5, Ulike, BuyE, Odora, Orla (60V / 72V TTFAR)',
         systemVoltage: '60V (5 bình) hoặc 72V (6 bình) — TTFAR Graphene',
-        generalNote: 'YADEA có nút khóa P (Parking), nhiều đời dùng công tắc chân chống điện và màn hình truyền dữ liệu 1 dây (SIF/YXT). Luôn kiểm tra chữ P trước khi tháo IC!',
+        generalNote: 'THAM KHẢO THEO ĐỜI XE (chưa kiểm chứng đủ các đời): Loại động cơ, cấu hình 60V/72V, hành vi nút P (Parking), chân chống điện và màn hình truyền dữ liệu 1 dây (SIF/YXT) thay đổi theo năm sản xuất YADEA. Luôn kiểm tra chữ P & đo VOM xác minh trước khi tháo IC!',
         confidence: 'unverified',
         appliesTo: 'YADEA (tùy từng đời xe: G5, Xmen Neo, Odora, Vekoo...)',
         source: 'Sổ tay tổng hợp xưởng (chờ đo xác minh — xem TODO_XAC_MINH.md)',
@@ -502,12 +502,13 @@
                 hex: '#eab308',
                 function: 'Pha A động cơ',
                 vomRange: 'Ω 200Ω',
-                normalSpec: 'Thông đều 2 pha kia (~0.2–1.0Ω), không chạm trục',
+                normalSpec: '3 cặp pha thông đều, gần bằng nhau (điện trở rất nhỏ — chập 2 que VOM lấy giá trị bù trước khi đo), không chạm vỏ trực tiếp',
                 confidence: 'unverified',
-                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
-                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
-                faultSpec: 'Đứt pha (OL) hoặc chạm vỏ',
-                note: 'Động cơ công suất lớn nên điện trở pha rất nhỏ (~0.3Ω).'
+                appliesTo: 'YADEA (tùy từng đời động cơ — chưa kiểm chứng đủ các đời)',
+                source: 'Kiến thức chung - cần đo xác minh (TODO_XAC_MINH.md)',
+                referenceNote: 'Giá trị tuyệt đối tùy động cơ (chập 2 que lấy giá trị bù); thang bíp không bắt được rò ẩm điện trở cao (cần thang MΩ / đồng hồ đo cách điện)',
+                faultSpec: 'Đứt pha (OL), lệch hẳn 1 cặp, hoặc chạm vỏ trực tiếp (rò ẩm cần thang MΩ / Megohmmeter)',
+                note: 'Động cơ công suất lớn nên điện trở pha rất nhỏ (giá trị tuyệt đối tùy từng đời động cơ).'
               },
               {
                 id: 'wire_yadea_three_phase_xanh_la_to',
@@ -515,11 +516,12 @@
                 hex: '#22c55e',
                 function: 'Pha B động cơ',
                 vomRange: 'Ω 200Ω',
-                normalSpec: 'Thông đều 2 pha kia (~0.2–1.0Ω)',
+                normalSpec: 'Thông đều và gần bằng 2 pha còn lại (chênh rất ít sau khi trừ giá trị bù que đo)',
                 confidence: 'unverified',
-                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
-                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
-                faultSpec: 'Đứt pha (OL) hoặc chạm vỏ',
+                appliesTo: 'YADEA (tùy từng đời động cơ — chưa kiểm chứng đủ các đời)',
+                source: 'Kiến thức chung - cần đo xác minh (TODO_XAC_MINH.md)',
+                referenceNote: 'Giá trị tuyệt đối tùy động cơ (chập 2 que lấy giá trị bù); rò ẩm cần thang MΩ / đồng hồ đo cách điện',
+                faultSpec: 'Đứt pha (OL) hoặc chạm vỏ trực tiếp (rò ẩm cần thang MΩ)',
                 note: 'Bắt buộc siết đúng cực có chụp cao su cách điện kín nước.'
               },
               {
@@ -528,11 +530,12 @@
                 hex: '#2563eb',
                 function: 'Pha C động cơ',
                 vomRange: 'Ω 200Ω',
-                normalSpec: 'Thông đều 2 pha kia (~0.2–1.0Ω)',
+                normalSpec: 'Thông đều và gần bằng 2 pha còn lại (chênh rất ít sau khi trừ giá trị bù que đo)',
                 confidence: 'unverified',
-                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
-                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
-                faultSpec: 'Đứt pha (OL) hoặc chạm vỏ',
+                appliesTo: 'YADEA (tùy từng đời động cơ — chưa kiểm chứng đủ các đời)',
+                source: 'Kiến thức chung - cần đo xác minh (TODO_XAC_MINH.md)',
+                referenceNote: 'Giá trị tuyệt đối tùy động cơ (chập 2 que lấy giá trị bù); rò ẩm cần thang MΩ / đồng hồ đo cách điện',
+                faultSpec: 'Đứt pha (OL) hoặc chạm vỏ trực tiếp (rò ẩm cần thang MΩ)',
                 note: 'Khi thay IC zin YADEA phải đấu ĐÚNG màu 3 dây pha.'
               }
             ]
@@ -692,7 +695,7 @@
         name: 'Xe máy điện VinFast',
         subtitle: 'Klara S, Feliz S, Evo200, Vento S, Ludo / Impes (48V–72V LFP/Ắc quy)',
         systemVoltage: '48V (Ludo/Impes) | 60V–72V (Klara/Feliz/Evo200 — LFP hoặc Ắc quy)',
-        generalNote: 'VinFast đời mới (pin LFP) có mạch giao tiếp CAN-bus giữa Pin (BMS) – IC (MCU) – Đồng hồ (HMI). TUYỆT ĐỐI tuân thủ an toàn Pin Lithium và không cắt nối tùy tiện dây CAN!',
+        generalNote: 'QUY TẮC BẮT BUỘC: Với xe VinFast còn bảo hành hoặc dùng Pin LFP có CAN-bus — KHÔNG can thiệp BMS/CAN, chuyển trạm hãng! (Thông số loại động cơ, điện áp từng đời và hành vi nút P mang tính tham khảo, chưa kiểm chứng đủ các đời xe VinFast).',
         confidence: 'unverified',
         appliesTo: 'VinFast (tùy từng đời xe: Feliz ắc quy vs Feliz S / Evo200 / Klara pin LFP)',
         source: 'Sổ tay tổng hợp xưởng (chờ đo xác minh — xem TODO_XAC_MINH.md)',
@@ -763,11 +766,12 @@
                 hex: '#eab308',
                 function: 'Pha U động cơ',
                 vomRange: 'Ω 200Ω',
-                normalSpec: 'Thông đều 3 cặp (~0.2–0.8Ω), không chạm trục',
+                normalSpec: '3 cặp pha thông đều, gần bằng nhau (điện trở rất nhỏ — chập 2 que VOM lấy giá trị bù trước khi đo), không chạm vỏ trực tiếp',
                 confidence: 'unverified',
-                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
-                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
-                faultSpec: 'Đứt mạch (OL) hoặc chạm vỏ trục',
+                appliesTo: 'VinFast (tùy từng đời động cơ — chưa kiểm chứng đủ các đời)',
+                source: 'Kiến thức chung - cần đo xác minh (TODO_XAC_MINH.md)',
+                referenceNote: 'Giá trị tuyệt đối tùy động cơ (chập 2 que lấy giá trị bù); thang bíp không bắt được rò ẩm điện trở cao (cần thang MΩ / đồng hồ đo cách điện)',
+                faultSpec: 'Đứt mạch (OL) hoặc chạm vỏ trực tiếp (rò ẩm cần thang MΩ / Megohmmeter)',
                 note: 'Giữ nguyên thứ tự U–V–W khi tháo lắp với IC zin.'
               },
               {
@@ -776,11 +780,12 @@
                 hex: '#22c55e',
                 function: 'Pha V động cơ',
                 vomRange: 'Ω 200Ω',
-                normalSpec: 'Thông đều 3 cặp (~0.2–0.8Ω)',
+                normalSpec: 'Thông đều và gần bằng 2 pha còn lại (chênh rất ít sau khi trừ giá trị bù que đo)',
                 confidence: 'unverified',
-                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
-                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
-                faultSpec: 'Đứt mạch (OL) hoặc chạm vỏ trục',
+                appliesTo: 'VinFast (tùy từng đời động cơ — chưa kiểm chứng đủ các đời)',
+                source: 'Kiến thức chung - cần đo xác minh (TODO_XAC_MINH.md)',
+                referenceNote: 'Giá trị tuyệt đối tùy động cơ (chập 2 que lấy giá trị bù); rò ẩm cần thang MΩ / đồng hồ đo cách điện',
+                faultSpec: 'Đứt mạch (OL) hoặc chạm vỏ trực tiếp (rò ẩm cần thang MΩ)',
                 note: 'Kiểm tra long-đền chống xoay trước khi tháo bánh sau!'
               },
               {
@@ -789,11 +794,12 @@
                 hex: '#2563eb',
                 function: 'Pha W động cơ',
                 vomRange: 'Ω 200Ω',
-                normalSpec: 'Thông đều 3 cặp (~0.2–0.8Ω)',
+                normalSpec: 'Thông đều và gần bằng 2 pha còn lại (chênh rất ít sau khi trừ giá trị bù que đo)',
                 confidence: 'unverified',
-                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
-                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
-                faultSpec: 'Đứt mạch (OL) hoặc chạm vỏ trục',
+                appliesTo: 'VinFast (tùy từng đời động cơ — chưa kiểm chứng đủ các đời)',
+                source: 'Kiến thức chung - cần đo xác minh (TODO_XAC_MINH.md)',
+                referenceNote: 'Giá trị tuyệt đối tùy động cơ (chập 2 que lấy giá trị bù); rò ẩm cần thang MΩ / đồng hồ đo cách điện',
+                faultSpec: 'Đứt mạch (OL) hoặc chạm vỏ trực tiếp (rò ẩm cần thang MΩ)',
                 note: 'Tuyệt đối không xoắn dây tay; dùng cốt bắt ốc chuẩn hãng.'
               }
             ]
@@ -942,7 +948,7 @@
                 appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
                 source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'KHÔNG độ IC đa năng bừa bãi lên xe Pin LFP có CAN-bus!',
-                note: 'CẢNH BÁO: Xe Pin LFP (Evo200, Feliz S, Klara S 2022+) cần giao tiếp CAN-bus giữa Pin và MCU — nếu tháo bỏ IC zin không có bộ giải mã CAN thì Pin sẽ tự ngắt nguồn!'
+                note: 'CẢNH BÁO: Với xe VinFast còn bảo hành hoặc dùng Pin LFP có CAN-bus (Evo200, Feliz S, Klara S...): KHÔNG can thiệp BMS/CAN, chuyển trạm hãng! Tháo IC zin không có giao tiếp CAN pin sẽ tự ngắt nguồn.'
               }
             ]
           }
@@ -961,7 +967,7 @@
           {
             id: 'main_power',
             title: '1. Cụm Nguồn chính (48V / 60V — Cốt vòng bắt ốc)',
-            desc: 'Dây đồng to 4mm² từ 4–5 bình 20Ah qua CB tổng 40A–63A xuống IC.',
+            desc: 'Dây đồng tải lớn từ 4–5 bình 20Ah qua CB tổng loại DC xuống IC (tiết diện dây & định mức CB cần chọn/xác minh theo công suất động cơ — xem Bài 14).',
             wires: [
               {
                 id: 'wire_scooter_common_main_power_do_to',
@@ -1023,12 +1029,12 @@
                 hex: '#eab308',
                 function: 'Pha A động cơ',
                 vomRange: 'Ω 200Ω',
-                normalSpec: 'Thông đều 2 pha còn lại (~0.3–1.0Ω), không chạm vỏ',
-                confidence: 'unverified',
-                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
-                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
-                referenceNote: 'Tham khảo, tùy loại động cơ và điện trở que đo VOM (~0.3–1.5Ω cần đo xác minh)',
-                faultSpec: 'Đứt pha (OL) hoặc chảy đen đầu cốt hộp chia',
+                normalSpec: '3 cặp pha thông đều và gần bằng nhau (điện trở rất nhỏ — chập 2 que VOM lấy giá trị bù trước khi đo), không chạm vỏ trực tiếp',
+                confidence: 'typical',
+                appliesTo: 'Xe máy điện phổ thông (giá trị điện trở tuyệt đối tùy từng động cơ)',
+                source: 'Kiến thức chung - cần đo xác minh (TODO_XAC_MINH.md)',
+                referenceNote: 'Giá trị tuyệt đối tùy động cơ — chập 2 que lấy giá trị bù; thang bíp không bắt được rò ẩm điện trở cao (cần thang MΩ / đồng hồ đo cách điện)',
+                faultSpec: 'Đứt pha (OL), lệch hẳn 1 cặp, hoặc chảy đen đầu cốt hộp chia',
                 note: 'Luôn dùng hộp chia sứ/nhựa chịu nhiệt có ốc siết chặt.'
               },
               {
@@ -1037,11 +1043,11 @@
                 hex: '#22c55e',
                 function: 'Pha B động cơ',
                 vomRange: 'Ω 200Ω',
-                normalSpec: 'Thông đều 2 pha còn lại (~0.3–1.0Ω)',
-                confidence: 'unverified',
-                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
-                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
-                referenceNote: 'Tham khảo, tùy loại động cơ và điện trở que đo VOM (~0.3–1.5Ω cần đo xác minh)',
+                normalSpec: 'Thông đều và gần bằng 2 pha còn lại (chênh rất ít sau khi trừ giá trị bù que đo)',
+                confidence: 'typical',
+                appliesTo: 'Xe máy điện phổ thông (giá trị điện trở tuyệt đối tùy từng động cơ)',
+                source: 'Kiến thức chung - cần đo xác minh (TODO_XAC_MINH.md)',
+                referenceNote: 'Giá trị tuyệt đối tùy động cơ — chập 2 que lấy giá trị bù; đo rò ẩm cần thang MΩ / đồng hồ đo cách điện',
                 faultSpec: 'Chập thẳng với nguồn IC (0Ω) → Chết MOSFET IC',
                 note: 'Rút rời 3 dây pha khỏi hộp chia để kiểm tra bánh khựng.'
               },
@@ -1051,11 +1057,11 @@
                 hex: '#2563eb',
                 function: 'Pha C động cơ',
                 vomRange: 'Ω 200Ω',
-                normalSpec: 'Thông đều 2 pha còn lại (~0.3–1.0Ω)',
-                confidence: 'unverified',
-                appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
-                source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
-                referenceNote: 'Tham khảo, tùy loại động cơ và điện trở que đo VOM (~0.3–1.5Ω cần đo xác minh)',
+                normalSpec: 'Thông đều và gần bằng 2 pha còn lại (chênh rất ít sau khi trừ giá trị bù que đo)',
+                confidence: 'typical',
+                appliesTo: 'Xe máy điện phổ thông (giá trị điện trở tuyệt đối tùy từng động cơ)',
+                source: 'Kiến thức chung - cần đo xác minh (TODO_XAC_MINH.md)',
+                referenceNote: 'Giá trị tuyệt đối tùy động cơ — chập 2 que lấy giá trị bù; đo rò ẩm cần thang MΩ / đồng hồ đo cách điện',
                 faultSpec: 'Đứt ngay cổ trục bánh sau do thiếu long-đền chống xoay',
                 note: 'Cắt bỏ đoạn đồng cháy xỉn trước khi bấm đầu cốt mới.'
               }
@@ -1092,7 +1098,7 @@
                 appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
                 source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Có dây đứng im 0V hoặc 5V mãi → Giật cục kêu gừ',
-                note: 'Thay IC đa năng nếu Hall chết tạm vẫn chạy được nhưng nên thay Hall cho êm.'
+                note: 'Chỉ IC đa năng có chế độ không cảm biến (sensorless) mới chạy tạm được khi rút Hall; IC zin rút Hall có thể không chạy, giật mạnh hoặc ăn dòng cao — nên thay mắt Hall chuẩn.'
               }
             ]
           },
@@ -1326,7 +1332,7 @@
                 appliesTo: 'Theo nhóm xe đang chọn (màu dây có thể khác tùy đời xe)',
                 source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
                 faultSpec: 'Lỏng/ẩm chân CAN → Xe báo lỗi ECU/Pin, không báo % pin hoặc khóa ga không chạy',
-                note: 'Không cắt nối tùy tiện cặp dây xoắn CAN; vệ sinh chân giắc bằng xịt mạch chuyên dụng.'
+                note: 'Với xe VinFast còn bảo hành hoặc pin LFP có CAN-bus: KHÔNG can thiệp BMS/CAN, chuyển trạm hãng! Không cắt nối tùy tiện cặp dây xoắn CAN.'
               }
             ]
           },
@@ -1398,52 +1404,52 @@
         type: '48V – 12Ah',
         vehicles: 'Xe đạp điện (Asama, Nijia, Hitasa, Martin 107)',
         batteryCount: '4 bình (12V-12Ah)',
-        fullVoltage: '52.8V – 54.4V',
+        fullVoltage: 'Vừa sạc xong: ~54.0–55.2V | Nghỉ vài giờ: ~50.8–52.4V',
         cutoffVoltage: '~42.0V',
         chargerOutput: '55.5V – 59.0V (1.8A–2A)',
         confidence: 'unverified',
         appliesTo: 'Ắc quy chì kín khí / Graphene (không áp dụng cho Pin Lithium/LFP)',
-        source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
-        referenceNote: 'Tham khảo, tùy loại bình và từng hãng cục sạc (áp đầy & màu đèn sạc khác nhau tùy loại)'
+        source: 'Kiến thức chung - cần đo xác minh (TODO_XAC_MINH.md)',
+        referenceNote: 'Tách rõ 2 trạng thái: vừa sạc xong (áp bề mặt cao hơn) vs nghỉ sau vài giờ (áp ổn định). Quy ước màu đèn sạc khác nhau giữa các hãng — không kết luận chỉ từ màu đèn.'
       },
       {
         id: 'batt_spec_48v_20ah',
         type: '48V – 20Ah',
         vehicles: 'Xe đạp điện lớn (133S, Giant, M133)',
         batteryCount: '4 bình (12V-20Ah)',
-        fullVoltage: '52.8V – 54.4V',
+        fullVoltage: 'Vừa sạc xong: ~54.0–55.2V | Nghỉ vài giờ: ~50.8–52.4V',
         cutoffVoltage: '~42.0V',
         chargerOutput: '55.5V – 59.2V (2.5A–3A)',
         confidence: 'unverified',
         appliesTo: 'Ắc quy chì kín khí / Graphene (không áp dụng cho Pin Lithium/LFP)',
-        source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
-        referenceNote: 'Tham khảo, tùy loại bình và từng hãng cục sạc (áp đầy & màu đèn sạc khác nhau tùy loại)'
+        source: 'Kiến thức chung - cần đo xác minh (TODO_XAC_MINH.md)',
+        referenceNote: 'Tách rõ 2 trạng thái: vừa sạc xong (áp bề mặt cao hơn) vs nghỉ sau vài giờ (áp ổn định). Quy ước màu đèn sạc khác nhau giữa các hãng — không kết luận chỉ từ màu đèn.'
       },
       {
         id: 'batt_spec_60v_20ah',
         type: '60V – 20Ah',
         vehicles: 'Xe máy điện (Xmen, Vespa, Dibao, YADEA 5 bình, Klara ắc quy)',
         batteryCount: '5 bình (12V-20Ah)',
-        fullVoltage: '66.0V – 68.0V',
+        fullVoltage: 'Vừa sạc xong: ~67.5–69.0V | Nghỉ vài giờ: ~63.5–65.5V',
         cutoffVoltage: '~52.5V',
         chargerOutput: '69.5V – 73.8V (2.5A–3A)',
         confidence: 'unverified',
         appliesTo: 'Ắc quy chì kín khí / Graphene (không áp dụng cho Pin Lithium/LFP)',
-        source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
-        referenceNote: 'Tham khảo, tùy loại bình và từng hãng cục sạc (áp đầy & màu đèn sạc khác nhau tùy loại)'
+        source: 'Kiến thức chung - cần đo xác minh (TODO_XAC_MINH.md)',
+        referenceNote: 'Tách rõ 2 trạng thái: vừa sạc xong (áp bề mặt cao hơn) vs nghỉ sau vài giờ (áp ổn định). Quy ước màu đèn sạc khác nhau giữa các hãng — không kết luận chỉ từ màu đèn.'
       },
       {
         id: 'batt_spec_72v_20ah',
         type: '72V – 20Ah',
         vehicles: 'Xe máy điện công suất lớn (YADEA 6 bình, Xmen độ 72V)',
         batteryCount: '6 bình (12V-20Ah)',
-        fullVoltage: '79.2V – 81.6V',
+        fullVoltage: 'Vừa sạc xong: ~81.0–82.8V | Nghỉ vài giờ: ~76.2–78.6V',
         cutoffVoltage: '~63.0V',
         chargerOutput: '83.5V – 88.5V (2.5A–3A)',
         confidence: 'unverified',
         appliesTo: 'Ắc quy chì kín khí / Graphene (không áp dụng cho Pin Lithium/LFP)',
-        source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
-        referenceNote: 'Tham khảo, tùy loại bình và từng hãng cục sạc (áp đầy & màu đèn sạc khác nhau tùy loại)'
+        source: 'Kiến thức chung - cần đo xác minh (TODO_XAC_MINH.md)',
+        referenceNote: 'Tách rõ 2 trạng thái: vừa sạc xong (áp bề mặt cao hơn) vs nghỉ sau vài giờ (áp ổn định). Quy ước màu đèn sạc khác nhau giữa các hãng — không kết luận chỉ từ màu đèn.'
       }
     ],
 
@@ -1490,7 +1496,7 @@
         name: 'Hình Cờ lê, Chữ ECU hoặc Biểu tượng IC',
         appliesTo: 'YADEA, VinFast, xe dùng IC giao tiếp',
         meaning: 'Lỗi IC điều tốc (MCU), mất tín hiệu dây truyền đồng hồ (SIF/CAN), hoặc chập MOSFET.',
-        firstCheck: 'Tắt CB 20 giây reset, kiểm tra vệ sinh giắc SIF/CAN, rút 3 dây pha kiểm tra chập IC.',
+        firstCheck: 'Tắt CB 20 giây reset, vệ sinh giắc SIF/CAN, rút 3 dây pha kiểm tra chập IC. Riêng VinFast còn bảo hành / pin LFP có CAN-bus: KHÔNG can thiệp BMS/CAN, chuyển trạm hãng!',
         confidence: 'unverified',
         source: 'Tổng hợp tham khảo ban đầu — chờ xác minh tại tiệm (TODO_XAC_MINH.md)',
         referenceNote: 'Tham khảo, tùy loại đồng hồ & từng đời xe YADEA / VinFast'
@@ -1509,13 +1515,13 @@
       {
         id: 'err_code_den_ic_nhay',
         symbol: 'ĐÈN IC NHÁY',
-        name: 'Số lần nháy đèn LED đỏ trên thân IC (tùy dòng IC phổ thông / YADEA)',
-        appliesTo: 'IC có đèn LED báo lỗi',
-        meaning: '1 nháy: Quá dòng/chập pha • 2 nháy: Quá áp/thấp áp bình • 3 nháy: Lỗi mắt Hall động cơ • 4 nháy: Lỗi tay ga • 5 nháy: Kẹt ngắt phanh hoặc lỗi MOSFET IC.',
-        firstCheck: 'Đếm số nhịp nháy lặp lại giữa các khoảng nghỉ dài để khoanh vùng đo thẳng vào cụm lỗi tương ứng!',
+        name: 'Số lần nháy đèn LED đỏ trên thân IC (CHỈ THAM KHẢO — tùy hãng IC)',
+        appliesTo: 'IC có đèn LED báo lỗi (mã nháy khác nhau theo hãng IC)',
+        meaning: 'MÃ NHÁY KHÁC NHAU THEO HÃNG IC, chỉ tham khảo khi đúng loại IC có tài liệu! Ví dụ 1 quy ước phổ thông: 1 nháy: Quá dòng/chập pha • 2 nháy: Quá áp/thấp áp bình • 3 nháy: Mắt Hall • 4 nháy: Tay ga • 5 nháy: Ngắt phanh / MOSFET.',
+        firstCheck: 'Đếm số nhịp nháy lặp lại giữa các khoảng nghỉ dài, đối chiếu tài liệu đúng mã IC đó rồi đo VOM xác minh từng cụm (không thay linh kiện chỉ theo số nháy).',
         confidence: 'unverified',
-        source: 'Tổng hợp tham khảo ban đầu — chờ xác minh tại tiệm (TODO_XAC_MINH.md)',
-        referenceNote: 'Tham khảo, tùy loại IC (số lần nháy đèn LED khác nhau tùy hãng IC — cần đo kiểm thực tế tại tiệm)'
+        source: 'Kiến thức chung - cần đo xác minh theo từng hãng IC tại tiệm (TODO_XAC_MINH.md)',
+        referenceNote: 'Mã nháy khác nhau theo hãng IC, chỉ tham khảo khi đúng loại IC có tài liệu (chưa kiểm chứng tại tiệm)'
       }
     ]
   };
