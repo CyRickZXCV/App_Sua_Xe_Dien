@@ -1,4 +1,4 @@
-# ĐẶC TẢ DỰ ÁN: Sổ Tay Thợ Xe Điện (V2.9 — Chuẩn Thợ Mới, Nội Dung Xác Minh & Quy Trình Đo Tại Tiệm)
+# ĐẶC TẢ DỰ ÁN: Sổ Tay Thợ Xe Điện (V3.0 — Chuẩn Thợ Mới, CSS Tĩnh Tốc Độ Cao & Quy Trình Đo Tại Tiệm)
 
 ## 1. Mục tiêu & Đối tượng sử dụng
 - Web app mobile-first dành cho **thợ mới (chưa biết gì về điện)** tại cửa hàng **Hồng Sơn** và **Xuân Nguyệt**, sử dụng trực tiếp trên điện thoại màn hình nhỏ (`360px`+) tại bàn sửa xe trong điều kiện tay dính dầu mỡ và sóng mạng yếu hoặc mất mạng hoàn toàn.
@@ -10,15 +10,15 @@
 ## 2. Cấu trúc thư mục (Plug & Play)
 ```text
 App_Sua_Xe_Dien/
-├── index.html                 # Khung vỏ chính V2.9 (Header, 4 Tab Dock, Glossary Tooltip, VOM 5s Card, Lightbox, SW Update Banner)
-├── manifest.webmanifest       # Cấu hình PWA V2.9 (scope "./", 4 icon PNG any/maskable 192 & 512)
-├── sw.js                      # Service Worker ev-workshop-v2.9 (Network-First 3s cho HTML, Cache-First cho static, không cache Gemini API)
+├── index.html                 # Khung vỏ chính V3.0 (Header, 4 Tab Dock, Glossary Tooltip, VOM 5s Card, Lightbox, SW Update Banner)
+├── manifest.webmanifest       # Cấu hình PWA V3.0 (scope "./", 4 icon PNG any/maskable 192 & 512)
+├── sw.js                      # Service Worker ev-workshop-v3.0 (Network-First 3s cho HTML, Cache-First cho static, không cache Gemini API)
 ├── RULES.md                   # Luật kiến trúc, chuẩn UI/UX >=48px, ngoại lệ có điều kiện & quy trình xác minh số đo
-├── SPEC.md                    # Bản đặc tả dự án khớp thực tế V2.9
+├── SPEC.md                    # Bản đặc tả dự án khớp thực tế V3.0
 ├── TODO_XAC_MINH.md           # Danh sách thông số chưa kiểm chứng (Mục 1–10), kiểm thử AI key thật & 6 ảnh cần chụp
 ├── assets/
 │   ├── icons/                 # 4 icon PWA PNG (192/512 any & maskable sinh từ SVG tia sét)
-│   ├── vendor/                # Thư viện ghim phiên bản (Tailwind 3.4.17, Lucide 1.94.0, Driver.js 1.14.0)
+│   ├── vendor/                # Tài nguyên ghim phiên bản (tailwind.generated.css tĩnh ~58KB, Lucide 1.94.0, Driver.js 1.14.0)
 │   └── photos/                # Thư mục ảnh chụp thực tế tại xưởng (kèm README hướng dẫn chụp 6 ảnh ưu tiên)
 ├── data/                      # CHỈ CHỨA DỮ LIỆU (window.App.Data.*) — 181 ID số đo ổn định
 │   ├── decision_tree.js       # 6 nhánh cây hỏi đáp loại trừ (A–F, 30 node hỏi, 36 kết luận)
@@ -47,11 +47,13 @@ App_Sua_Xe_Dien/
     ├── audit_touch.js         # Đo nút chạm >=48px, ngoại lệ <mark>, không cuộn ngang ở 360/390/768px
     ├── audit_axe.js           # Kiểm tra WCAG 2.1 A/AA (axe-core) trên toàn bộ trạng thái sâu Dark + Light ở 360px
     ├── audit_sw.js            # Kiểm thử thật Offline reload, banner cập nhật SW, chặn localStorage & CORS Gemini
-    └── generate_icons.js      # Sinh 4 icon PWA PNG từ SVG tia sét gốc
+    ├── generate_icons.js      # Sinh 4 icon PWA PNG từ SVG tia sét gốc
+    ├── tailwind.config.js     # Cấu hình màu/font dùng để sinh lại tailwind.generated.css khi thêm class mới
+    └── tailwind.input.css     # File nguồn @tailwind base/components/utilities cho Tailwind CLI standalone
 ```
 
 ## 3. Chuẩn giao diện thực tế tại xưởng (Workshop-Friendly UI)
-- **Kiến trúc không cần build:** HTML5 + Tailwind CSS (local pinned `assets/vendor/tailwindcss-3.4.17.js`) + Lucide Icons (`1.94.0`) + Driver.js (`1.14.0`) + Vanilla JS thuần trên `window.App`. Hoạt động 100% offline qua Service Worker `sw.js` (HTML: Network-First timeout 3 giây → fallback cache; Static: Cache-First; thông báo cập nhật chỉ tải lại khi thợ bấm nút).
+- **Kiến trúc không có bước build khi chạy:** HTML5 + CSS tĩnh `assets/vendor/tailwind.generated.css` (~58KB sinh một lần bằng Tailwind CLI `3.4.17` và commit sẵn vào repo, bỏ runtime JIT 407KB) + Lucide Icons (`1.94.0`) + Driver.js (`1.14.0`) + Vanilla JS thuần trên `window.App`. Hoạt động 100% offline qua Service Worker `sw.js` (HTML: Network-First timeout 3 giây → fallback cache; Static: Cache-First; thông báo cập nhật chỉ tải lại khi thợ bấm nút).
 - **Theme & Độ tương phản:** Mặc định Dark Mode (`#0B1120` / `#111C33`) và Light Mode (`#F1F5F9` / `#FFFFFF`), đạt tương phản WCAG 2.1 AA (0 lỗi `serious`/`critical` trên `axe-core`, Lighthouse Accessibility ≥ 90).
 - **Chuẩn thao tác trên điện thoại nhỏ (`360px`):**
   - Mọi nút bấm, ô tick, tab, link tối thiểu `48px` (`min-h-[48px]`). Ngoại lệ có điều kiện cho `<mark class="ev-term-mark">` và chấm vị trí SVG được ghi rõ trong `RULES.md`.

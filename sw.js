@@ -1,6 +1,6 @@
 'use strict';
 
-var CACHE_NAME = 'ev-workshop-v2.9';
+var CACHE_NAME = 'ev-workshop-v3.0';
 var NAV_TIMEOUT_MS = 3000;
 var CORE_ASSETS = [
   './',
@@ -10,8 +10,8 @@ var CORE_ASSETS = [
   './assets/icons/icon-512.png',
   './assets/icons/icon-maskable-192.png',
   './assets/icons/icon-maskable-512.png',
+  './assets/vendor/tailwind.generated.css',
   './assets/vendor/driver.css',
-  './assets/vendor/tailwindcss-3.4.17.js',
   './assets/vendor/lucide.min.js',
   './assets/vendor/driver.js.iife.js',
   './data/decision_tree.js',

@@ -1,10 +1,10 @@
 # PROJECT RULES - Sổ Tay Thợ Xe Điện (BẮT BUỘC TUÂN THỦ)
 
 1. **Kiến trúc Module thuần (`window.App`):**
-   - KHÔNG dùng `import` / `export` (ES Modules), KHÔNG dùng bước build (npm/Vite/React/Webpack). App phải chạy trực tiếp qua `index.html` hoặc máy chủ tĩnh mà không lỗi CORS.
+   - KHÔNG dùng `import` / `export` (ES Modules), KHÔNG có bước build khi chạy (không `package.json`/`node_modules`/Vite/React/Webpack trong repo); cho phép sinh CSS tĩnh một lần bằng Tailwind CLI standalone (`assets/vendor/tailwind.generated.css`) và commit kết quả vào repo để app chạy trực tiếp qua `index.html` hoặc máy chủ tĩnh mà không lỗi CORS.
    - Mọi dữ liệu đặt trong `data/*.js` và gắn vào `window.App.Data.<tên>`.
    - Mọi tính năng đặt trong `modules/*.js` và gắn vào `window.App.Modules.<tên>` với 2 hàm chuẩn `render(containerId)` và `init()`.
-   - Thư viện giao diện (`tailwindcss`, `lucide`, `driver.js`) được ghim phiên bản tại `assets/vendor/` để app hoạt động ổn định ngay cả khi mất mạng ở xưởng (kèm `sw.js`).
+   - Thư viện giao diện (`tailwind.generated.css` sinh từ Tailwind `3.4.17`, `lucide`, `driver.js`) được ghim phiên bản tại `assets/vendor/` để app chạy nhanh trên điện thoại yếu và hoạt động ổn định 100% khi mất mạng ở xưởng (kèm `sw.js`).
 
 2. **Tách biệt Dữ liệu và Giao diện:**
    - KHÔNG viết cứng (hardcode) danh sách bệnh, màu dây, thuật ngữ, bài học, câu hỏi Quiz hay dữ liệu ảnh vào trong `index.html` hoặc `modules/*.js`.

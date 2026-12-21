@@ -104,5 +104,20 @@ Kiểm tra tự động giữa `data/media_manifest.js`, thư mục `assets/phot
    - **Định dạng:** ưu tiên lưu bản **`.webp`** kèm bản **`.jpg`** dự phòng cùng tên (ví dụ `01_vom_com_voma.webp` và `01_vom_com_voma.jpg`).
 3. Chép ảnh vào `assets/photos/` đúng tên file khai báo trong `data/media_manifest.js`.
 4. Trong `data/media_manifest.js`, cập nhật mục tương ứng: `available: true`, `verified: true`, `photographer: '<Tên người chụp>'`, `date: 'YYYY-MM-DD'`.
-5. Trong `sw.js`: thêm `'./assets/photos/<ten_file>'` vào mảng `CORE_ASSETS` và tăng `CACHE_NAME` (ví dụ `ev-workshop-v2.9.1`) để điện thoại ở xưởng tải cache offline cho ảnh mới.
+5. Trong `sw.js`: thêm `'./assets/photos/<ten_file>'` vào mảng `CORE_ASSETS` và tăng `CACHE_NAME` (ví dụ `ev-workshop-v3.0.1`) để điện thoại ở xưởng tải cache offline cho ảnh mới.
 6. Chạy lại `node tools/check_photos.js` và `node tools/validate_data.js` xác nhận đều `ok: true`.
+
+---
+
+### 8. Sinh lại file CSS Tailwind tĩnh khi thêm class giao diện mới
+Repo không chứa `package.json` hay `node_modules/` và không có bước build khi chạy. Nếu bạn thêm class Tailwind mới trong `index.html`, `modules/*.js` hoặc `data/*.js`, chạy 1 lệnh sau từ thư mục gốc để cập nhật `assets/vendor/tailwind.generated.css` (dùng Tailwind CLI v3.4.17 bản standalone hoặc `npx`):
+
+```bash
+# Cách 1: Dùng Tailwind CLI standalone (tải 1 file tailwindcss-windows-x64.exe v3.4.17)
+tailwindcss -c tools/tailwind.config.js -i tools/tailwind.input.css -o assets/vendor/tailwind.generated.css --minify
+
+# Cách 2: Dùng npx tạm thời (không tạo package.json hay node_modules trong repo)
+npx -y tailwindcss@3.4.17 -c tools/tailwind.config.js -i tools/tailwind.input.css -o assets/vendor/tailwind.generated.css --minify
+```
+
+Sau khi sinh lại CSS, tăng `CACHE_NAME` trong `sw.js` và chạy lại `node tools/audit_touch.js` + `node tools/audit_axe.js` để xác nhận không thiếu class nào.
