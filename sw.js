@@ -1,6 +1,6 @@
 'use strict';
 
-var CACHE_NAME = 'ev-workshop-v2.8.1';
+var CACHE_NAME = 'ev-workshop-v2.8.2';
 var NAV_TIMEOUT_MS = 3000;
 var CORE_ASSETS = [
   './',

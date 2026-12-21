@@ -566,7 +566,18 @@
       '  <article aria-live="polite" class="rounded-xl border-2 border-emerald-500 dark:border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/35 p-4 space-y-2.5">' +
       '    <div class="flex items-start justify-between gap-2 flex-wrap">' +
       '      <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">' + esc(active.title) + '</h3>' +
-      '      <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold border bg-sky-100 text-sky-900 border-sky-300 dark:bg-sky-950/80 dark:text-sky-200 dark:border-sky-700 shrink-0">' + esc(active.vomRange) + '</span>' +
+      '      <div class="flex items-center gap-2 flex-wrap">' +
+      '        <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold border bg-sky-100 text-sky-900 border-sky-300 dark:bg-sky-950/80 dark:text-sky-200 dark:border-sky-700 shrink-0">' + esc(active.vomRange) + '</span>' +
+      (window.App.Utils && typeof window.App.Utils.renderConfidenceBadge === 'function'
+        ? window.App.Utils.renderConfidenceBadge({
+            title: 'Thông số đo nhanh — ' + active.shortLabel,
+            confidence: active.confidence,
+            appliesTo: active.appliesTo,
+            source: active.source,
+            referenceNote: active.referenceNote
+          })
+        : '') +
+      '      </div>' +
       '    </div>' +
       '    <dl class="space-y-2 text-base leading-relaxed">' +
       '      <div><dt class="inline font-bold text-slate-900 dark:text-white">Hình dạng nhận biết: </dt><dd class="inline text-slate-800 dark:text-slate-200">' + esc(active.shape) + '</dd></div>' +

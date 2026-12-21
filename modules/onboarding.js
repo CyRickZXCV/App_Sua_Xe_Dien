@@ -50,7 +50,7 @@
       {
         element: '#app-header-brand',
         popover: {
-          title: 'Chào mừng tới Sổ Tay Thợ Xe Điện V2.8.1!',
+          title: 'Chào mừng tới Sổ Tay Thợ Xe Điện V2.8.2!',
           description: 'Sổ tay thực chiến cho thợ mới tại Hồng Sơn & Xuân Nguyệt: hoạt động cả khi mất mạng ở xưởng, đo VOM 5 giây, sơ đồ SVG vẽ từ dữ liệu thật & kho ảnh xưởng.',
           side: 'bottom',
           align: 'start'
@@ -162,7 +162,7 @@
       '      <i data-lucide="compass" aria-hidden="true" class="w-6 h-6"></i>' +
       '    </div>' +
       '    <div>' +
-      '      <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 dark:bg-emerald-500/20 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-500/40">Bắt đầu từ đây • V2.8.1</span>' +
+      '      <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 dark:bg-emerald-500/20 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-500/40">Bắt đầu từ đây • V2.8.2</span>' +
       '      <h2 id="welcome-modal-heading" class="text-lg sm:text-xl font-extrabold mt-1 leading-snug text-slate-900 dark:text-white">Bạn đang cần làm gì ngay lúc này?</h2>' +
       '    </div>' +
       '  </div>' +

@@ -516,10 +516,7 @@
               diagramType: sec.vomBox.diagramType,
               normalSpec: sec.vomBox.normal,
               faultSpec: sec.vomBox.fault,
-              confidence: sec.vomBox.confidence,
-              appliesTo: sec.vomBox.appliesTo,
-              source: sec.vomBox.source,
-              referenceNote: sec.vomBox.referenceNote
+              hideConfidenceBadge: true
             }) +
             '</div>'
           : '';
@@ -552,6 +549,16 @@
       realPhotoSlotHtml = window.App.Modules.visuals.renderMediaGallery(lesson.mediaIds, { columns: 1 });
     }
 
+    var lessonVomBoxes = (lesson.sections || [])
+      .map(function (s) { return s && s.vomBox ? s.vomBox : null; })
+      .filter(Boolean);
+    var lessonSummaryBadgeHtml = '';
+    if (lessonVomBoxes.length > 0 && window.App.Utils && typeof window.App.Utils.summarizeConfidence === 'function') {
+      lessonSummaryBadgeHtml = window.App.Utils.renderConfidenceBadge(
+        window.App.Utils.summarizeConfidence(lessonVomBoxes, 'Thông số đo VOM — Bài ' + lesson.number)
+      );
+    }
+
     return (
       '<div class="space-y-4">' +
       '  <div class="flex items-center justify-between gap-2 flex-wrap">' +
@@ -569,7 +576,10 @@
       '  </div>' +
 
       '  <article class="rounded-2xl border border-slate-200 dark:border-cyan-500/20 bg-white dark:bg-[#111C33]/90 p-4 sm:p-5 space-y-3 shadow-sm">' +
-      '    <p class="text-xs font-extrabold uppercase tracking-wider text-sky-700 dark:text-cyan-400">Bài ' + esc(lesson.number) + ' / ' + lessons.length + ' • ' + esc(lesson.duration) + '</p>' +
+      '    <div class="flex items-center justify-between gap-2 flex-wrap">' +
+      '      <p class="text-xs font-extrabold uppercase tracking-wider text-sky-700 dark:text-cyan-400">Bài ' + esc(lesson.number) + ' / ' + lessons.length + ' • ' + esc(lesson.duration) + '</p>' +
+      lessonSummaryBadgeHtml +
+      '    </div>' +
       '    <h2 class="text-xl font-extrabold text-slate-900 dark:text-white leading-snug">' + esc(lesson.title) + '</h2>' +
       '    <p class="text-base text-slate-800 dark:text-slate-200 leading-relaxed">' + rich(lesson.summary) + '</p>' +
       '    <div class="rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-300 dark:border-sky-700 p-3.5 space-y-2">' +

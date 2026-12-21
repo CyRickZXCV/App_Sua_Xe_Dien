@@ -130,9 +130,9 @@
     return '';
   }
 
-  function confidenceBadge(meta) {
-    if (window.App.Utils && typeof window.App.Utils.renderConfidenceBadge === 'function') {
-      return window.App.Utils.renderConfidenceBadge(meta);
+  function summarizeBadge(items, title) {
+    if (window.App.Utils && typeof window.App.Utils.summarizeConfidence === 'function' && typeof window.App.Utils.renderConfidenceBadge === 'function') {
+      return window.App.Utils.renderConfidenceBadge(window.App.Utils.summarizeConfidence(items, title));
     }
     return '';
   }
@@ -169,7 +169,6 @@
             '      <span class="font-mono font-extrabold text-sky-800 dark:text-cyan-300">' + esc(row.chargerOutput) + '</span>' +
             '    </div>' +
             '  </div>' +
-            confidenceBadge({ confidence: row.confidence, appliesTo: row.appliesTo || row.vehicles, source: row.source, referenceNote: row.referenceNote }) +
             '</li>'
           );
         })
@@ -183,7 +182,6 @@
             '  <th scope="row" class="py-3 px-3 text-left font-extrabold text-slate-900 dark:text-white">' +
             '    <div class="text-base">' + esc(row.type) + '</div>' +
             '    <div class="text-xs font-normal text-slate-600 dark:text-slate-300">' + esc(row.vehicles) + '</div>' +
-            '    <div class="mt-1">' + confidenceBadge({ confidence: row.confidence, referenceNote: row.referenceNote }) + '</div>' +
             '  </th>' +
             '  <td class="py-3 px-2.5 text-sm text-slate-800 dark:text-slate-200 whitespace-nowrap">' + esc(row.batteryCount) + '</td>' +
             '  <td class="py-3 px-2.5 font-mono font-extrabold text-sm text-emerald-800 dark:text-emerald-300 whitespace-nowrap">' + esc(row.fullVoltage) + '</td>' +
@@ -196,14 +194,17 @@
 
       specsHtml =
         '<section aria-labelledby="batt-specs-heading" class="rounded-2xl border border-slate-200/80 dark:border-cyan-500/20 bg-white dark:bg-[#111C33]/90 dark:backdrop-blur-md p-4 shadow-sm space-y-3">' +
-        '  <div class="flex items-center gap-2.5">' +
-        '    <span class="w-9 h-9 rounded-xl bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 flex items-center justify-center shrink-0">' +
-        '      <i data-lucide="battery-charging" aria-hidden="true" class="w-5 h-5"></i>' +
-        '    </span>' +
-        '    <div>' +
-        '      <h2 id="batt-specs-heading" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Thông số Ắc quy &amp; Bộ sạc chuẩn</h2>' +
-        '      <p class="text-sm text-slate-600 dark:text-slate-300">Đối chiếu nhanh khi đo VOM (Thang DC 200V)</p>' +
+        '  <div class="flex items-start justify-between gap-2 flex-wrap">' +
+        '    <div class="flex items-center gap-2.5">' +
+        '      <span class="w-9 h-9 rounded-xl bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 flex items-center justify-center shrink-0">' +
+        '        <i data-lucide="battery-charging" aria-hidden="true" class="w-5 h-5"></i>' +
+        '      </span>' +
+        '      <div>' +
+        '        <h2 id="batt-specs-heading" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Thông số Ắc quy &amp; Bộ sạc chuẩn</h2>' +
+        '        <p class="text-sm text-slate-600 dark:text-slate-300">Đối chiếu nhanh khi đo VOM (Thang DC 200V)</p>' +
+        '      </div>' +
         '    </div>' +
+        summarizeBadge(specs, 'Bảng thông số Ắc quy & Bộ sạc (48V / 60V / 72V)') +
         '  </div>' +
         '  <ul class="space-y-3 md:hidden">' + mobileCardsHtml + '</ul>' +
         '  <div class="hidden md:block overflow-x-auto rounded-xl border border-slate-200 dark:border-cyan-500/20">' +
@@ -250,7 +251,6 @@
             '  </div>' +
             '  <div class="text-base text-slate-800 dark:text-slate-200 leading-relaxed"><strong class="text-amber-800 dark:text-amber-300">Ý nghĩa: </strong>' + meaningFormatted + '</div>' +
             '  <p class="text-base text-slate-900 dark:text-slate-100 leading-relaxed"><strong class="text-emerald-800 dark:text-emerald-300">Kiểm tra ngay: </strong>' + rich(c.firstCheck) + '</p>' +
-            confidenceBadge({ confidence: c.confidence, appliesTo: c.appliesTo, source: c.source, referenceNote: c.referenceNote }) +
             glossaryBar(codeGlossaryText) +
             '</li>'
           );
@@ -259,14 +259,17 @@
 
       codesHtml =
         '<section aria-labelledby="error-codes-heading" class="rounded-2xl border border-slate-200/80 dark:border-cyan-500/20 bg-white dark:bg-[#111C33]/90 dark:backdrop-blur-md p-4 shadow-sm space-y-3">' +
-        '  <div class="flex items-center gap-2.5">' +
-        '    <span class="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 flex items-center justify-center shrink-0">' +
-        '      <i data-lucide="alert-triangle" aria-hidden="true" class="w-5 h-5"></i>' +
-        '    </span>' +
-        '    <div>' +
-        '      <h2 id="error-codes-heading" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Mã lỗi &amp; biểu tượng đồng hồ</h2>' +
-        '      <p class="text-sm text-slate-600 dark:text-slate-300">Ký hiệu YADEA, VinFast, đồng hồ điện tử &amp; số lần nháy đèn IC</p>' +
+        '  <div class="flex items-start justify-between gap-2 flex-wrap">' +
+        '    <div class="flex items-center gap-2.5">' +
+        '      <span class="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 flex items-center justify-center shrink-0">' +
+        '        <i data-lucide="alert-triangle" aria-hidden="true" class="w-5 h-5"></i>' +
+        '      </span>' +
+        '      <div>' +
+        '        <h2 id="error-codes-heading" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Mã lỗi &amp; biểu tượng đồng hồ</h2>' +
+        '        <p class="text-sm text-slate-600 dark:text-slate-300">Ký hiệu YADEA, VinFast, đồng hồ điện tử &amp; số lần nháy đèn IC</p>' +
+        '      </div>' +
         '    </div>' +
+        summarizeBadge(codes, 'Bảng mã lỗi đồng hồ & số nháy đèn IC') +
         '  </div>' +
         '  <ul class="grid grid-cols-1 md:grid-cols-2 gap-3">' + cardsHtml + '</ul>' +
         '</section>';
@@ -313,7 +316,6 @@
               '<span>' + rich(wire.note) + '</span>' +
               '</p>'
             : '') +
-          confidenceBadge({ confidence: wire.confidence, appliesTo: wire.appliesTo, source: wire.source, referenceNote: wire.referenceNote }) +
           '</li>'
         );
       })
@@ -389,6 +391,15 @@
       ? renderEmptyClustersHtml()
       : filteredClusters.map(renderClusterCard).join('');
 
+    var activeGroupItems = [activeGroup];
+    (activeGroup.clusters || []).forEach(function (cl) {
+      (cl.wires || []).forEach(function (w) { activeGroupItems.push(w); });
+    });
+
+    var legendHtml = window.App.Utils && typeof window.App.Utils.renderConfidenceLegendBanner === 'function'
+      ? window.App.Utils.renderConfidenceLegendBanner()
+      : '';
+
     containerRef.innerHTML =
       '<div class="space-y-4">' +
       '  <div role="note" class="rounded-2xl border-2 border-amber-400 dark:border-amber-600 bg-amber-50 dark:bg-amber-950/50 p-4 shadow-sm">' +
@@ -401,6 +412,7 @@
       '      </div>' +
       '    </div>' +
       '  </div>' +
+      legendHtml +
 
       '  <div id="wiring-bike-map-slot"></div>' +
 
@@ -414,13 +426,15 @@
       '  <div class="rounded-2xl border border-slate-200/80 dark:border-cyan-500/20 bg-white dark:bg-[#111C33]/90 dark:backdrop-blur-md p-4 shadow-sm space-y-2.5">' +
       '    <div class="flex flex-wrap items-center justify-between gap-2">' +
       '      <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">' + esc(activeGroup.name) + '</h3>' +
-      '      <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-cyan-500/15 text-slate-900 dark:text-cyan-200 border border-slate-300 dark:border-cyan-500/30">' + esc(activeGroup.systemVoltage) + '</span>' +
+      '      <div class="flex items-center gap-2 flex-wrap">' +
+      '        <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-cyan-500/15 text-slate-900 dark:text-cyan-200 border border-slate-300 dark:border-cyan-500/30">' + esc(activeGroup.systemVoltage) + '</span>' +
+      summarizeBadge(activeGroupItems, 'Bảng màu dây & thông số VOM — ' + activeGroup.name) +
+      '      </div>' +
       '    </div>' +
       '    <p class="text-base text-slate-700 dark:text-slate-200 leading-relaxed">' + esc(activeGroup.subtitle) + '</p>' +
       '    <p class="text-base text-sky-950 dark:text-cyan-100 bg-sky-50 dark:bg-cyan-950/40 border border-sky-300 dark:border-cyan-500/30 rounded-xl p-3.5 leading-relaxed">' +
       '      <strong class="font-bold">Đặc điểm hệ điện:</strong> ' + rich(activeGroup.generalNote) +
       '    </p>' +
-      confidenceBadge({ confidence: activeGroup.confidence, appliesTo: activeGroup.appliesTo || activeGroup.subtitle, source: activeGroup.source, referenceNote: activeGroup.referenceNote }) +
       glossaryBar(activeGroup.generalNote) +
       '  </div>' +
 

@@ -383,6 +383,7 @@
     // QUESTION NODE (Fixed 5-second VOM Step Card + Glossary Chips!)
     var vomCardHtml = window.App.Utils && typeof window.App.Utils.renderVomStepCard === 'function'
       ? window.App.Utils.renderVomStepCard({
+          title: node.title || branch.title,
           vomRange: node.vomRange,
           blackProbe: node.blackProbe,
           redProbe: node.redProbe,
@@ -561,10 +562,7 @@
               safetyWarning: chk.safetyWarning,
               normalSpec: chk.normalSpec,
               faultSpec: chk.faultSpec,
-              confidence: chk.confidence,
-              appliesTo: chk.appliesTo,
-              source: chk.source,
-              referenceNote: chk.referenceNote
+              hideConfidenceBadge: true
             })
           : '';
         return (
@@ -602,6 +600,13 @@
       issue.workshopTip || ''
     ].join(' ');
 
+    var issueSummaryBadgeHtml = '';
+    if (Array.isArray(issue.vomChecks) && issue.vomChecks.length > 0 && window.App.Utils && typeof window.App.Utils.summarizeConfidence === 'function') {
+      issueSummaryBadgeHtml = window.App.Utils.renderConfidenceBadge(
+        window.App.Utils.summarizeConfidence(issue.vomChecks, 'Thông số đo VOM — Ca #' + issue.number)
+      );
+    }
+
     return (
       '<div class="space-y-4">' +
       topNav +
@@ -616,7 +621,10 @@
       '  </section>' +
       glossaryBar(issueGlossaryText) +
       '  <section class="space-y-3">' +
-      '    <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-700 dark:text-cyan-300">Các bước đo VOM (đọc nhanh 5 giây)</h3>' +
+      '    <div class="flex items-center justify-between gap-2 flex-wrap">' +
+      '      <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-700 dark:text-cyan-300">Các bước đo VOM (đọc nhanh 5 giây)</h3>' +
+      issueSummaryBadgeHtml +
+      '    </div>' +
       '    <ol class="space-y-3.5">' + checksHtml + '</ol>' +
       '  </section>' +
       (!issueTipIsWarning ? tipBoxHtml : '') +
@@ -662,8 +670,12 @@
   function renderContent() {
     if (!containerRef) return;
     var showHero = !state.activeBranchId && !state.activeIssueId;
+    var legendHtml = window.App.Utils && typeof window.App.Utils.renderConfidenceLegendBanner === 'function'
+      ? window.App.Utils.renderConfidenceLegendBanner()
+      : '';
     containerRef.innerHTML =
       '<div class="space-y-4">' +
+      legendHtml +
       (showHero ? renderHeroBanner() : '') +
       renderFilterAndModeBar() +
       (state.mode === 'tree' ? renderDecisionTreeView() : renderIssuesModeView()) +

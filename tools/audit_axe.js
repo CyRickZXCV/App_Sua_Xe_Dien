@@ -227,12 +227,22 @@ async function runStatesForTheme(cdp, theme) {
     })()`);
   }
 
-  // 3. Tab 2 Wiring (with Priority Media expanded)
+  // 3. Tab 2 Wiring (with Priority Media expanded) + Confidence Detail Dialog
   await check('tab2_wiring', `(() => {
     document.getElementById('tab-btn-wiring')?.click();
     const det = document.querySelector('#panel-wiring details');
     if (det) det.open = true;
   })()`);
+
+  await check('modal_confidence_detail', `(() => {
+    const badge = document.querySelector('#panel-wiring [data-confidence-badge]');
+    if (!badge) throw new Error('Confidence summary badge not found on Tab 2');
+    badge.click();
+    if (!document.querySelector('dialog#ev-confidence-detail-dialog[open]')) {
+      throw new Error('Confidence detail dialog did not open');
+    }
+  })()`);
+  await cdp.eval(`(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); })()`);
 
   // 4. Tab 3 Lessons Roadmap + ALL 10 Lesson details
   await check('tab3_lessons_roadmap', `(() => {

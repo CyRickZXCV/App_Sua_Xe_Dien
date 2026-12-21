@@ -238,7 +238,7 @@ async function main() {
 
       // 1D. Simulated SW Version Update test
       const origSw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-      const nextSw = origSw.replace(/ev-workshop-v[\d.]+/, 'ev-workshop-v2.8.1-sim-next');
+      const nextSw = origSw.replace(/ev-workshop-v[\d.]+/, 'ev-workshop-sim-next');
       setSwOverride(nextSw);
       const loadsBeforeUpdate = pageLoads;
       await cdp.eval(`(async () => {
@@ -270,7 +270,7 @@ async function main() {
         autoReloadedBeforeClick,
         reloadsAfterClick,
         cachesAfterUpdate,
-        oldCacheDeleted: cachesAfterUpdate.length === 1 && cachesAfterUpdate[0] === 'ev-workshop-v2.8.1-sim-next'
+        oldCacheDeleted: cachesAfterUpdate.length === 1 && cachesAfterUpdate[0] === 'ev-workshop-sim-next'
       };
       report.session1Exceptions = exceptions;
     });
