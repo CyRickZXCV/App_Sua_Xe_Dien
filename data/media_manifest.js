@@ -118,7 +118,7 @@
       verified: false,
       photographer: '',
       date: '',
-      relatedLessons: ['lesson_05_hall_phase', 'lesson_09_water_wiring'],
+      relatedLessons: ['lesson_05_hall_phase', 'lesson_09_water_wiring_joint'],
       relatedDiagrams: ['phase_3wire'],
       shootGuide: {
         angle: 'Mở nắp nhựa hộp chia pha, chụp thẳng từ trên xuống thấy rõ cả 3 cọc ốc đồng và 3 đầu cốt dây to.',
@@ -149,7 +149,7 @@
       verified: false,
       photographer: '',
       date: '',
-      relatedLessons: ['lesson_03_battery', 'lesson_07_load_lithium'],
+      relatedLessons: ['lesson_03_battery_charger', 'lesson_07_load_test_lithium'],
       relatedDiagrams: ['battery_pack', 'fuse_cb'],
       shootGuide: {
         angle: 'Mở nắp hộc bình dưới sàn hoặc cốp yên, chụp góc cao bao quát toàn bộ các bình + CB tổng trong cùng 1 khung hình.',
@@ -260,7 +260,7 @@
       verified: false,
       photographer: '',
       date: '',
-      relatedLessons: ['lesson_09_water_wiring'],
+      relatedLessons: ['lesson_09_water_wiring_joint'],
       relatedDiagrams: [],
       shootGuide: {
         angle: 'Chụp cận cảnh mối bấm cốt/hàn thiếc đạt chuẩn đặt cạnh 1 giắc bị cháy mô-ve (nếu có ở tiệm).',
@@ -285,7 +285,7 @@
       verified: false,
       photographer: '',
       date: '',
-      relatedLessons: ['lesson_10_wheel_errors'],
+      relatedLessons: ['lesson_10_rear_wheel_codes'],
       relatedDiagrams: [],
       shootGuide: {
         angle: 'Chụp ngang cận cảnh bên phía có bó dây động cơ đi ra từ giữa trục bánh sau (khi đã tháo ốp nhựa che càng).',

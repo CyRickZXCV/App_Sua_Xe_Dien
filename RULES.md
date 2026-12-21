@@ -17,7 +17,9 @@
 
 4. **Chuẩn UI/UX cho thợ mới tại xưởng (tay dính dầu mỡ, điện thoại nhỏ 360px):**
    - Mọi phần tử tương tác (nút bấm, ô tick, tab, link bấm được) phải có chiều cao tối thiểu `48px` (`min-h-[48px]`).
-   - Hỗ trợ đầy đủ cả Dark Mode (mặc định) và Light Mode qua class `dark` của Tailwind CSS; đảm bảo tương phản WCAG AA trên cả 2 chế độ.
+     - *Ngoại lệ 1 — Chấm vị trí trên sơ đồ SVG (Bản đồ xe Tab 2 & Bộ đồ nghề Bài 1):* Thẻ `<svg>` đặt `aria-hidden="true"`, các điểm chấm trên hình bỏ `role="button"`/`tabindex` (chỉ giữ bấm chuột/cảm ứng bổ trợ). Không ép chấm SVG lên `48px` vì các linh kiện nằm sát nhau trên hình xe sẽ chồng lấn; đường truy cập chính cho cảm ứng, bàn phím và trình đọc màn hình là hàng nút pill `≥ 48px` ngay bên dưới sơ đồ.
+     - *Ngoại lệ 2 có điều kiện — Thuật ngữ inline `<mark class="ev-term-mark">` trong đoạn văn:* Được miễn chuẩn `48px` **CHỈ KHI** đáp ứng đủ 3 điều kiện: (a) có chip/nút `≥ 48px` tương đương ngay trong cùng bài/thẻ, (b) thao tác được bằng bàn phím (`role="button"`, `tabindex="0"`, nhấn `Enter`/`Space` mở hộp giải thích), và (c) không nằm lồng bên trong phần tử tương tác khác (`<button>`, `<a>`, `<summary>`, `<label>`).
+   - Hỗ trợ đầy đủ cả Dark Mode (mặc định) và Light Mode qua class `dark` của Tailwind CSS; đảm bảo tương phản WCAG AA trên cả 2 chế độ. Quy ước màu chữ trên nền sáng: chữ phụ dùng từ `text-slate-600` trở lên (không dùng `text-slate-500`), chữ nhấn xanh dùng từ `text-emerald-700` trở lên (không dùng `text-emerald-600`).
    - Cỡ chữ nội dung chính tối thiểu `16px` (`text-base`), không để tràn/cuộn ngang ở màn hình `360px`.
    - **An toàn đặt lên trên:** Mọi cảnh báo an toàn điện phải đặt ở **TRÊN** bước đo hoặc thao tác, không giấu ở cuối.
    - Giữ nguyên cơ chế **Khóa an toàn VOM (Safety Gate)** cho các bước đo nguồn tổng và IC.

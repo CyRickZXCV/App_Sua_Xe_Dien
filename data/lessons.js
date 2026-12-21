@@ -112,6 +112,7 @@
             'Thang Thông mạch (ký hiệu hình cái loa / sóng âm + đi-ốt) & Ohm 200Ω: Dùng kiểm tra dây có đứt ngầm không, cầu chì còn sống không, công tắc có đóng không và đo 3 dây pha động cơ.'
           ],
           vomBox: {
+            id: 'lvom_lesson_02_vom_2_hai_thang_do_quan_trong_nh',
             range: 'V⎓ DC 200V & DC 20V | Ω Thông mạch',
             normal: 'Đo áp bộ 4 bình (DC 200V): ~48V–54V | Đo dây liền (Thông mạch): kêu BÍP & báo ~0.0Ω',
             fault: 'Màn hình hiện số 1 hoặc OL khi đo áp: chọn thang quá nhỏ (vd để 20V đo bình 48V) -> Chuyển ngay lên 200V!',
@@ -176,6 +177,7 @@
             'Lưu ý sạc thông minh đời mới (VinFast, YADEA đời cao): có rơ-le bảo vệ chống chập nên đo không tải sẽ ra 0V, chỉ mở điện khi cắm vào xe có áp bình ngược.'
           ],
           vomBox: {
+            id: 'lvom_lesson_03_battery_charger_3_cach_do_kiem_tra_bo_sac_ba',
             range: 'V⎓ DC 200V',
             normal: 'Sạc 48V: ~55–59V | Sạc 60V: ~69–73.5V | Sạc 72V: ~83–88V',
             fault: 'Áp vọt quá cao (làm phồng bình) hoặc 0V trên sạc phổ thông (cháy sạc)',
@@ -224,6 +226,7 @@
             'Phép đo 2 (Kiểm tra tín hiệu vặn ga): Giữ Que Đen ở dây Đen, chuyển Que Đỏ sang dây Tín hiệu (Xanh lá). Vừa nhìn màn hình VOM vừa vặn ga từ từ từ 0% đến 100%.'
           ],
           vomBox: {
+            id: 'lvom_lesson_04_throttle_2_quy_trinh_2_phep_do_kiem_t',
             range: 'V⎓ DC 20V',
             normal: 'Thả ga: 0.8V–1.0V → Vặn hết ga: 3.6V–4.2V (tăng đều mượt)',
             fault: 'Đứng im 0V (chết cảm biến/đứt dây) | Đứng sẵn ~4.5V (đứt dây Đen hoặc chập nước)',
@@ -277,6 +280,7 @@
             'Đo cách điện vỏ: Đặt 1 que vào từng dây pha, que kia chọc vào phần sắt sạch của trục bánh xe -> Phải hoàn toàn KHÔNG thông mạch (OL). Nếu kêu bíp là cuộn dây bị chạm vỏ!'
           ],
           vomBox: {
+            id: 'lvom_lesson_05_hall_phase_2_phep_do_1_kiem_tra_3_day_p',
             range: 'Ω 200Ω / Thông mạch (ĐÃ TẮT CB)',
             normal: '3 cặp pha thông đều (~0.3–1.5Ω) | Đo ra trục sắt = OL (không chạm vỏ)',
             fault: '1 cặp báo OL (đứt dây pha) hoặc thông ra trục sắt (cháy/rò cuộn dây)',
@@ -295,6 +299,7 @@
             'Mắt Hall tốt: Khi quay bánh chậm, điện áp trên CẢ 3 dây đều phải nhảy dứt khoát liên tục giữa ~0V và ~4.8V (mức thấp ↔ mức cao). Chỉ cần 1 dây đứng im mãi ở 0V hoặc 5V là chết con mắt Hall pha đó (gây bệnh giật cục kêu gừ hoặc báo lỗi chữ M)!'
           ],
           vomBox: {
+            id: 'lvom_lesson_05_hall_phase_3_phep_do_2_kiem_tra_5_day_m',
             range: 'V⎓ DC 20V (BẬT KHÓA ON)',
             normal: 'Nguồn Đỏ–Đen: ~4.8V | Cả 3 dây Vàng/Lá/Dương đều nhảy đều 0V ↔ ~4.8V',
             fault: 'Có ít nhất 1 dây đứng im 0V hoặc 5V mãi khi xoay bánh -> Hỏng mắt Hall / đứt dây',
@@ -338,6 +343,7 @@
             'Phép đo 2 (Thang DC 20V): Giữ Que Đen ở dây Đen, đo dây VÀNG -> Chuẩn phải đạt 11.8V – 12.6V.'
           ],
           vomBox: {
+            id: 'lvom_lesson_06_converter_12v_2_so_do_3_day_chuan_cach_do',
             range: 'DC 200V (Đầu vào) | DC 20V (Đầu ra 12V)',
             blackProbe: 'Dây Đen (Mass chung) của cục đổi nguồn 12V',
             redProbe: 'Dây Đỏ (đo nguồn vào 48V–72V) rồi chuyển sang dây Vàng (đo đầu ra 12V)',
@@ -398,6 +404,7 @@
             'Đánh giá: Bình khỏe giữ áp ≥11.0V khi có tải; bình chai sẽ tụt thảm xuống dưới 10.0V (thậm chí 7V–8V). Chỉ cần 1 bình chết trong bộ là kéo sập cả xe!'
           ],
           vomBox: {
+            id: 'lvom_lesson_07_load_test_lithium_2_cach_do_tai_chuan_xac_tai',
             range: 'V⎓ DC 200V (Cả bộ) | DC 20V (Từng bình)',
             normal: 'Có tải: Bộ 48V giữ ≥ 45V | Từng bình 12V giữ ≥ 11.0V',
             fault: 'Có tải tụt dưới 42V (bộ 48V) hoặc có bình lẻ tụt < 10.0V -> Bình chai!',
@@ -456,6 +463,7 @@
             'Bước 6 — Tắt khóa điện, cắm 5 dây mắt Hall (giúp đề-pa êm và mạnh) rồi mới nối các dây phụ kiện sau cùng: Ngắt phanh, Công-tơ-mét, 3 tốc độ, Chống trộm.'
           ],
           vomBox: {
+            id: 'lvom_lesson_08_universal_ic_2_trinh_tu_6_buoc_dau_noi_ch',
             range: 'V⎓ DC 200V (Xác nhận cực nguồn)',
             blackProbe: 'Dây âm (-) tổng từ bộ bình lên',
             redProbe: 'Dây dương (+) tổng từ CB xuống trước khi cắm vào dây Đỏ to của IC',

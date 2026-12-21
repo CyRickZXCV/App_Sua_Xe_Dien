@@ -133,7 +133,7 @@
     var isQuick = state.mode === 'quick10';
     return (
       '<section aria-label="Chọn chế độ luyện Quiz" class="rounded-2xl border border-slate-200/80 dark:border-cyan-500/20 bg-white dark:bg-[#111C33]/90 dark:backdrop-blur-md p-3.5 shadow-sm space-y-2">' +
-      '  <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-vscode-muted">Chọn chế độ thử tay nghề (Kho ' + totalPool + ' tình huống)</p>' +
+      '  <p class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-vscode-muted">Chọn chế độ thử tay nghề (Kho ' + totalPool + ' tình huống)</p>' +
       '  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
       '    <button type="button" data-action="select-quiz-mode" data-quiz-mode="quick10" aria-pressed="' + (isQuick ? 'true' : 'false') + '" ' +
       '      class="min-h-[48px] px-3.5 rounded-xl border-2 font-extrabold text-sm flex items-center justify-center gap-1.5 transition-colors ' +
@@ -187,7 +187,7 @@
           '<li class="flex items-center justify-between gap-2 p-3 rounded-xl border border-slate-200 dark:border-vscode-border bg-slate-50 dark:bg-vscode-bg/70 text-xs sm:text-sm">' +
           '  <div class="min-w-0">' +
           '    <span class="font-bold text-slate-800 dark:text-slate-200">Câu ' + (idx + 1) + ': ' + esc(ans.tag) + '</span>' +
-          (ans.level ? ' <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">(' + esc(ans.level) + ')</span>' : '') +
+          (ans.level ? ' <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400">(' + esc(ans.level) + ')</span>' : '') +
           '  </div>' +
           '  <span class="font-bold px-2.5 py-0.5 rounded-lg text-xs shrink-0 ' +
           (ans.isCorrect
@@ -213,7 +213,7 @@
       '  </section>' +
 
       '  <section class="rounded-2xl border border-slate-200/80 dark:border-cyan-500/20 bg-white dark:bg-[#111C33]/90 dark:backdrop-blur-md p-4 space-y-2.5 shadow-sm">' +
-      '    <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Tổng kết các tình huống vừa làm</h3>' +
+      '    <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-400">Tổng kết các tình huống vừa làm</h3>' +
       '    <ul class="grid grid-cols-1 md:grid-cols-2 gap-2.5">' + recapHtml + '</ul>' +
       '  </section>' +
 
@@ -318,9 +318,9 @@
       renderModeBar(totalPool) +
       '  <div class="rounded-2xl border border-slate-200/80 dark:border-cyan-500/20 bg-white dark:bg-[#111C33]/90 dark:backdrop-blur-md p-3.5 shadow-sm flex items-center justify-between gap-2 flex-wrap">' +
       '    <div>' +
-      '      <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-vscode-muted">Tình huống ' + (state.currentIndex + 1) + ' / ' + total + '</p>' +
-      '      <p class="text-sm font-bold text-slate-900 dark:text-slate-100">Đúng: <span class="text-emerald-600 dark:text-emerald-400 font-mono">' + scoreSoFar + '/' + total + '</span>' +
-      (bestPct !== null ? ' <span class="text-xs font-normal text-slate-500 dark:text-slate-400">(Kỷ lục: ' + bestPct + '%)</span>' : '') +
+      '      <p class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-vscode-muted">Tình huống ' + (state.currentIndex + 1) + ' / ' + total + '</p>' +
+      '      <p class="text-sm font-bold text-slate-900 dark:text-slate-100">Đúng: <span class="text-emerald-700 dark:text-emerald-400 font-mono">' + scoreSoFar + '/' + total + '</span>' +
+      (bestPct !== null ? ' <span class="text-xs font-normal text-slate-600 dark:text-slate-400">(Kỷ lục: ' + bestPct + '%)</span>' : '') +
       '</p>' +
       '    </div>' +
       '    <button type="button" data-action="restart-quiz" class="min-h-[48px] px-3.5 rounded-xl border border-slate-300 dark:border-cyan-500/25 bg-slate-100 dark:bg-[#182744] hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">' +

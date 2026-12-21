@@ -50,7 +50,7 @@
       {
         element: '#app-header-brand',
         popover: {
-          title: 'Chào mừng tới Sổ Tay Thợ Xe Điện V2.8!',
+          title: 'Chào mừng tới Sổ Tay Thợ Xe Điện V2.8.1!',
           description: 'Sổ tay thực chiến cho thợ mới tại Hồng Sơn & Xuân Nguyệt: hoạt động cả khi mất mạng ở xưởng, đo VOM 5 giây, sơ đồ SVG vẽ từ dữ liệu thật & kho ảnh xưởng.',
           side: 'bottom',
           align: 'start'
@@ -93,7 +93,7 @@
         }
       },
       {
-        element: '#ai-assistant-slot',
+        element: '#ai-assistant-slot button',
         popover: {
           title: 'Trợ lý AI Soi Ảnh & Đồng hồ VOM',
           description: 'Gặp bệnh lạ hay bó dây cháy khó nhận diện? Bấm nút AI để chụp ảnh trực tiếp bằng điện thoại — AI hướng dẫn đo VOM theo 4 mục an toàn.',
@@ -102,7 +102,7 @@
         }
       },
       {
-        element: '#onboarding-tour-slot',
+        element: '#onboarding-tour-slot button',
         popover: {
           title: 'Nút ? mở lại hướng dẫn bất cứ lúc nào',
           description: 'Bấm nút dấu hỏi (?) ở góc trên bất cứ khi nào bạn muốn chạy lại hướng dẫn này. Chúc bạn sớm lên tay nghề!',
@@ -128,6 +128,13 @@
         prevBtnText: '← Quay lại',
         doneBtnText: 'Bắt đầu ngay!',
         popoverClass: 'ev-driver-popover',
+        onHighlighted: function (el) {
+          if (el && el.tagName === 'DIV') {
+            el.removeAttribute('aria-expanded');
+            el.removeAttribute('aria-controls');
+            el.removeAttribute('aria-haspopup');
+          }
+        },
         steps: tourSteps
       });
       driverObj.drive();
@@ -155,7 +162,7 @@
       '      <i data-lucide="compass" aria-hidden="true" class="w-6 h-6"></i>' +
       '    </div>' +
       '    <div>' +
-      '      <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 dark:bg-emerald-500/20 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-500/40">Bắt đầu từ đây • V2.8</span>' +
+      '      <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 dark:bg-emerald-500/20 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-500/40">Bắt đầu từ đây • V2.8.1</span>' +
       '      <h2 id="welcome-modal-heading" class="text-lg sm:text-xl font-extrabold mt-1 leading-snug text-slate-900 dark:text-white">Bạn đang cần làm gì ngay lúc này?</h2>' +
       '    </div>' +
       '  </div>' +

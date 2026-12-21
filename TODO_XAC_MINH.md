@@ -70,7 +70,16 @@ File này tổng hợp toàn bộ các thông số kỹ thuật điện, quy ư�
 
 ---
 
-## 7. Danh sách 6 ảnh thực tế ưu tiên cần chụp tại tiệm (`assets/photos/`)
+## 7. Kiểm thử AI Soi Ảnh bằng API Key thật của chủ tiệm (`modules/ai_assistant.js`)
+- **Thay đổi ở V2.8.1:** Đã chuyển cách truyền API Key từ URL query `?key=` sang HTTP Header `'x-goog-api-key'` (đã kiểm thử CORS preflight `OPTIONS` từ trình duyệt qua `generativelanguage.googleapis.com` trả về `200 OK` với `access-control-allow-headers: content-type, x-goog-api-key`).
+- **Cần chủ tiệm xác minh thực tế bằng API Key thật từ Google AI Studio:**
+  - [ ] Dán API Key thật vào modal **AI Soi Ảnh & VOM**, bấm Lưu Key và gửi 1 ảnh linh kiện hoặc mô tả triệu chứng với model mặc định **`gemini-4-hydrogen`**.
+  - [ ] Thử gọi với **`gemini-3.5-flash-lite`** và **`gemini-4-carbon`** (lưu ý: một số model như `gemini-4-carbon` có thể yêu cầu bật thanh toán trong Google AI Studio; nếu gặp lỗi 403/404/429 chọn lại `gemini-4-hydrogen`).
+  - [ ] Xác nhận nút **"Lưu ca này sang Nhật ký"** đổ đủ dữ liệu sang Tab 4.
+
+---
+
+## 8. Danh sách 6 ảnh thực tế ưu tiên cần chụp tại tiệm (`assets/photos/`)
 *(Chi tiết hướng dẫn ánh sáng & điểm chú thích SVG nằm trong `data/media_manifest.js`)*
 
 | STT | Tên file lưu trong `assets/photos/` | Nội dung cần chụp | Góc chụp đề xuất |

@@ -321,7 +321,7 @@
             '    <div class="flex items-start justify-between gap-2">' +
             '      <div class="flex flex-wrap items-center gap-2">' +
             '        <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-sky-100 text-sky-900 dark:bg-cyan-500/15 dark:text-cyan-300 border border-sky-300 dark:border-cyan-500/30">' + esc(item.vehicle) + '</span>' +
-            '        <time class="text-xs font-mono text-slate-500 dark:text-slate-400">' + esc(item.displayDate || formatDateTime(item.createdAt)) + '</time>' +
+            '        <time class="text-xs font-mono text-slate-600 dark:text-slate-400">' + esc(item.displayDate || formatDateTime(item.createdAt)) + '</time>' +
             '      </div>' +
             '      <button type="button" data-action="request-delete-log" data-log-id="' + esc(item.id) + '" ' +
             '        aria-label="Xóa ca bệnh ' + esc(item.symptom) + '" ' +
@@ -378,7 +378,7 @@
       '    <div class="flex items-center justify-between gap-2 flex-wrap">' +
       '      <div>' +
       '        <h2 class="text-base font-extrabold text-slate-900 dark:text-white">Nhật ký ca bệnh thực tế (' + state.logs.length + ')</h2>' +
-      '        <p class="text-xs text-slate-500 dark:text-slate-400">Lưu trên máy &amp; hỗ trợ sao lưu sang file JSON.</p>' +
+      '        <p class="text-xs text-slate-600 dark:text-slate-400">Lưu trên máy &amp; hỗ trợ sao lưu sang file JSON.</p>' +
       '      </div>' +
       '      <button type="button" data-action="toggle-case-form" aria-expanded="' + (state.formOpen ? 'true' : 'false') + '" ' +
       '        class="min-h-[48px] px-4 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-bold text-sm">' +
@@ -441,16 +441,16 @@
         : '') +
 
       '  <search>' +
-      '    <label for="case-search-input" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Tìm kiếm trong nhật ký đã lưu</label>' +
+      '    <label for="case-search-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Tìm kiếm trong nhật ký đã lưu</label>' +
       '    <div class="relative">' +
       '      <input id="case-search-input" type="search" value="' + esc(state.searchQuery) + '" ' +
       '        placeholder="Tìm theo tên xe, triệu chứng, nguyên nhân, linh kiện..." ' +
       '        class="w-full min-h-[48px] pl-4 pr-14 rounded-xl border border-slate-300 dark:border-cyan-500/25 ' +
-      '        bg-white dark:bg-[#111C33]/90 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 ' +
+      '        bg-white dark:bg-[#111C33]/90 text-slate-900 dark:text-slate-100 placeholder:text-slate-600 dark:placeholder:text-slate-400 ' +
       '        focus:outline-none focus:ring-2 focus:ring-cyan-500 text-base sm:text-sm [&::-webkit-search-cancel-button]:hidden">' +
       '      <button type="button" data-action="clear-log-search" aria-label="Xóa tìm kiếm"' +
       (state.searchQuery ? '' : ' hidden') +
-      ' class="absolute right-0.5 top-1/2 -translate-y-1/2 min-h-[48px] min-w-[48px] rounded-xl text-slate-500 hover:text-slate-900 dark:hover:text-white flex items-center justify-center font-bold">✕</button>' +
+      ' class="absolute right-0.5 top-1/2 -translate-y-1/2 min-h-[48px] min-w-[48px] rounded-xl text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white flex items-center justify-center font-bold">✕</button>' +
       '    </div>' +
       '  </search>' +
 

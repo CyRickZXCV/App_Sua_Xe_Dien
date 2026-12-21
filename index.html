@@ -5,14 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0B1120">
+  <meta name="description" content="Sổ tay sửa xe điện offline cho thợ mới: bắt bệnh từng bước, đo đồng hồ VOM 5 giây, tra màu dây, 10 bài học và nhật ký ca bệnh.">
   <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2306b6d4'/%3E%3Cstop offset='1' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M36 10L16 36h14l-2 18 20-26H34l2-18z' fill='%23fff'/%3E%3C/svg%3E">
-  <title>Sổ Tay Thợ Xe Điện — Hồng Sơn &amp; Xuân Nguyệt (V2.8)</title>
+  <title>Sổ Tay Thợ Xe Điện — Hồng Sơn &amp; Xuân Nguyệt (V2.8.1)</title>
 
-  <!-- Vietnamese-optimized Google Font (gracefully falls back to system-ui offline) -->
+  <!-- Vietnamese-optimized Google Font (non-render-blocking, font-display: swap, falls back to system-ui offline) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"></noscript>
 
   <!-- FOUC prevention: sync saved theme before first paint (defaults to Dark Mode) -->
   <script>
@@ -30,7 +33,8 @@
   </script>
 
   <!-- Pinned Local Vendor Assets (100% offline-ready in workshop, zero @latest CDN risk) -->
-  <link rel="stylesheet" href="assets/vendor/driver.css">
+  <link rel="stylesheet" href="assets/vendor/driver.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="assets/vendor/driver.css"></noscript>
   <script src="assets/vendor/tailwindcss-3.4.17.js"></script>
   <script>
     tailwind.config = {
@@ -222,20 +226,27 @@
       cursor: pointer;
     }
 
-    /* Inline glossary highlight mark */
+    /* Inline glossary highlight mark (keyboard-accessible button paired with >=48px glossary chips) */
     mark.ev-term-mark {
       background: transparent;
       color: inherit;
       font-weight: 700;
-      text-decoration: underline dotted 2px #0284c7;
+      text-decoration: underline dotted 2px #0369a1;
       text-underline-offset: 4px;
       cursor: pointer;
       border-radius: 0.25rem;
       padding: 0 0.1rem;
     }
+    mark.ev-term-mark:focus-visible {
+      outline: 2px solid #0369a1;
+      outline-offset: 2px;
+    }
     .dark mark.ev-term-mark {
       text-decoration-color: #22d3ee;
       color: #a5f3fc;
+    }
+    .dark mark.ev-term-mark:focus-visible {
+      outline-color: #22d3ee;
     }
 
     /* Touch usability for workshop screens */
@@ -263,7 +274,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
             <h1 class="text-[15px] sm:text-lg font-extrabold text-slate-900 dark:text-white leading-tight whitespace-nowrap">Sổ Tay Thợ Xe Điện</h1>
-            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-xs font-extrabold tracking-wide bg-sky-100 text-sky-900 dark:bg-cyan-500/15 dark:text-cyan-300 border border-sky-300 dark:border-cyan-500/30">V2.8</span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-xs font-extrabold tracking-wide bg-sky-100 text-sky-900 dark:bg-cyan-500/15 dark:text-cyan-300 border border-sky-300 dark:border-cyan-500/30">V2.8.1</span>
           </div>
           <p class="text-xs font-medium text-slate-600 dark:text-slate-300 whitespace-nowrap">Hồng Sơn • Xuân Nguyệt</p>
         </div>
@@ -283,6 +294,21 @@
     <div class="rounded-2xl border-2 border-amber-500 bg-amber-50 dark:bg-amber-950/60 px-4 py-3 text-base font-semibold text-amber-950 dark:text-amber-100 flex items-start gap-2.5 shadow-sm">
       <i data-lucide="wifi-off" aria-hidden="true" class="w-5 h-5 text-amber-700 dark:text-amber-300 shrink-0 mt-0.5"></i>
       <span>Đang mất mạng ở xưởng — Bắt bệnh, Sơ đồ dây, Bài học, Quiz &amp; Nhật ký vẫn hoạt động bình thường (chỉ AI Soi Ảnh cần có mạng).</span>
+    </div>
+  </div>
+
+  <!-- Service Worker Update Banner (shown only when a new SW version is waiting; reloads only on user click) -->
+  <div id="app-update-banner" hidden role="status" aria-live="polite"
+    class="max-w-5xl mx-auto px-3 sm:px-5 pt-3">
+    <div class="rounded-2xl border-2 border-sky-600 dark:border-cyan-400 bg-sky-50 dark:bg-cyan-950/70 px-4 py-3 text-sm sm:text-base font-semibold text-sky-950 dark:text-cyan-100 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+      <div class="flex items-center gap-2.5">
+        <i data-lucide="refresh-cw" aria-hidden="true" class="w-5 h-5 text-sky-700 dark:text-cyan-300 shrink-0"></i>
+        <span>Có bản cập nhật mới — bấm để tải lại</span>
+      </div>
+      <button type="button" id="app-update-reload-btn"
+        class="min-h-[48px] px-4 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-extrabold text-sm sm:text-base shadow-sm transition-colors">
+        Tải lại ngay
+      </button>
     </div>
   </div>
 
@@ -368,9 +394,9 @@
     </div>
   </nav>
 
-  <!-- Pinned Local Vendor Libraries (UMD/IIFE, 100% offline-ready, zero CORS issues) -->
-  <script src="assets/vendor/lucide.min.js"></script>
-  <script src="assets/vendor/driver.js.iife.js"></script>
+  <!-- Pinned Local Vendor Libraries (deferred so they do not block first paint; execute in order before DOMContentLoaded) -->
+  <script defer src="assets/vendor/lucide.min.js"></script>
+  <script defer src="assets/vendor/driver.js.iife.js"></script>
 
   <!-- 1. Namespace & Core Utilities -->
   <script>
@@ -381,6 +407,7 @@
       window.App.Data = window.App.Data || {};
       window.App.Modules = window.App.Modules || {};
       window.App.Utils = {
+        _deferIcons: false,
         escapeHtml: function (value) {
           return String(value == null ? '' : value)
             .replace(/&/g, '&amp;')
@@ -398,6 +425,7 @@
           }, 30);
         },
         refreshIcons: function () {
+          if (window.App.Utils && window.App.Utils._deferIcons) return;
           if (!window.lucide || typeof window.lucide.createIcons !== 'function') return;
           try {
             window.lucide.createIcons();
@@ -534,42 +562,12 @@
             })(imgs[i]);
           }
         },
-        // Auto-detect glossary terms strictly from window.App.Data.glossary (never hardcoded)
-        findGlossaryMatches: function (plainText) {
+        // Auto-detect glossary terms strictly from window.App.Data.glossary (never hardcoded; pre-compiled regex cache for fast workshop phones)
+        _getCompiledGlossaryPairs: function () {
           var list = (window.App.Data && Array.isArray(window.App.Data.glossary)) ? window.App.Data.glossary : [];
-          var text = String(plainText || '');
-          if (!text || list.length === 0) return [];
-          var found = [];
-          var seen = {};
-          for (var i = 0; i < list.length; i++) {
-            var item = list[i];
-            if (!item || !item.id || seen[item.id]) continue;
-            var patterns = Array.isArray(item.matchTerms) && item.matchTerms.length > 0
-              ? item.matchTerms
-              : [item.term];
-            for (var p = 0; p < patterns.length; p++) {
-              var pat = String(patterns[p] || '').trim();
-              if (!pat || pat.length < 2) continue;
-              var escPat = pat.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-              var isAllCapsAcronym = /^[A-Z0-9\-/]{2,8}$/.test(pat);
-              var re = new RegExp('(^|[^\\p{L}\\p{N}_])(' + escPat + ')(?=$|[^\\p{L}\\p{N}_])', isAllCapsAcronym ? 'u' : 'iu');
-              if (re.test(text)) {
-                seen[item.id] = true;
-                found.push(item);
-                break;
-              }
-            }
+          if (window.App.Utils._glossaryCacheRef === list && Array.isArray(window.App.Utils._glossaryPairsCache)) {
+            return window.App.Utils._glossaryPairsCache;
           }
-          return found;
-        },
-        renderGlossaryRichText: function (plainText) {
-          var raw = String(plainText == null ? '' : plainText);
-          var list = (window.App.Data && Array.isArray(window.App.Data.glossary)) ? window.App.Data.glossary : [];
-          if (!raw || list.length === 0) {
-            return window.App.Utils.escapeHtml(raw);
-          }
-
-          // Collect all candidate match patterns with longest-first priority
           var pairs = [];
           for (var i = 0; i < list.length; i++) {
             var item = list[i];
@@ -580,11 +578,46 @@
             for (var p = 0; p < patterns.length; p++) {
               var pat = String(patterns[p] || '').trim();
               if (pat.length >= 2) {
-                pairs.push({ id: item.id, pat: pat, upperOnly: /^[A-Z0-9\-/]{2,8}$/.test(pat) });
+                var escPat = pat.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                var isUpper = /^[A-Z0-9\-/]{2,8}$/.test(pat);
+                pairs.push({
+                  id: item.id,
+                  item: item,
+                  patLen: pat.length,
+                  re: new RegExp('(^|[^\\p{L}\\p{N}_])(' + escPat + ')(?=$|[^\\p{L}\\p{N}_])', isUpper ? 'u' : 'iu')
+                });
               }
             }
           }
-          pairs.sort(function (a, b) { return b.pat.length - a.pat.length; });
+          pairs.sort(function (a, b) { return b.patLen - a.patLen; });
+          window.App.Utils._glossaryCacheRef = list;
+          window.App.Utils._glossaryPairsCache = pairs;
+          return pairs;
+        },
+        findGlossaryMatches: function (plainText) {
+          var text = String(plainText || '');
+          if (!text) return [];
+          var pairs = window.App.Utils._getCompiledGlossaryPairs();
+          if (pairs.length === 0) return [];
+          var found = [];
+          var seen = {};
+          for (var i = 0; i < pairs.length; i++) {
+            var entry = pairs[i];
+            if (seen[entry.id]) continue;
+            if (entry.re.test(text)) {
+              seen[entry.id] = true;
+              found.push(entry.item);
+            }
+          }
+          return found;
+        },
+        renderGlossaryRichText: function (plainText) {
+          var raw = String(plainText == null ? '' : plainText);
+          if (!raw) return '';
+          var pairs = window.App.Utils._getCompiledGlossaryPairs();
+          if (pairs.length === 0) {
+            return window.App.Utils.escapeHtml(raw);
+          }
 
           // Replace first match per unique glossary term in a single safe pass via placeholder tokens
           var tokens = [];
@@ -593,9 +626,7 @@
           for (var j = 0; j < pairs.length; j++) {
             var entry = pairs[j];
             if (usedIds[entry.id]) continue;
-            var escPat = entry.pat.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-            var re = new RegExp('(^|[^\\p{L}\\p{N}_])(' + escPat + ')(?=$|[^\\p{L}\\p{N}_])', entry.upperOnly ? 'u' : 'iu');
-            var m = re.exec(working);
+            var m = entry.re.exec(working);
             if (m) {
               usedIds[entry.id] = true;
               var tokenKey = '@@EVTERM_' + tokens.length + '@@';
@@ -608,7 +639,7 @@
           for (var k = 0; k < tokens.length; k++) {
             var t = tokens[k];
             var markHtml =
-              '<mark class="ev-term-mark" data-glossary-term="' + window.App.Utils.escapeHtml(t.id) + '" title="Bấm để xem giải thích thuật ngữ">' +
+              '<mark class="ev-term-mark" role="button" tabindex="0" data-glossary-term="' + window.App.Utils.escapeHtml(t.id) + '" aria-label="Xem giải thích thuật ngữ ' + window.App.Utils.escapeHtml(t.text) + '">' +
               window.App.Utils.escapeHtml(t.text) +
               '</mark>';
             escaped = escaped.replace(t.key, markHtml);
@@ -618,7 +649,7 @@
         renderGlossaryChipsBar: function (plainText) {
           var matches = window.App.Utils.findGlossaryMatches(plainText);
           if (!matches || matches.length === 0) return '';
-          var chips = matches.slice(0, 6).map(function (item) {
+          var chips = matches.map(function (item) {
             return (
               '<button type="button" data-glossary-term="' + window.App.Utils.escapeHtml(item.id) + '" ' +
               'class="min-h-[48px] px-3.5 rounded-xl border border-violet-300 dark:border-violet-500/40 ' +
@@ -847,7 +878,33 @@
         }
       });
 
-      // Offline banner listener & PWA Service Worker registration (HTTPS / localhost only)
+      // Keyboard accessibility (Enter on keydown, Space on keyup) for inline <mark class="ev-term-mark">
+      document.addEventListener('keydown', function (e) {
+        var mark = e.target && e.target.closest ? e.target.closest('mark.ev-term-mark[data-glossary-term]') : null;
+        if (!mark) return;
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          var termId = mark.getAttribute('data-glossary-term');
+          if (termId && window.App.Utils && typeof window.App.Utils.openGlossaryTooltip === 'function') {
+            window.App.Utils.openGlossaryTooltip(termId);
+          }
+        } else if (e.key === ' ') {
+          e.preventDefault();
+        }
+      });
+      document.addEventListener('keyup', function (e) {
+        var mark = e.target && e.target.closest ? e.target.closest('mark.ev-term-mark[data-glossary-term]') : null;
+        if (!mark) return;
+        if (e.key === ' ') {
+          e.preventDefault();
+          var termId = mark.getAttribute('data-glossary-term');
+          if (termId && window.App.Utils && typeof window.App.Utils.openGlossaryTooltip === 'function') {
+            window.App.Utils.openGlossaryTooltip(termId);
+          }
+        }
+      });
+
+      // Offline banner listener & PWA Service Worker registration with user-confirmed update banner
       function syncOnlineBanner() {
         var banner = document.getElementById('app-offline-banner');
         if (!banner) return;
@@ -860,33 +917,84 @@
 
       try {
         if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+          var swWaitingWorker = null;
+          var swReloadPending = false;
+          var userRequestedSwReload = false;
+
+          var showSwUpdateBanner = function (worker) {
+            if (!worker) return;
+            swWaitingWorker = worker;
+            var updateBanner = document.getElementById('app-update-banner');
+            if (updateBanner) {
+              updateBanner.hidden = false;
+              window.App.Utils.refreshIcons();
+            }
+          };
+
+          window.addEventListener('DOMContentLoaded', function () {
+            var reloadBtn = document.getElementById('app-update-reload-btn');
+            if (reloadBtn) {
+              reloadBtn.addEventListener('click', function () {
+                userRequestedSwReload = true;
+                if (swWaitingWorker) {
+                  try {
+                    swWaitingWorker.postMessage({ type: 'SKIP_WAITING' });
+                  } catch (err) {
+                    window.location.reload();
+                  }
+                } else {
+                  window.location.reload();
+                }
+              });
+            }
+          });
+
+          navigator.serviceWorker.addEventListener('controllerchange', function () {
+            if (!userRequestedSwReload || swReloadPending) return;
+            swReloadPending = true;
+            window.location.reload();
+          });
+
           window.addEventListener('load', function () {
-            navigator.serviceWorker.register('./sw.js').catch(function () {});
+            navigator.serviceWorker.register('./sw.js').then(function (reg) {
+              if (reg.waiting && navigator.serviceWorker.controller) {
+                showSwUpdateBanner(reg.waiting);
+              }
+              reg.addEventListener('updatefound', function () {
+                var installing = reg.installing;
+                if (!installing) return;
+                installing.addEventListener('statechange', function () {
+                  if (installing.state === 'installed' && navigator.serviceWorker.controller) {
+                    showSwUpdateBanner(installing);
+                  }
+                });
+              });
+            }).catch(function () {});
           });
         }
       } catch (e) {}
     })();
   </script>
 
-  <!-- 2. Data Layer (6 separate pure JS files attaching to window.App.Data) -->
-  <script src="data/decision_tree.js"></script>
-  <script src="data/common_issues.js"></script>
-  <script src="data/wiring_data.js"></script>
-  <script src="data/lessons.js"></script>
-  <script src="data/quiz_data.js"></script>
-  <script src="data/glossary.js"></script>
-  <script src="data/media_manifest.js"></script>
+  <!-- 2. Data Layer (7 separate pure JS files attaching to window.App.Data, deferred) -->
+  <script defer src="data/decision_tree.js"></script>
+  <script defer src="data/common_issues.js"></script>
+  <script defer src="data/wiring_data.js"></script>
+  <script defer src="data/lessons.js"></script>
+  <script defer src="data/quiz_data.js"></script>
+  <script defer src="data/glossary.js"></script>
+  <script defer src="data/media_manifest.js"></script>
 
-  <!-- 3. Feature Modules (9 separate pure JS files attaching to window.App.Modules) -->
-  <script src="modules/theme.js"></script>
-  <script src="modules/ai_assistant.js"></script>
-  <script src="modules/visuals.js"></script>
-  <script src="modules/onboarding.js"></script>
-  <script src="modules/diagnoser.js"></script>
-  <script src="modules/wiring.js"></script>
-  <script src="modules/learning.js"></script>
-  <script src="modules/quiz.js"></script>
-  <script src="modules/case_log.js"></script>
+  <!-- 3. Feature Modules (9 separate pure JS files attaching to window.App.Modules, deferred) -->
+  <script defer src="modules/theme.js"></script>
+  <script defer src="modules/ai_assistant.js"></script>
+  <script defer src="modules/visuals.js"></script>
+  <script defer src="modules/onboarding.js"></script>
+  <script defer src="modules/diagnoser.js"></script>
+  <script defer src="modules/wiring.js"></script>
+  <script defer src="modules/learning.js"></script>
+  <script defer src="modules/quiz.js"></script>
+  <script defer src="modules/case_log.js"></script>
 
   <!-- 4. App Shell Bootstrap & 4-Tab Navigation Controller -->
   <script>
@@ -966,6 +1074,9 @@
 
       function bootstrap() {
         var M = window.App && window.App.Modules ? window.App.Modules : {};
+        if (window.App.Utils) {
+          window.App.Utils._deferIcons = true;
+        }
 
         // Update dynamic lesson count badge in Tab 3 switcher
         var lessonsBadge = document.getElementById('lessons-count-badge');
@@ -1071,9 +1182,12 @@
         switchMainTab(readLastTab(), true);
         switchLearnSubtab(activeLearnSubtab);
 
-        // Render all remaining Lucide icons in static shell
-        if (window.App.Utils && typeof window.App.Utils.refreshIcons === 'function') {
-          window.App.Utils.refreshIcons();
+        // Single batched Lucide icon pass once DOM & all modules are ready
+        if (window.App.Utils) {
+          window.App.Utils._deferIcons = false;
+          if (typeof window.App.Utils.refreshIcons === 'function') {
+            window.App.Utils.refreshIcons();
+          }
         }
       }
 

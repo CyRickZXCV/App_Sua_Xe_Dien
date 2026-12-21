@@ -249,7 +249,7 @@
       '        class="w-full min-h-[48px] px-4 rounded-xl border border-slate-300 dark:border-cyan-500/25 bg-slate-50 dark:bg-[#0B1120] text-slate-900 dark:text-slate-100 text-base focus:outline-none focus:ring-2 focus:ring-violet-500">' +
       '    </search>' +
       '  </div>' +
-      '  <div id="glossary-modal-list" class="p-4 overflow-y-auto flex-1">' +
+      '  <div id="glossary-modal-list" tabindex="0" role="region" aria-label="Danh sách thuật ngữ xe điện" class="p-4 overflow-y-auto flex-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-500">' +
       renderGlossaryListHtml('') +
       '  </div>' +
       '</div>';
@@ -323,12 +323,12 @@
       '        <i data-lucide="route" aria-hidden="true" class="w-5 h-5"></i>' +
       '      </span>' +
       '      <div>' +
-      '        <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Lộ trình thợ mới • 3 Cấp độ</p>' +
+      '        <p class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Lộ trình thợ mới • 3 Cấp độ</p>' +
       '        <p class="text-base font-extrabold text-slate-900 dark:text-white">Tổng hoàn thành: ' + doneCount + ' / ' + total + ' bài</p>' +
       '      </div>' +
       '    </div>' +
       '    <span class="text-xl font-extrabold font-mono ' +
-      (pct === 100 ? 'text-emerald-600 dark:text-emerald-400' : 'text-sky-600 dark:text-cyan-400') +
+      (pct === 100 ? 'text-emerald-700 dark:text-emerald-400' : 'text-sky-700 dark:text-cyan-400') +
       '">' + pct + '%</span>' +
       '  </div>' +
       '  <div class="w-full h-3.5 rounded-full bg-slate-200 dark:bg-[#0B1120] border border-slate-300/60 dark:border-cyan-500/20 overflow-hidden" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="Tổng phần trăm bài học đã hoàn thành">' +
@@ -407,10 +407,10 @@
               '        <div class="min-w-0 space-y-1.5">' +
               '          <div class="flex flex-wrap items-center gap-1.5">' +
               '            <span class="text-xs font-extrabold uppercase tracking-wider ' +
-              (isCurrent ? 'text-sky-700 dark:text-cyan-400' : done ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-500 dark:text-slate-400') +
+              (isCurrent ? 'text-sky-700 dark:text-cyan-400' : done ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-600 dark:text-slate-400') +
               '">Bài ' + esc(lesson.number) + '</span>' +
               statusBadge +
-              '            <span class="text-xs text-slate-500 dark:text-slate-400 inline-flex items-center gap-1">' +
+              '            <span class="text-xs text-slate-600 dark:text-slate-400 inline-flex items-center gap-1">' +
               '              <i data-lucide="clock" aria-hidden="true" class="w-3.5 h-3.5"></i>' + esc(lesson.duration) +
               '            </span>' +
               '          </div>' +
@@ -526,7 +526,7 @@
 
         var secGlossaryTexts = [sec.heading, sec.dangerBox || ''].concat(sec.points || []);
         if (sec.vomBox) {
-          secGlossaryTexts.push(sec.vomBox.normal || '', sec.vomBox.fault || '');
+          secGlossaryTexts.push(sec.vomBox.blackProbe || '', sec.vomBox.redProbe || '', sec.vomBox.normal || '', sec.vomBox.fault || '');
         }
 
         return (
@@ -576,6 +576,7 @@
       '      <p class="text-xs font-extrabold uppercase tracking-wider text-sky-900 dark:text-sky-300">Mục tiêu cần nắm</p>' +
       '      <ul class="space-y-1.5 text-base text-slate-900 dark:text-slate-100 leading-relaxed">' + objectivesHtml + '</ul>' +
       '    </div>' +
+      glossaryBar([lesson.summary || ''].concat(lesson.objectives || [])) +
       '  </article>' +
 
       visualSlotHtml +
@@ -587,6 +588,7 @@
       '  <div class="rounded-2xl border border-emerald-400 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 p-4 space-y-1.5">' +
       '    <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-900 dark:text-emerald-300">Ghi nhớ cốt lõi tại xưởng</p>' +
       '    <p class="text-base font-bold text-emerald-950 dark:text-emerald-100 leading-relaxed">' + rich(lesson.keyTakeaway) + '</p>' +
+      glossaryBar(lesson.keyTakeaway || '') +
       '  </div>' +
 
       '  <button type="button" data-action="toggle-mastered" data-lesson-id="' + esc(lesson.id) + '" ' +

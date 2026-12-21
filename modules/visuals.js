@@ -9,7 +9,7 @@
   // =========================================================================
   var FALLBACK_HOTSPOTS = [
     {
-      id: 'throttle_brake',
+      id: 'hotspot_throttle_brake',
       number: 1,
       shortLabel: 'Tay ga & Phanh',
       title: '1. Tay ga & Công tắc ngắt phanh',
@@ -21,7 +21,7 @@
       quickSpec: 'Nguồn tay ga: 4.3V–5.0V | Tín hiệu thả ga ~0.8V → hết ga 3.8V–4.2V | Bóp phanh ngắt IC (0V hoặc +12V).'
     },
     {
-      id: 'key_dash',
+      id: 'hotspot_key_dash',
       number: 2,
       shortLabel: 'Ổ khóa & Đồng hồ',
       title: '2. Ổ khóa điện & Màn hình đồng hồ',
@@ -33,7 +33,7 @@
       quickSpec: 'Dây Đỏ vào ổ khóa luôn đủ áp bình (48V/60V/72V); bật ON dây Sau khóa (Cam/Tím) phải lên bằng đúng áp bình.'
     },
     {
-      id: 'battery_cb',
+      id: 'hotspot_battery_cb',
       number: 3,
       shortLabel: '4 Bình & CB tổng',
       title: '3. Bộ 4 bình ắc quy & CB tổng (Aptomat)',
@@ -45,7 +45,7 @@
       quickSpec: '4 bình đầy ~53–54V (ngắt ở ~42V). Đo từng bình (DC 20V): ≥12.5V đứng yên và ≥11.0V khi kéo tải!'
     },
     {
-      id: 'ic_dcdc',
+      id: 'hotspot_ic_dcdc',
       number: 4,
       shortLabel: 'IC & Đổi nguồn 12V',
       title: '4. IC điều tốc & Bộ đổi nguồn 12V (DC-DC)',
@@ -57,7 +57,7 @@
       quickSpec: 'IC nhận nguồn tổng + dây sau khóa đủ áp bình và xuất +5V nuôi ga/Hall; Đổi nguồn 12V ra dây Vàng chuẩn 11.8V–12.6V.'
     },
     {
-      id: 'motor_hall',
+      id: 'hotspot_motor_hall',
       number: 5,
       shortLabel: 'Động cơ & Hall',
       title: '5. Động cơ bánh sau & 5 dây Mắt Hall',
@@ -481,9 +481,8 @@
       .map(function (h) {
         var isSel = h.id === active.id;
         return (
-          '<g class="cursor-pointer focus:outline-none" role="button" tabindex="0" ' +
-          'data-action="select-bike-hotspot" data-hotspot-id="' + esc(h.id) + '" ' +
-          'aria-label="Điểm ' + esc(h.number) + ': ' + esc(h.shortLabel) + '" aria-pressed="' + (isSel ? 'true' : 'false') + '">' +
+          '<g class="cursor-pointer" ' +
+          'data-action="select-bike-hotspot" data-hotspot-id="' + esc(h.id) + '">' +
           '  <circle cx="' + h.x + '" cy="' + h.y + '" r="28" fill="transparent"></circle>' +
           '  <circle cx="' + h.x + '" cy="' + h.y + '" r="' + (isSel ? '22' : '17') + '" ' +
           '    class="' + (isSel ? 'fill-emerald-400/35 dark:fill-emerald-400/30 animate-ping' : 'fill-sky-400/25 dark:fill-sky-400/25') + '" ' +
@@ -530,8 +529,7 @@
       '    </div>' +
       '  </div>' +
       '  <div class="rounded-xl border border-slate-200 dark:border-vscode-border bg-slate-100 dark:bg-[#080E1A] p-2 overflow-hidden">' +
-      '    <svg viewBox="0 0 640 330" class="w-full h-auto block" role="img" aria-label="Sơ đồ xe điện nhìn ngang với 5 điểm tương tác linh kiện">' +
-      '      <title>Sơ đồ tổng thể xe điện với 5 điểm bấm được</title>' +
+      '    <svg viewBox="0 0 640 330" class="w-full h-auto block" aria-hidden="true">' +
       '      <line x1="40" y1="304" x2="600" y2="304" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="3" stroke-linecap="round"></line>' +
       '      <circle cx="136" cy="248" r="54" class="fill-none stroke-slate-700 dark:stroke-slate-300" stroke-width="11"></circle>' +
       '      <circle cx="136" cy="248" r="34" class="fill-slate-200 dark:fill-slate-800 stroke-slate-500 dark:stroke-slate-400" stroke-width="3"></circle>' +
@@ -639,8 +637,8 @@
         }
 
         return (
-          '<g transform="translate(' + c.x + ',' + c.y + ')" class="cursor-pointer" role="button" tabindex="0" ' +
-          'data-action="select-toolkit-item" data-tool-id="' + esc(item.id) + '" aria-label="' + esc(item.name) + '">' +
+          '<g transform="translate(' + c.x + ',' + c.y + ')" class="cursor-pointer" ' +
+          'data-action="select-toolkit-item" data-tool-id="' + esc(item.id) + '">' +
           '  <rect x="0" y="0" width="194" height="134" rx="14" class="' +
           (isSel
             ? 'fill-sky-50 dark:fill-sky-950/60 stroke-sky-500'
@@ -682,12 +680,11 @@
       '    </span>' +
       '    <div>' +
       '      <h3 id="toolkit-svg-heading" class="text-base font-extrabold text-slate-900 dark:text-white">Bộ 6 món đồ nghề cơ bản tại xưởng</h3>' +
-      '      <p class="text-xs text-slate-500 dark:text-slate-400">Chạm trực tiếp vào từng món trên hình (hoặc nút bên dưới) để xem công dụng</p>' +
+      '      <p class="text-xs text-slate-600 dark:text-slate-400">Chạm trực tiếp vào từng món trên hình (hoặc nút bên dưới) để xem công dụng</p>' +
       '    </div>' +
       '  </div>' +
       '  <div class="rounded-xl border border-slate-200 dark:border-vscode-border bg-slate-100 dark:bg-[#080E1A] p-2 overflow-hidden">' +
-      '    <svg viewBox="0 0 638 316" class="w-full h-auto block" role="img" aria-label="Sơ đồ 6 món đồ nghề sửa xe điện cơ bản">' +
-      '      <title>Bộ 6 món đồ nghề sửa xe điện cơ bản</title>' +
+      '    <svg viewBox="0 0 638 316" class="w-full h-auto block" aria-hidden="true">' +
       svgCards +
       '    </svg>' +
       '  </div>' +
@@ -736,7 +733,7 @@
       '    </span>' +
       '    <div>' +
       '      <h3 id="vom-sim-heading" class="text-base font-extrabold text-slate-900 dark:text-white">Thực hành vặn đồng hồ VOM ảo</h3>' +
-      '      <p class="text-xs text-slate-500 dark:text-slate-400">Bấm 2 nút bên dưới để xem mũi tên núm vặn tự xoay &amp; 2 lỗ cắm phát sáng</p>' +
+      '      <p class="text-xs text-slate-600 dark:text-slate-400">Bấm 2 nút bên dưới để xem mũi tên núm vặn tự xoay &amp; 2 lỗ cắm phát sáng</p>' +
       '    </div>' +
       '  </div>' +
       '  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
@@ -904,7 +901,7 @@
       '    </span>' +
       '    <div>' +
       '      <h3 id="batt-svg-heading" class="text-base font-extrabold text-slate-900 dark:text-white">Sơ đồ đấu nối tiếp ' + count + ' bình 12V → ' + totalV + 'V</h3>' +
-      '      <p class="text-xs text-slate-500 dark:text-slate-400">Chuyển đổi nhanh giữa bộ 4 bình (48V) và 5 bình (60V)</p>' +
+      '      <p class="text-xs text-slate-600 dark:text-slate-400">Chuyển đổi nhanh giữa bộ 4 bình (48V) và 5 bình (60V)</p>' +
       '    </div>' +
       '  </div>' +
 
@@ -1007,7 +1004,7 @@
       '    </span>' +
       '    <div>' +
       '      <h3 id="throttle-sim-heading" class="text-base font-extrabold text-slate-900 dark:text-white">Mô phỏng đo VOM Tay ga 3 dây (0.8V → 4.2V)</h3>' +
-      '      <p class="text-xs text-slate-500 dark:text-slate-400">Kéo thanh trượt vặn ga từ 0% đến 100% để xem số VOM thay đổi trực tiếp</p>' +
+      '      <p class="text-xs text-slate-600 dark:text-slate-400">Kéo thanh trượt vặn ga từ 0% đến 100% để xem số VOM thay đổi trực tiếp</p>' +
       '    </div>' +
       '  </div>' +
 
@@ -1124,9 +1121,9 @@
         '    <span class="text-xs font-extrabold text-slate-800 dark:text-slate-100">' + label + '</span>' +
         '  </div>' +
         '  <p class="font-mono text-base font-extrabold ' +
-        (isDead ? 'text-red-600 dark:text-red-400' : high ? 'text-emerald-700 dark:text-emerald-300' : 'text-slate-500 dark:text-slate-400') +
+        (isDead ? 'text-red-700 dark:text-red-400' : high ? 'text-emerald-700 dark:text-emerald-300' : 'text-slate-600 dark:text-slate-400') +
         '">' + (high ? '4.8V' : '0.0V') + '</p>' +
-        '  <p class="text-[11px] font-bold ' + (isDead ? 'text-red-600 dark:text-red-400' : 'text-slate-500 dark:text-slate-400') + '">' +
+        '  <p class="text-[11px] font-bold ' + (isDead ? 'text-red-700 dark:text-red-400' : 'text-slate-600 dark:text-slate-400') + '">' +
         (isDead ? 'CHẾT ĐỨNG 0V!' : high ? 'Mức CAO (5V)' : 'Mức THẤP (0V)') +
         '</p>' +
         '</div>'
@@ -1142,7 +1139,7 @@
       '    </span>' +
       '    <div>' +
       '      <h3 id="hall-sim-heading" class="text-base font-extrabold text-slate-900 dark:text-white">Mô phỏng quay bánh đo 5 dây Mắt Hall</h3>' +
-      '      <p class="text-xs text-slate-500 dark:text-slate-400">Bấm "Quay bánh xe" để thấy 3 dây tín hiệu (Vàng, Xanh lá, Xanh dương) nhảy luân phiên 0V ↔ 4.8V</p>' +
+      '      <p class="text-xs text-slate-600 dark:text-slate-400">Bấm "Quay bánh xe" để thấy 3 dây tín hiệu (Vàng, Xanh lá, Xanh dương) nhảy luân phiên 0V ↔ 4.8V</p>' +
       '    </div>' +
       '  </div>' +
 
@@ -1248,7 +1245,7 @@
       '    </span>' +
       '    <div>' +
       '      <h3 id="dcdc-svg-heading" class="text-base font-extrabold text-slate-900 dark:text-white">Sơ đồ Bộ đổi nguồn hạ áp 12V (Đèn • Còi • Xi nhan)</h3>' +
-      '      <p class="text-xs text-slate-500 dark:text-slate-400">Bấm chọn trạng thái để xem luồng điện từ bình 48V/60V xuống 12V</p>' +
+      '      <p class="text-xs text-slate-600 dark:text-slate-400">Bấm chọn trạng thái để xem luồng điện từ bình 48V/60V xuống 12V</p>' +
       '    </div>' +
       '  </div>' +
 
@@ -1363,7 +1360,7 @@
       '    </span>' +
       '    <div>' +
       '      <h3 id="load-svg-heading" class="text-base font-extrabold text-slate-900 dark:text-white">Mô phỏng bẫy đo không tải vs Đo có tải thực tế</h3>' +
-      '      <p class="text-xs text-slate-500 dark:text-slate-400">Bấm nút "Thử kéo ga tải nặng" để thấy bộ bình 50V sập áp lộ bình chai ngay lập tức!</p>' +
+      '      <p class="text-xs text-slate-600 dark:text-slate-400">Bấm nút "Thử kéo ga tải nặng" để thấy bộ bình 50V sập áp lộ bình chai ngay lập tức!</p>' +
       '    </div>' +
       '  </div>' +
 
@@ -1434,7 +1431,7 @@
       '    </span>' +
       '    <div>' +
       '      <h3 id="ic-steps-heading" class="text-base font-extrabold text-slate-900 dark:text-white">Sơ đồ 6 bước đấu IC đa năng an toàn</h3>' +
-      '      <p class="text-xs text-slate-500 dark:text-slate-400">Bấm lần lượt từ B1 đến B6 để làm nổi bật đúng cụm dây cần cắm theo thứ tự</p>' +
+      '      <p class="text-xs text-slate-600 dark:text-slate-400">Bấm lần lượt từ B1 đến B6 để làm nổi bật đúng cụm dây cần cắm theo thứ tự</p>' +
       '    </div>' +
       '  </div>' +
 
@@ -1525,7 +1522,7 @@
       '    </span>' +
       '    <div>' +
       '      <h3 id="joint-svg-heading" class="text-base font-extrabold text-slate-900 dark:text-white">So sánh nối dây chịu tải cao (Chống mô-ve cháy giắc)</h3>' +
-      '      <p class="text-xs text-slate-500 dark:text-slate-400">Xem sự khác biệt giữa cách làm ẩu gây cháy xe và cách làm chuẩn xưởng</p>' +
+      '      <p class="text-xs text-slate-600 dark:text-slate-400">Xem sự khác biệt giữa cách làm ẩu gây cháy xe và cách làm chuẩn xưởng</p>' +
       '    </div>' +
       '  </div>' +
 
@@ -1619,7 +1616,7 @@
       '    </span>' +
       '    <div>' +
       '      <h3 id="rear-wheel-heading" class="text-base font-extrabold text-slate-900 dark:text-white">Điểm nguy hiểm dễ đứt dây pha ở trục bánh sau</h3>' +
-      '      <p class="text-xs text-slate-500 dark:text-slate-400">Quan sát vị trí mũi tên đỏ, long-đền chống xoay và chiều dây thoát nước</p>' +
+      '      <p class="text-xs text-slate-600 dark:text-slate-400">Quan sát vị trí mũi tên đỏ, long-đền chống xoay và chiều dây thoát nước</p>' +
       '    </div>' +
       '  </div>' +
 

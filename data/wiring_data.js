@@ -6,7 +6,7 @@
 
   window.App.Data.bikeHotspots = [
     {
-      id: 'throttle_brake',
+      id: 'hotspot_throttle_brake',
       number: 1,
       shortLabel: 'Tay ga & Phanh',
       title: '1. Tay ga & Công tắc ngắt phanh',
@@ -15,10 +15,14 @@
       shape: 'Ống tay ga bên phải có bó 3 dây nhỏ đi ra; 2 công tắc ngắt phanh gắn sát khớp bóp tay phanh trái/phải.',
       location: 'Nằm ngay trên cụm tay lái; giắc nối thường giấu trong đầu đèn/mặt nạ trước hoặc đi thẳng xuống cốp IC.',
       vomRange: 'V⎓ DC 20V',
-      quickSpec: 'Nguồn tay ga: 4.3V–5.0V | Tín hiệu thả ga ~0.8V → hết ga 3.8V–4.2V | Bóp phanh ngắt IC (0V hoặc +12V).'
+      quickSpec: 'Nguồn tay ga: 4.3V–5.0V | Tín hiệu thả ga ~0.8V → hết ga 3.8V–4.2V | Bóp phanh ngắt IC (0V hoặc +12V).',
+      confidence: 'unverified',
+      appliesTo: 'Xe đạp điện 48V và xe máy điện phổ thông (dải áp tay ga & kiểu phanh có thể khác tùy đời)',
+      source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
+      referenceNote: 'Tham khảo, cần đo VOM xác nhận kiểu phanh âm/dương và dải áp thực tế trên từng xe'
     },
     {
-      id: 'key_dash',
+      id: 'hotspot_key_dash',
       number: 2,
       shortLabel: 'Ổ khóa & Đồng hồ',
       title: '2. Ổ khóa điện & Màn hình đồng hồ',
@@ -27,10 +31,14 @@
       shape: 'Ổ khóa cơ 2–3 dây (hoặc đầu đọc thẻ NFC/Smartkey) và mặt đồng hồ điện tử báo vạch pin, tốc độ, chữ P.',
       location: 'Nằm ở cổ lái và đầu đèn; bó dây đi qua cổ phốt hay bị gập gãy ngầm khi bẻ lái nhiều năm.',
       vomRange: 'V⎓ DC 200V',
-      quickSpec: 'Dây Đỏ vào ổ khóa luôn đủ áp bình (48V/60V/72V); bật ON dây Sau khóa (Cam/Tím) phải lên bằng đúng áp bình.'
+      quickSpec: 'Dây Đỏ vào ổ khóa luôn đủ áp bình (48V/60V/72V); bật ON dây Sau khóa (Cam/Tím) phải lên bằng đúng áp bình.',
+      confidence: 'unverified',
+      appliesTo: 'Xe đạp điện & xe máy điện dùng ổ khóa cơ hoặc Smartkey/NFC',
+      source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
+      referenceNote: 'Tham khảo, màu dây sau khóa khác nhau theo hãng — luôn đo VOM để xác định'
     },
     {
-      id: 'battery_cb',
+      id: 'hotspot_battery_cb',
       number: 3,
       shortLabel: '4 Bình & CB tổng',
       title: '3. Bộ 4 bình ắc quy & CB tổng (Aptomat)',
@@ -39,10 +47,14 @@
       shape: '4–6 bình hộp chữ nhật đấu nối tiếp (+ nối -) thành 48V/60V/72V; CB tổng là công tắc gạt ON/OFF màu đen/trắng.',
       location: 'Hay giấu dưới sàn để chân (xe đạp điện 48V, 133S) hoặc hộc đáy cốp dưới yên (YADEA, VinFast); CB tổng nằm ngay trong cốp yên.',
       vomRange: 'V⎓ DC 200V',
-      quickSpec: '4 bình đầy ~53–54V (ngắt ở ~42V). Đo từng bình (DC 20V): ≥12.5V đứng yên và ≥11.0V khi kéo tải!'
+      quickSpec: '4 bình đầy ~53–54V (ngắt ở ~42V). Đo từng bình (DC 20V): ≥12.5V đứng yên và ≥11.0V khi kéo tải!',
+      confidence: 'unverified',
+      appliesTo: 'Bộ 4 bình ắc quy chì 48V (12Ah/20Ah); loại 60V/72V và pin Lithium có ngưỡng khác',
+      source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
+      referenceNote: 'Tham khảo, tùy loại bình (chì/Graphene/LFP) và thời điểm đo sau sạc'
     },
     {
-      id: 'ic_dcdc',
+      id: 'hotspot_ic_dcdc',
       number: 4,
       shortLabel: 'IC & Đổi nguồn 12V',
       title: '4. IC điều tốc & Bộ đổi nguồn 12V (DC-DC)',
@@ -51,10 +63,14 @@
       shape: 'IC là hộp nhôm chữ nhật có rãnh tản nhiệt kèm rất nhiều bó dây; Bộ đổi nguồn 12V là cục nhôm nhỏ có đúng 3 dây (Đỏ-Đen-Vàng).',
       location: 'Giấu kín dưới yên sau, đáy cốp chứa đồ, hoặc trong ốp nhựa hông sườn sau (tránh nước mưa).',
       vomRange: 'V⎓ DC 200V & 20V',
-      quickSpec: 'IC nhận nguồn tổng + dây sau khóa đủ áp bình và xuất +5V nuôi ga/Hall; Đổi nguồn 12V ra dây Vàng chuẩn 11.8V–12.6V.'
+      quickSpec: 'IC nhận nguồn tổng + dây sau khóa đủ áp bình và xuất +5V nuôi ga/Hall; Đổi nguồn 12V ra dây Vàng chuẩn 11.8V–12.6V.',
+      confidence: 'unverified',
+      appliesTo: 'Xe điện dùng IC điều tốc và bộ đổi nguồn DC-DC 3 dây phổ thông',
+      source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
+      referenceNote: 'Tham khảo, một số xe đời cũ không dùng cục đổi nguồn 12V riêng mà lấy trực tiếp 1 bình'
     },
     {
-      id: 'motor_hall',
+      id: 'hotspot_motor_hall',
       number: 5,
       shortLabel: 'Động cơ & Hall',
       title: '5. Động cơ bánh sau & 5 dây Mắt Hall',
@@ -63,7 +79,11 @@
       shape: 'Động cơ đùm tròn nằm kín giữa mâm bánh sau; 1 bó dây đen dày (3 dây pha to + 5 dây Hall nhỏ) chui ra từ lỗ giữa trục bánh.',
       location: 'Nằm trong bánh sau; hộp chia 3 dây pha và giắc 5 chân Hall thường đặt ở đáy cốp yên hoặc dọc càng sau.',
       vomRange: 'Ω 200Ω & DC 20V',
-      quickSpec: 'Tắt điện đo 3 cặp pha thông đều ~0.3–1.5Ω, không chạm trục; Bật điện quay chậm bánh 3 dây Hall nhảy đều 0V ↔ ~4.8V.'
+      quickSpec: 'Tắt điện đo 3 cặp pha thông đều ~0.3–1.5Ω, không chạm trục; Bật điện quay chậm bánh 3 dây Hall nhảy đều 0V ↔ ~4.8V.',
+      confidence: 'unverified',
+      appliesTo: 'Động cơ không chổi than (BLDC) 3 pha có 5 dây cảm biến Hall',
+      source: 'Thông số tham khảo ban đầu — chờ đo xác minh tại tiệm (TODO_XAC_MINH.md)',
+      referenceNote: 'Tham khảo, tùy loại động cơ và điện trở que đo VOM (~0.3–1.5Ω cần đo xác minh)'
     }
   ];
 
@@ -87,6 +107,7 @@
             desc: 'Cấp dòng tải chính từ bộ 4 bình ắc quy (qua CB tổng) vào IC điều tốc.',
             wires: [
               {
+                id: 'wire_ebike48_main_power_do_to',
                 colorName: 'Đỏ to',
                 hex: '#ef4444',
                 function: 'Dương nguồn tổng (+48V)',
@@ -100,6 +121,7 @@
                 note: 'Dây tiết diện lớn nhất (2.5–4mm²). Tắt CB trước khi tháo lắp!'
               },
               {
+                id: 'wire_ebike48_main_power_den_to',
                 colorName: 'Đen to',
                 hex: '#18181b',
                 function: 'Âm nguồn tổng (GND / 0V)',
@@ -119,6 +141,7 @@
             desc: 'Nhỏ hơn dây nguồn chính, cấp điện 48V khi bật chìa khóa để đánh thức IC.',
             wires: [
               {
+                id: 'wire_ebike48_ignition_do_nho_cam',
                 colorName: 'Đỏ nhỏ / Cam',
                 hex: '#f97316',
                 function: 'Dương sau ổ khóa (ACC / Lock)',
@@ -139,6 +162,7 @@
             desc: 'Dẫn dòng 3 pha xoay chiều từ IC xuống cuộn dây mô-tơ bánh sau.',
             wires: [
               {
+                id: 'wire_ebike48_three_phase_vang_to',
                 colorName: 'Vàng to',
                 hex: '#eab308',
                 function: 'Pha A động cơ',
@@ -152,6 +176,7 @@
                 note: 'Nối qua hộp chia pha 3 ốc; siết chặt tránh mô-ve nóng chảy.'
               },
               {
+                id: 'wire_ebike48_three_phase_xanh_la_to',
                 colorName: 'Xanh lá to',
                 hex: '#22c55e',
                 function: 'Pha B động cơ',
@@ -165,6 +190,7 @@
                 note: 'Rút cả 3 dây khỏi IC rồi quay bánh để thử chập IC.'
               },
               {
+                id: 'wire_ebike48_three_phase_xanh_duong_to',
                 colorName: 'Xanh dương to',
                 hex: '#3b82f6',
                 function: 'Pha C động cơ',
@@ -185,6 +211,7 @@
             desc: 'Báo vị trí rô-to bánh xe về cho IC để đóng mở pha êm ái.',
             wires: [
               {
+                id: 'wire_ebike48_hall_5_do_nho',
                 colorName: 'Đỏ nhỏ',
                 hex: '#ef4444',
                 function: 'Nguồn nuôi mắt Hall (+5V)',
@@ -197,6 +224,7 @@
                 note: 'Dùng chung mạch 5V với tay ga.'
               },
               {
+                id: 'wire_ebike48_hall_5_den_nho',
                 colorName: 'Đen nhỏ',
                 hex: '#18181b',
                 function: 'Âm nguồn mắt Hall (GND 5V)',
@@ -209,6 +237,7 @@
                 note: 'Đặt que Đen VOM tại đây khi kiểm tra 3 dây tín hiệu.'
               },
               {
+                id: 'wire_ebike48_hall_5_vang_nho',
                 colorName: 'Vàng nhỏ',
                 hex: '#eab308',
                 function: 'Tín hiệu mắt Hall pha A',
@@ -221,6 +250,7 @@
                 note: 'Thường chết 1 con cũng làm xe giật cục kêu gừ.'
               },
               {
+                id: 'wire_ebike48_hall_5_xanh_la_nho',
                 colorName: 'Xanh lá nhỏ',
                 hex: '#22c55e',
                 function: 'Tín hiệu mắt Hall pha B',
@@ -233,6 +263,7 @@
                 note: 'Kiểm tra kỹ đầu giắc xem có bị tụt chân đồng ra ngoài.'
               },
               {
+                id: 'wire_ebike48_hall_5_xanh_duong_nho',
                 colorName: 'Xanh dương nhỏ',
                 hex: '#3b82f6',
                 function: 'Tín hiệu mắt Hall pha C',
@@ -252,6 +283,7 @@
             desc: 'Gửi mức điện áp tuyến tính từ tay ga về IC để điều chỉnh tốc độ.',
             wires: [
               {
+                id: 'wire_ebike48_throttle_3_do_nho',
                 colorName: 'Đỏ nhỏ',
                 hex: '#ef4444',
                 function: 'Nguồn +5V cho tay ga',
@@ -264,6 +296,7 @@
                 note: 'Tuyệt đối không để chạm dây Đỏ với Đen khi bật khóa.'
               },
               {
+                id: 'wire_ebike48_throttle_3_den_nho',
                 colorName: 'Đen nhỏ',
                 hex: '#18181b',
                 function: 'Âm (GND) tay ga',
@@ -276,6 +309,7 @@
                 note: 'Kiểm tra đầu tiên nếu gặp bệnh xe tự chạy.'
               },
               {
+                id: 'wire_ebike48_throttle_3_xanh_la_hoac_trang_xanh',
                 colorName: 'Xanh lá (hoặc Trắng/Xanh dương)',
                 hex: '#22c55e',
                 function: 'Tín hiệu tay ga về IC',
@@ -295,6 +329,7 @@
             desc: 'Báo về IC ngắt động cơ ngay khi người lái bóp tay phanh.',
             wires: [
               {
+                id: 'wire_ebike48_brake_cutoff_trang_vang_soc_den_phanh',
                 colorName: 'Trắng / Vàng sọc đen (Phanh mức thấp)',
                 hex: '#f8fafc',
                 stripeHex: '#18181b',
@@ -308,6 +343,7 @@
                 note: 'Phổ biến nhất trên xe đạp điện 48V (giắc 2 dây: Tín hiệu + Đen).'
               },
               {
+                id: 'wire_ebike48_brake_cutoff_tim_vang_phanh_muc_cao_1',
                 colorName: 'Tím / Vàng (Phanh mức cao 12V)',
                 hex: '#a855f7',
                 function: 'Ngắt phanh mức cao (cấp +12V đèn hậu để ngắt)',
@@ -327,6 +363,7 @@
             desc: 'Hạ áp từ nguồn bộ bình (48V/60V/72V) xuống đúng +12V để nuôi Đèn, Còi, Xi nhan.',
             wires: [
               {
+                id: 'wire_ebike48_converter_12v_do_nguon_vao_doi_nguon',
                 colorName: 'Đỏ (Nguồn vào đổi nguồn)',
                 hex: '#ef4444',
                 function: 'Dương sau khóa cấp vào cục đổi nguồn (48V–72V)',
@@ -339,6 +376,7 @@
                 note: 'Đo so với dây Đen (Mass chung) của cục đổi nguồn.'
               },
               {
+                id: 'wire_ebike48_converter_12v_den_mass_chung_0v',
                 colorName: 'Đen (Mass chung 0V)',
                 hex: '#18181b',
                 function: 'Âm chung cho cả đầu vào và đầu ra 12V',
@@ -351,6 +389,7 @@
                 note: 'Đặt cố định Que Đen (COM) vào dây này khi đo đầu vào lẫn đầu ra.'
               },
               {
+                id: 'wire_ebike48_converter_12v_vang_dau_ra_12v',
                 colorName: 'Vàng (Đầu ra +12V)',
                 hex: '#eab308',
                 function: 'Nguồn +12V nuôi Đèn pha, Còi, Xi nhan, Đèn hậu',
@@ -370,6 +409,7 @@
             desc: 'Chỉ có trên IC đa năng thay thế — giúp IC tự học góc pha và đảo chiều tiến/lùi.',
             wires: [
               {
+                id: 'wire_ebike48_self_learning_trang_don_1_cap_duc_cai',
                 colorName: 'Trắng đơn (1 cặp đực – cái)',
                 hex: '#f1f5f9',
                 function: 'Kích chế độ học lệnh tự động của IC đa năng',
@@ -402,6 +442,7 @@
             desc: 'Dây chịu dòng lớn (IC 800W–1500W TTFAR) đi qua Aptomat cốp yên.',
             wires: [
               {
+                id: 'wire_yadea_main_power_do_to_cot_vong_bat_oc',
                 colorName: 'Đỏ to (cốt vòng bắt ốc)',
                 hex: '#dc2626',
                 function: 'Dương nguồn tổng (+60V / +72V)',
@@ -415,6 +456,7 @@
                 note: 'Đầu cốt bắt ốc thẳng lên thanh đồng IC — siết chắc tay nhưng tránh chờn ren.'
               },
               {
+                id: 'wire_yadea_main_power_den_to_hoac_xanh_la_dam',
                 colorName: 'Đen to (hoặc Xanh lá đậm trên vài đời)',
                 hex: '#18181b',
                 function: 'Âm nguồn tổng (GND)',
@@ -434,6 +476,7 @@
             desc: 'Kích hoạt IC và màn hình taplo; một số dòng YADEA qua hộp chống trộm / NFC.',
             wires: [
               {
+                id: 'wire_yadea_ignition_cam_hoac_do_soc_trang',
                 colorName: 'Cam (hoặc Đỏ sọc trắng)',
                 hex: '#f97316',
                 stripeHex: '#ffffff',
@@ -454,6 +497,7 @@
             desc: 'Dây đồng to chịu tải cao, có chức năng thu hồi điện năng khi nhả ga/phanh.',
             wires: [
               {
+                id: 'wire_yadea_three_phase_vang_to',
                 colorName: 'Vàng to',
                 hex: '#eab308',
                 function: 'Pha A động cơ',
@@ -466,6 +510,7 @@
                 note: 'Động cơ công suất lớn nên điện trở pha rất nhỏ (~0.3Ω).'
               },
               {
+                id: 'wire_yadea_three_phase_xanh_la_to',
                 colorName: 'Xanh lá to',
                 hex: '#22c55e',
                 function: 'Pha B động cơ',
@@ -478,6 +523,7 @@
                 note: 'Bắt buộc siết đúng cực có chụp cao su cách điện kín nước.'
               },
               {
+                id: 'wire_yadea_three_phase_xanh_duong_to',
                 colorName: 'Xanh dương to',
                 hex: '#2563eb',
                 function: 'Pha C động cơ',
@@ -497,6 +543,7 @@
             desc: 'Giắc nhựa kín có gioăng cao su vàng/đỏ chống nước dưới gầm cốp.',
             wires: [
               {
+                id: 'wire_yadea_hall_5_do_nho',
                 colorName: 'Đỏ nhỏ',
                 hex: '#ef4444',
                 function: 'Nguồn +5V mắt Hall',
@@ -509,6 +556,7 @@
                 note: 'Nước đọng trong giắc chống nước rất hay gây báo lỗi M.'
               },
               {
+                id: 'wire_yadea_hall_5_den_nho',
                 colorName: 'Đen nhỏ',
                 hex: '#18181b',
                 function: 'Âm (GND) mắt Hall',
@@ -521,6 +569,7 @@
                 note: 'Dùng kim nhỏ đo mặt sau gioăng, không chọc làm toét chân cái.'
               },
               {
+                id: 'wire_yadea_hall_5_vang_xanh_la_xanh_duong',
                 colorName: 'Vàng / Xanh lá / Xanh dương nhỏ',
                 hex: '#10b981',
                 stripeHex: '#eab308',
@@ -541,6 +590,7 @@
             desc: 'Giắc tay ga chuẩn 3 dây, thường đi gần bó dây nút P và công tắc Eco/Sport.',
             wires: [
               {
+                id: 'wire_yadea_throttle_3_do_hoac_nau_do',
                 colorName: 'Đỏ (hoặc Nâu đỏ)',
                 hex: '#ef4444',
                 function: 'Nguồn +5V tay ga',
@@ -553,6 +603,7 @@
                 note: 'Một số dòng YADEA tắt 5V tay ga khi có lỗi nghiêm trọng.'
               },
               {
+                id: 'wire_yadea_throttle_3_den_hoac_xanh_la_soc_den',
                 colorName: 'Đen (hoặc Xanh lá sọc đen)',
                 hex: '#18181b',
                 function: 'Âm (GND) tay ga',
@@ -565,6 +616,7 @@
                 note: 'IC zin YADEA có bảo vệ chống vọt ga khi đứt âm/lệch áp.'
               },
               {
+                id: 'wire_yadea_throttle_3_xanh_la_hoac_trang_soc_x',
                 colorName: 'Xanh lá (hoặc Trắng sọc xanh)',
                 hex: '#22c55e',
                 stripeHex: '#ffffff',
@@ -585,6 +637,7 @@
             desc: 'YADEA dùng kết hợp ngắt phanh mức cao (+12V đèn hậu) và nút P / chân chống mức thấp.',
             wires: [
               {
+                id: 'wire_yadea_brake_cutoff_vang_soc_xanh_tim_ngat_p',
                 colorName: 'Vàng sọc xanh / Tím (Ngắt phanh 12V)',
                 hex: '#a855f7',
                 stripeHex: '#eab308',
@@ -598,6 +651,7 @@
                 note: 'Bóp thả phanh 1 lần trên nhiều đời YADEA cũng dùng để thoát chế độ P.'
               },
               {
+                id: 'wire_yadea_brake_cutoff_xam_nau_nut_p_chan_chong',
                 colorName: 'Xám / Nâu (Nút P & Chân chống cạnh)',
                 hex: '#6b7280',
                 function: 'Tín hiệu kích thoát P / Công tắc chân chống (mức thấp GND)',
@@ -617,6 +671,7 @@
             desc: 'IC zin YADEA KHÔNG có dây học lệnh; mục này áp dụng khi khách đồng ý độ/thay IC đa năng.',
             wires: [
               {
+                id: 'wire_yadea_self_learning_trang_don_tren_ic_da_nan',
                 colorName: 'Trắng đơn (trên IC đa năng thay thế)',
                 hex: '#f1f5f9',
                 function: 'Học lệnh chiều quay động cơ TTFAR',
@@ -649,6 +704,7 @@
             desc: 'Giắc nguồn chịu dòng cao (chống nước / chống tia lửa), đi qua Aptomat cốp.',
             wires: [
               {
+                id: 'wire_vinfast_main_power_do_to_boc_ong_chong_chay',
                 colorName: 'Đỏ to (Bọc ống chống cháy cam/đỏ)',
                 hex: '#dc2626',
                 function: 'Dương nguồn chính (+48V / +60V / +72V)',
@@ -661,6 +717,7 @@
                 note: 'Pin LFP dòng xả cực lớn: CẤM tuyệt đối làm chạm chập 2 cực!'
               },
               {
+                id: 'wire_vinfast_main_power_den_to',
                 colorName: 'Đen to',
                 hex: '#18181b',
                 function: 'Âm nguồn chính (GND)',
@@ -680,6 +737,7 @@
             desc: 'Đánh thức MCU (IC), màn hình HMI và gửi tín hiệu kích mở BMS (trên xe pin LFP).',
             wires: [
               {
+                id: 'wire_vinfast_ignition_cam_do_soc_vang_tuy_doi',
                 colorName: 'Cam / Đỏ sọc vàng (tùy đời xe)',
                 hex: '#f97316',
                 stripeHex: '#eab308',
@@ -700,6 +758,7 @@
             desc: 'Động cơ chất lượng cao (Bosch trên Klara/Ludo hoặc Inhub VinFast), bọc ống cách nhiệt dày.',
             wires: [
               {
+                id: 'wire_vinfast_three_phase_vang_to_pha_u',
                 colorName: 'Vàng to (Pha U)',
                 hex: '#eab308',
                 function: 'Pha U động cơ',
@@ -712,6 +771,7 @@
                 note: 'Giữ nguyên thứ tự U–V–W khi tháo lắp với IC zin.'
               },
               {
+                id: 'wire_vinfast_three_phase_xanh_la_to_pha_v',
                 colorName: 'Xanh lá to (Pha V)',
                 hex: '#22c55e',
                 function: 'Pha V động cơ',
@@ -724,6 +784,7 @@
                 note: 'Kiểm tra long-đền chống xoay trước khi tháo bánh sau!'
               },
               {
+                id: 'wire_vinfast_three_phase_xanh_duong_to_pha_w',
                 colorName: 'Xanh dương to (Pha W)',
                 hex: '#2563eb',
                 function: 'Pha W động cơ',
@@ -743,6 +804,7 @@
             desc: 'Một số động cơ VinFast có thêm dây thứ 6 (Trắng) là cảm biến nhiệt độ mô-tơ.',
             wires: [
               {
+                id: 'wire_vinfast_hall_5_do_nho',
                 colorName: 'Đỏ nhỏ',
                 hex: '#ef4444',
                 function: 'Nguồn +5V Hall',
@@ -755,6 +817,7 @@
                 note: 'Không chọc kim làm rách gioăng chống nước IP67.'
               },
               {
+                id: 'wire_vinfast_hall_5_den_nho',
                 colorName: 'Đen nhỏ',
                 hex: '#18181b',
                 function: 'Âm (GND) Hall',
@@ -767,6 +830,7 @@
                 note: 'Điểm đo chuẩn cho 3 dây tín hiệu Hall.'
               },
               {
+                id: 'wire_vinfast_hall_5_vang_xanh_la_xanh_duong',
                 colorName: 'Vàng / Xanh lá / Xanh dương nhỏ',
                 hex: '#3b82f6',
                 stripeHex: '#22c55e',
@@ -787,6 +851,7 @@
             desc: 'MCU VinFast kiểm tra dải áp tay ga rất chặt để chống vọt ga.',
             wires: [
               {
+                id: 'wire_vinfast_throttle_3_do_hoac_hong_do',
                 colorName: 'Đỏ (hoặc Hồng/Đỏ)',
                 hex: '#f43f5e',
                 function: 'Nguồn +5V tay ga',
@@ -799,6 +864,7 @@
                 note: 'Đo tại giắc tay lái hoặc giắc cụm MCU.'
               },
               {
+                id: 'wire_vinfast_throttle_3_den_hoac_nau_den',
                 colorName: 'Đen (hoặc Nâu đen)',
                 hex: '#18181b',
                 function: 'Âm (GND) tay ga',
@@ -811,6 +877,7 @@
                 note: 'Kiểm tra đứt ngầm vùng bẻ cổ lái.'
               },
               {
+                id: 'wire_vinfast_throttle_3_xanh_la_hoac_trang_xam',
                 colorName: 'Xanh lá (hoặc Trắng/Xám)',
                 hex: '#22c55e',
                 function: 'Tín hiệu tay ga về MCU',
@@ -830,6 +897,7 @@
             desc: 'VinFast bắt buộc gạt chân chống cạnh + bấm nút P (màn hình hiện READY) mới cho vặn ga.',
             wires: [
               {
+                id: 'wire_vinfast_brake_cutoff_vang_soc_xanh_nau_ngat_p',
                 colorName: 'Vàng sọc xanh / Nâu (Ngắt phanh 12V)',
                 hex: '#eab308',
                 stripeHex: '#22c55e',
@@ -843,6 +911,7 @@
                 note: 'Kiểm tra cả 2 công tắc phanh trái và phải.'
               },
               {
+                id: 'wire_vinfast_brake_cutoff_xanh_duong_soc_trang_xam',
                 colorName: 'Xanh dương sọc trắng / Xám (Chân chống & Nút P)',
                 hex: '#3b82f6',
                 stripeHex: '#ffffff',
@@ -863,6 +932,7 @@
             desc: 'Khác biệt quan trọng giữa xe VinFast chạy ắc quy chì và xe dùng Pin LFP/Lithium.',
             wires: [
               {
+                id: 'wire_vinfast_self_learning_trang_don_chi_co_khi_do',
                 colorName: 'Trắng đơn (CHỈ có khi độ IC đa năng trên xe ắc quy)',
                 hex: '#f1f5f9',
                 function: 'Học lệnh chiều quay (chỉ áp dụng xe VinFast chạy ắc quy chì đã độ IC đa năng)',
@@ -894,6 +964,7 @@
             desc: 'Dây đồng to 4mm² từ 4–5 bình 20Ah qua CB tổng 40A–63A xuống IC.',
             wires: [
               {
+                id: 'wire_scooter_common_main_power_do_to',
                 colorName: 'Đỏ to',
                 hex: '#dc2626',
                 function: 'Dương nguồn tổng (+48V / +60V)',
@@ -907,6 +978,7 @@
                 note: 'Rất hay bị nóng chảy ở đầu CB tổng nếu ốc siết lỏng.'
               },
               {
+                id: 'wire_scooter_common_main_power_den_to',
                 colorName: 'Đen to',
                 hex: '#18181b',
                 function: 'Âm nguồn tổng (GND)',
@@ -926,6 +998,7 @@
             desc: 'Đi từ ổ khóa cơ (hoặc từ bộ chống trộm khi bấm mở khóa không cần chìa) về IC.',
             wires: [
               {
+                id: 'wire_scooter_common_ignition_cam_do_nho',
                 colorName: 'Cam / Đỏ nhỏ',
                 hex: '#f97316',
                 function: 'Dương sau khóa (+48V / +60V)',
@@ -945,6 +1018,7 @@
             desc: 'Chịu dòng cao 35A–50A (động cơ 800W–1200W), rất dễ mô-ve nếu không bấm cốt chuẩn.',
             wires: [
               {
+                id: 'wire_scooter_common_three_phase_vang_to',
                 colorName: 'Vàng to',
                 hex: '#eab308',
                 function: 'Pha A động cơ',
@@ -958,6 +1032,7 @@
                 note: 'Luôn dùng hộp chia sứ/nhựa chịu nhiệt có ốc siết chặt.'
               },
               {
+                id: 'wire_scooter_common_three_phase_xanh_la_to',
                 colorName: 'Xanh lá to',
                 hex: '#22c55e',
                 function: 'Pha B động cơ',
@@ -971,6 +1046,7 @@
                 note: 'Rút rời 3 dây pha khỏi hộp chia để kiểm tra bánh khựng.'
               },
               {
+                id: 'wire_scooter_common_three_phase_xanh_duong_to',
                 colorName: 'Xanh dương to',
                 hex: '#2563eb',
                 function: 'Pha C động cơ',
@@ -991,6 +1067,7 @@
             desc: 'Cấp tín hiệu đồng bộ cho động cơ 800W–1200W đề-pa khỏe không kêu rào.',
             wires: [
               {
+                id: 'wire_scooter_common_hall_5_do_nho_den_nho',
                 colorName: 'Đỏ nhỏ & Đen nhỏ',
                 hex: '#ef4444',
                 stripeHex: '#18181b',
@@ -1004,6 +1081,7 @@
                 note: 'Dùng chung mạch 5V với tay ga.'
               },
               {
+                id: 'wire_scooter_common_hall_5_vang_xanh_la_xanh_duong',
                 colorName: 'Vàng / Xanh lá / Xanh dương nhỏ',
                 hex: '#eab308',
                 stripeHex: '#3b82f6',
@@ -1024,6 +1102,7 @@
             desc: 'Giắc tay ga chuẩn 3 dây; cùm phải thường đi kèm dây 3 tốc độ (1–2–3) và nút số lùi (R).',
             wires: [
               {
+                id: 'wire_scooter_common_throttle_3_do_5v_den_gnd',
                 colorName: 'Đỏ (+5V) & Đen (GND)',
                 hex: '#ef4444',
                 stripeHex: '#18181b',
@@ -1037,6 +1116,7 @@
                 note: 'Kiểm tra đứt dây Đen đầu tiên khi gặp xe tự quay bánh.'
               },
               {
+                id: 'wire_scooter_common_throttle_3_xanh_la_tin_hieu_tay_ga',
                 colorName: 'Xanh lá (Tín hiệu tay ga)',
                 hex: '#22c55e',
                 function: 'Tín hiệu ga 0.8V → 4.2V về IC',
@@ -1056,6 +1136,7 @@
             desc: 'Xmen, Vespa, Dibao hầu hết dùng phanh dương +12V đi chung dây đèn phanh sau.',
             wires: [
               {
+                id: 'wire_scooter_common_brake_speed_reverse_tim_vang_soc_xanh_ngat_p',
                 colorName: 'Tím / Vàng sọc xanh (Ngắt phanh +12V)',
                 hex: '#a855f7',
                 stripeHex: '#eab308',
@@ -1069,6 +1150,7 @@
                 note: 'Kiểm tra cả 2 công tắc tay phanh trái và phải.'
               },
               {
+                id: 'wire_scooter_common_brake_speed_reverse_xam_xanh_duong_nau_3_toc',
                 colorName: 'Xám / Xanh dương / Nâu (3 tốc độ & Số lùi R)',
                 hex: '#6b7280',
                 stripeHex: '#3b82f6',
@@ -1089,6 +1171,7 @@
             desc: 'Cặp dây học lệnh trên IC thay thế và 2 giắc chống trộm rời cực hay gặp trên Xmen/Vespa.',
             wires: [
               {
+                id: 'wire_scooter_common_self_learning_alarm_trang_don_hoc_lenh_ic_da',
                 colorName: 'Trắng đơn (Học lệnh IC đa năng)',
                 hex: '#f1f5f9',
                 function: 'Đảo chiều quay và học góc pha khi thay IC đa năng',
@@ -1101,6 +1184,7 @@
                 note: 'Quấn băng keo riêng từng đầu sau khi rút.'
               },
               {
+                id: 'wire_scooter_common_self_learning_alarm_giac_chong_trom_do_den_n',
                 colorName: 'Giắc chống trộm (Đỏ/Đen nguồn + Cam/Xanh/Xám tín hiệu)',
                 hex: '#f97316',
                 stripeHex: '#6b7280',
@@ -1133,6 +1217,7 @@
             desc: 'Dương tổng (B+) đi trực tiếp từ đầu dương chuỗi cell; Âm tổng (P−) đi QUA mạch bảo vệ BMS.',
             wires: [
               {
+                id: 'wire_lithium_bms_bms_main_discharge_do_to_b_duong_tong_khoi',
                 colorName: 'Đỏ to (B+ Dương tổng khối pin)',
                 hex: '#dc2626',
                 function: 'Cực Dương xả chính cấp ra CB/xe',
@@ -1146,6 +1231,7 @@
                 note: 'B+ nối thẳng cực dương chuỗi cell nên luôn có điện áp cao — CẤM chạm vỏ sắt!'
               },
               {
+                id: 'wire_lithium_bms_bms_main_discharge_den_xanh_duong_to_p_am_x',
                 colorName: 'Đen / Xanh dương to (P− Âm xả sau BMS)',
                 hex: '#18181b',
                 stripeHex: '#2563eb',
@@ -1166,6 +1252,7 @@
             desc: 'BMS cổng chung dùng chung dây P− cho sạc & xả; BMS cổng riêng có dây C− riêng (nhỏ hơn) cho đường sạc.',
             wires: [
               {
+                id: 'wire_lithium_bms_bms_charge_port_do_sac_den_vang_c_am_sac',
                 colorName: 'Đỏ sạc (+) & Đen/Vàng (C− Âm sạc BMS)',
                 hex: '#ef4444',
                 stripeHex: '#eab308',
@@ -1187,6 +1274,7 @@
             desc: 'Gồm 1 dây Đen (B0) nối cực âm đầu tiên và lần lượt các dây Đỏ/Trắng (B1, B2... Bn) nối vào từng mối nối giữa các chuỗi cell để BMS đo áp từng hàng.',
             wires: [
               {
+                id: 'wire_lithium_bms_bms_balance_wires_den_b0_bo_day_do_trang_b',
                 colorName: 'Đen (B0) + Bó dây Đỏ/Trắng (B1 → Bn)',
                 hex: '#f8fafc',
                 stripeHex: '#ef4444',
@@ -1207,6 +1295,7 @@
             desc: 'Đầu dò nhiệt dán trực tiếp lên thân khối cell giúp BMS tự cắt khi pin quá nóng (>60°C).',
             wires: [
               {
+                id: 'wire_lithium_bms_bms_ntc_temp_cap_day_den_manh_co_dau',
                 colorName: 'Cặp dây Đen mảnh có đầu cảm biến giọt nước',
                 hex: '#334155',
                 function: 'Báo nhiệt độ khối pin về mạch BMS',
@@ -1226,6 +1315,7 @@
             desc: 'Truyền % pin chính xác lên màn hình và nhận lệnh mở nguồn từ ổ khóa/MCU.',
             wires: [
               {
+                id: 'wire_lithium_bms_bms_can_wake_xanh_duong_trang_cap_day',
                 colorName: 'Xanh dương / Trắng (Cặp dây xoắn CAN-H / CAN-L)',
                 hex: '#3b82f6',
                 stripeHex: '#ffffff',
@@ -1246,6 +1336,7 @@
             desc: 'Sai hệ pin sẽ dẫn đến chọn sai sạc và sai mạch BMS bảo vệ.',
             wires: [
               {
+                id: 'wire_lithium_bms_bms_chemistry_he_li_ion_nmc_danh_dinh',
                 colorName: 'Hệ Li-ion / NMC (Danh định 3.7V • Đầy 4.2V • Cắt 2.8V)',
                 hex: '#f59e0b',
                 function: 'Nhẹ, gọn (hay gặp trên pin độ, xe đạp điện pin rời, Klara đời đầu)',
@@ -1259,6 +1350,7 @@
                 note: 'Bắt buộc dùng đúng mạch BMS hệ 3.7V và sạc đúng số S.'
               },
               {
+                id: 'wire_lithium_bms_bms_chemistry_he_lfp_lifepo4_danh_dinh',
                 colorName: 'Hệ LFP / LiFePO4 (Danh định 3.2V • Đầy 3.65V • Cắt 2.5V)',
                 hex: '#10b981',
                 function: 'Siêu bền & an toàn cháy nổ cao (VinFast Evo200, Feliz S, Klara S 2022+)',
@@ -1279,6 +1371,7 @@
             desc: '4 nguyên tắc bảo vệ bản thân và cửa hàng khỏi sự cố cháy nổ pin.',
             wires: [
               {
+                id: 'wire_lithium_bms_bms_safety_rules_canh_bao_do_khong_cham_c',
                 colorName: 'Cảnh báo Đỏ — Không chạm chập / Không câu tắt BMS',
                 hex: '#ef4444',
                 function: 'Phòng chống tia lửa dòng cao & cháy nổ nhiệt (Thermal Runaway)',
@@ -1301,6 +1394,7 @@
     // =========================================================================
     batteryChargerSpecs: [
       {
+        id: 'batt_spec_48v_12ah',
         type: '48V – 12Ah',
         vehicles: 'Xe đạp điện (Asama, Nijia, Hitasa, Martin 107)',
         batteryCount: '4 bình (12V-12Ah)',
@@ -1313,6 +1407,7 @@
         referenceNote: 'Tham khảo, tùy loại bình và từng hãng cục sạc (áp đầy & màu đèn sạc khác nhau tùy loại)'
       },
       {
+        id: 'batt_spec_48v_20ah',
         type: '48V – 20Ah',
         vehicles: 'Xe đạp điện lớn (133S, Giant, M133)',
         batteryCount: '4 bình (12V-20Ah)',
@@ -1325,6 +1420,7 @@
         referenceNote: 'Tham khảo, tùy loại bình và từng hãng cục sạc (áp đầy & màu đèn sạc khác nhau tùy loại)'
       },
       {
+        id: 'batt_spec_60v_20ah',
         type: '60V – 20Ah',
         vehicles: 'Xe máy điện (Xmen, Vespa, Dibao, YADEA 5 bình, Klara ắc quy)',
         batteryCount: '5 bình (12V-20Ah)',
@@ -1337,6 +1433,7 @@
         referenceNote: 'Tham khảo, tùy loại bình và từng hãng cục sạc (áp đầy & màu đèn sạc khác nhau tùy loại)'
       },
       {
+        id: 'batt_spec_72v_20ah',
         type: '72V – 20Ah',
         vehicles: 'Xe máy điện công suất lớn (YADEA 6 bình, Xmen độ 72V)',
         batteryCount: '6 bình (12V-20Ah)',
@@ -1355,6 +1452,7 @@
     // =========================================================================
     dashboardErrorCodes: [
       {
+        id: 'err_code_p',
         symbol: 'P',
         name: 'Chữ P (Parking) trên đồng hồ',
         appliesTo: 'YADEA, VinFast, xe máy điện đời mới',
@@ -1365,6 +1463,7 @@
         referenceNote: 'Tham khảo, tùy loại đồng hồ & từng đời xe YADEA / VinFast'
       },
       {
+        id: 'err_code_tay_ga',
         symbol: 'TAY GA',
         name: 'Biểu tượng Hình Tay ga',
         appliesTo: 'YADEA, VinFast, đồng hồ điện tử',
@@ -1375,6 +1474,7 @@
         referenceNote: 'Tham khảo, tùy loại đồng hồ & từng đời xe YADEA / VinFast'
       },
       {
+        id: 'err_code_m_dong_co',
         symbol: 'M / ĐỘNG CƠ',
         name: 'Chữ M hoặc Hình Mô-tơ / Động cơ',
         appliesTo: 'YADEA, VinFast, đồng hồ điện tử',
@@ -1385,6 +1485,7 @@
         referenceNote: 'Tham khảo, tùy loại đồng hồ & từng đời xe YADEA / VinFast'
       },
       {
+        id: 'err_code_co_le_ecu',
         symbol: 'CỜ LÊ / ECU',
         name: 'Hình Cờ lê, Chữ ECU hoặc Biểu tượng IC',
         appliesTo: 'YADEA, VinFast, xe dùng IC giao tiếp',
@@ -1395,6 +1496,7 @@
         referenceNote: 'Tham khảo, tùy loại đồng hồ & từng đời xe YADEA / VinFast'
       },
       {
+        id: 'err_code_binh_nhay',
         symbol: 'BÌNH NHÁY',
         name: 'Biểu tượng Bình ắc quy / Pin nhấp nháy đỏ',
         appliesTo: 'Mọi xe đồng hồ điện tử',
@@ -1405,6 +1507,7 @@
         referenceNote: 'Tham khảo, tùy loại đồng hồ & từng đời xe YADEA / VinFast'
       },
       {
+        id: 'err_code_den_ic_nhay',
         symbol: 'ĐÈN IC NHÁY',
         name: 'Số lần nháy đèn LED đỏ trên thân IC (tùy dòng IC phổ thông / YADEA)',
         appliesTo: 'IC có đèn LED báo lỗi',

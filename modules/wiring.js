@@ -237,6 +237,8 @@
               '</ul>'
             : rich(c.meaning);
 
+          var codeGlossaryText = [c.meaning || '', c.firstCheck || ''].join(' ');
+
           return (
             '<li class="p-4 rounded-xl border border-slate-200 dark:border-cyan-500/20 bg-slate-50 dark:bg-[#0B1120] space-y-2">' +
             '  <div class="flex items-start justify-between gap-2 flex-wrap">' +
@@ -249,6 +251,7 @@
             '  <div class="text-base text-slate-800 dark:text-slate-200 leading-relaxed"><strong class="text-amber-800 dark:text-amber-300">Ý nghĩa: </strong>' + meaningFormatted + '</div>' +
             '  <p class="text-base text-slate-900 dark:text-slate-100 leading-relaxed"><strong class="text-emerald-800 dark:text-emerald-300">Kiểm tra ngay: </strong>' + rich(c.firstCheck) + '</p>' +
             confidenceBadge({ confidence: c.confidence, appliesTo: c.appliesTo, source: c.source, referenceNote: c.referenceNote }) +
+            glossaryBar(codeGlossaryText) +
             '</li>'
           );
         })
@@ -316,6 +319,12 @@
       })
       .join('');
 
+    var clusterGlossaryText = [cluster.desc || ''].concat(
+      (cluster.wires || []).map(function (w) {
+        return [w.function || '', w.normalSpec || '', w.faultSpec || '', w.note || ''].join(' ');
+      })
+    ).join(' ');
+
     return (
       '<article class="rounded-2xl border border-slate-200/80 dark:border-cyan-500/20 bg-white dark:bg-[#111C33]/90 dark:backdrop-blur-md p-4 shadow-sm space-y-3">' +
       '  <div>' +
@@ -323,6 +332,7 @@
       '    <p class="text-sm text-slate-700 dark:text-slate-300 mt-0.5 leading-relaxed">' + rich(cluster.desc) + '</p>' +
       '  </div>' +
       '  <ul class="space-y-2.5">' + wiresHtml + '</ul>' +
+      glossaryBar(clusterGlossaryText) +
       '</article>'
     );
   }
@@ -397,7 +407,7 @@
       renderPriorityMediaSection() +
 
       '  <section aria-labelledby="wiring-group-heading" class="space-y-2">' +
-      '    <h2 id="wiring-group-heading" class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Chọn nhóm xe / hệ thống cần tra cứu (' + data.groups.length + ' nhóm)</h2>' +
+      '    <h2 id="wiring-group-heading" class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Chọn nhóm xe / hệ thống cần tra cứu (' + data.groups.length + ' nhóm)</h2>' +
       '    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">' + groupButtonsHtml + '</div>' +
       '  </section>' +
 
@@ -415,16 +425,16 @@
       '  </div>' +
 
       '  <search>' +
-      '    <label for="wiring-search-input" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Tìm nhanh cụm dây hoặc màu dây</label>' +
+      '    <label for="wiring-search-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Tìm nhanh cụm dây hoặc màu dây</label>' +
       '    <div class="relative">' +
       '      <input id="wiring-search-input" type="search" value="' + esc(state.searchQuery) + '" ' +
       '        placeholder="Ví dụ: tay ga, hall, học lệnh, phanh, màu cam..." ' +
       '        class="w-full min-h-[48px] pl-4 pr-14 rounded-xl border border-slate-300 dark:border-cyan-500/25 ' +
-      '        bg-white dark:bg-[#111C33]/90 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 ' +
+      '        bg-white dark:bg-[#111C33]/90 text-slate-900 dark:text-slate-100 placeholder:text-slate-600 dark:placeholder:text-slate-400 ' +
       '        focus:outline-none focus:ring-2 focus:ring-cyan-500 text-base sm:text-sm [&::-webkit-search-cancel-button]:hidden">' +
       '      <button type="button" data-action="clear-wiring-search" aria-label="Xóa từ khóa tìm kiếm"' +
       (state.searchQuery ? '' : ' hidden') +
-      ' class="absolute right-0.5 top-1/2 -translate-y-1/2 min-h-[48px] min-w-[48px] rounded-xl text-slate-500 hover:text-slate-900 dark:hover:text-white flex items-center justify-center font-bold">✕</button>' +
+      ' class="absolute right-0.5 top-1/2 -translate-y-1/2 min-h-[48px] min-w-[48px] rounded-xl text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white flex items-center justify-center font-bold">✕</button>' +
       '    </div>' +
       '  </search>' +
 

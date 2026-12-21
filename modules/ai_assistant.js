@@ -352,15 +352,15 @@
     }
 
     if (status === 401 || status === 403) {
-      return 'API Key sai, hết hạn hoặc chưa được bật quyền gọi Gemini API (lỗi ' + status + '). Hãy kiểm tra lại Key trong Google AI Studio.';
+      return 'API Key sai, hết hạn hoặc chưa được bật quyền gọi Gemini API (lỗi ' + status + '). Một số model (ví dụ gemini-4-carbon) có thể cần bật thanh toán trong Google AI Studio. Thử chọn gemini-4-hydrogen.';
     }
 
     if (status === 404) {
-      return 'Model "' + state.model + '" hiện chưa khả dụng với API Key này (lỗi 404). Hãy mở Cài đặt API Key và thử chọn model khác.';
+      return 'Model "' + state.model + '" hiện chưa khả dụng với API Key này (lỗi 404). Một số model (ví dụ gemini-4-carbon) có thể cần bật thanh toán trong Google AI Studio. Thử chọn gemini-4-hydrogen.';
     }
 
     if (status === 429) {
-      return 'API Key đang chạm giới hạn lượt gọi miễn phí/phút (lỗi 429). Đợi khoảng 30–60 giây rồi thử lại, hoặc đổi sang Gemini 3.5 Flash-Lite.';
+      return 'API Key đang chạm giới hạn lượt gọi miễn phí/phút (lỗi 429). Đợi khoảng 30–60 giây rồi thử lại. Một số model (ví dụ gemini-4-carbon) có thể cần bật thanh toán trong Google AI Studio. Thử chọn gemini-4-hydrogen.';
     }
 
     if (status >= 500) {
@@ -519,8 +519,7 @@
     var endpoint =
       API_BASE +
       encodeURIComponent(model) +
-      ':generateContent?key=' +
-      encodeURIComponent(apiKey);
+      ':generateContent';
 
     var body = {
       system_instruction: {
@@ -537,7 +536,8 @@
     return window.fetch(endpoint, {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json'
+        'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey
       },
       body: JSON.stringify(body),
       signal: signal
@@ -673,7 +673,7 @@
       '        <i data-lucide="check-circle-2" aria-hidden="true" class="w-3.5 h-3.5"></i>' +
       '        <span>Kết quả từ Thợ Cả AI</span>' +
       '      </span>' +
-      '      <span class="text-xs text-slate-500 dark:text-vscode-muted">' + esc(result.model) + ' • ' + esc(result.timestamp) + '</span>' +
+      '      <span class="text-xs text-slate-600 dark:text-vscode-muted">' + esc(result.model) + ' • ' + esc(result.timestamp) + '</span>' +
       '    </div>' +
       '  </div>' +
       '  <div class="space-y-2.5">' + bodyHtml + '</div>' +
@@ -778,6 +778,14 @@
         '</div>';
     }
 
+    var isOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
+    var offlineBannerHtml =
+      '<div id="ai-offline-banner"' + (isOffline ? '' : ' hidden') + ' role="status" aria-live="polite" ' +
+      '  class="rounded-xl border-2 border-amber-500 bg-amber-50 dark:bg-amber-950/60 p-3.5 text-sm sm:text-base font-semibold text-amber-950 dark:text-amber-100 flex items-start gap-2.5">' +
+      '  <i data-lucide="wifi-off" aria-hidden="true" class="w-5 h-5 text-amber-700 dark:text-amber-300 shrink-0 mt-0.5"></i>' +
+      '  <span>Thiết bị đang mất mạng — tính năng AI Soi Ảnh cần kết nối 4G/Wi-Fi. Hãy dùng 4 tab offline (Bắt bệnh, Sơ đồ dây, Bài học, Nhật ký) trong lúc mất sóng.</span>' +
+      '</div>';
+
     dialog.innerHTML =
       '<div class="flex flex-col max-h-[92dvh] bg-white dark:bg-vscode-surface text-slate-900 dark:text-slate-100">' +
       '  <!-- Sticky Modal Header -->' +
@@ -809,6 +817,7 @@
 
       '  <!-- Scrollable Modal Body -->' +
       '  <div id="ai-modal-scroll-body" class="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-5 space-y-4">' +
+      offlineBannerHtml +
 
       '    <!-- 1. Collapsible API Key & Model Settings -->' +
       '    <details id="ai-settings-details"' + (state.settingsOpen ? ' open' : '') + ' class="rounded-2xl border border-slate-300 dark:border-vscode-border bg-slate-50 dark:bg-vscode-elevated/80 overflow-hidden">' +
@@ -827,7 +836,7 @@
       '              value="' + esc(state.keyDraft) + '" placeholder="Dán API Key dạng AIza..." ' +
       '              autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" ' +
       '              class="flex-1 min-w-0 min-h-[48px] px-3.5 rounded-xl border border-slate-300 dark:border-vscode-border bg-white dark:bg-vscode-bg ' +
-      '              text-base text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 ' +
+      '              text-base text-slate-900 dark:text-slate-100 placeholder:text-slate-600 dark:placeholder:text-slate-400 ' +
       '              focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-500">' +
       '            <button type="button" data-action="toggle-key-visibility" aria-pressed="' + (state.showApiKey ? 'true' : 'false') + '" ' +
       '              aria-label="' + (state.showApiKey ? 'Ẩn API Key' : 'Hiện API Key') + '" ' +
@@ -927,7 +936,7 @@
       '        <textarea id="ai-symptom-input" name="symptom" rows="3" enterkeyhint="send" ' +
       '          placeholder="Ví dụ: Bật khóa có đèn đồng hồ, đo cọc bình 51V nhưng vặn ga bánh khựng rồi kêu tạch tạch, giắc 3 dây pha hơi chảy nhựa..." ' +
       '          class="w-full min-h-[96px] p-3.5 rounded-xl border border-slate-300 dark:border-vscode-border bg-white dark:bg-vscode-bg ' +
-      '          text-base text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 resize-y ' +
+      '          text-base text-slate-900 dark:text-slate-100 placeholder:text-slate-600 dark:placeholder:text-slate-400 resize-y ' +
       '          focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-500">' + esc(state.symptomText) + '</textarea>' +
       '      </div>' +
 
@@ -1431,9 +1440,18 @@
         }
       };
 
+      var syncAiOfflineBanner = function () {
+        var offlineEl = dialog ? dialog.querySelector('#ai-offline-banner') : null;
+        if (!offlineEl) return;
+        var offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+        offlineEl.hidden = !offline;
+      };
+
       if (!openEventBound) {
         openEventBound = true;
         window.addEventListener('app:open-ai', openDialog);
+        window.addEventListener('online', syncAiOfflineBanner);
+        window.addEventListener('offline', syncAiOfflineBanner);
       }
 
       if (!containerRef || containerRef.dataset.aiBound === '1') return;

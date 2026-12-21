@@ -18,6 +18,7 @@
         startNodeId: 'a1_cb',
         nodes: {
           a1_cb: {
+            id: 'dt_no_power_a1_cb',
             type: 'question',
             stepLabel: 'Bước 1 • Kiểm tra CB tổng',
             title: 'Gạt lại CB tổng (Aptomat) dưới yên / cốp xe',
@@ -33,6 +34,7 @@
             no: 'a2_battery_voltage'
           },
           a2_battery_voltage: {
+            id: 'dt_no_power_a2_battery_voltage',
             type: 'question',
             stepLabel: 'Bước 2 • Đo áp tổng tại bình',
             title: 'Đo điện áp trực tiếp tại 2 cực tổng bộ bình / giắc pin',
@@ -49,6 +51,7 @@
             no: 'a2b_single_battery'
           },
           a2b_single_battery: {
+            id: 'dt_no_power_a2b_single_battery',
             type: 'question',
             stepLabel: 'Bước 2B • Đo từng bình lẻ / BMS',
             title: 'Kiểm tra từng bình 12V và dây cầu nối giữa các bình',
@@ -64,6 +67,7 @@
             no: 'a_end_battery_deep_discharge'
           },
           a3_fuse_and_cb: {
+            id: 'dt_no_power_a3_fuse_and_cb',
             type: 'question',
             stepLabel: 'Bước 3 • Cầu chì tổng & Đầu ra CB',
             title: 'Đo điện áp ở đầu RA của CB tổng và kiểm tra cầu chì',
@@ -79,6 +83,7 @@
             no: 'a_end_cb_or_fuse_dead'
           },
           a4_ignition_in: {
+            id: 'dt_no_power_a4_ignition_in',
             type: 'question',
             stepLabel: 'Bước 4 • Dây nguồn lên ổ khóa',
             title: 'Đo dây dương nguồn TỚI ổ khóa điện (đầu xe)',
@@ -94,6 +99,7 @@
             no: 'a_end_main_wire_break'
           },
           a5_ignition_out: {
+            id: 'dt_no_power_a5_ignition_out',
             type: 'question',
             stepLabel: 'Bước 5 • Đo dây SAU ổ khóa',
             title: 'Bật chìa khóa ON và đo dây đầu RA sau ổ khóa',
@@ -109,6 +115,7 @@
             no: 'a_end_ignition_dead'
           },
           a6_module_short: {
+            id: 'dt_no_power_a6_module_short',
             type: 'question',
             stepLabel: 'Bước 6 • Loại trừ IC / Đổi nguồn / Taplo',
             title: 'Rút thử giắc IC và bộ Đổi nguồn 12V (DC-DC)',
@@ -234,6 +241,7 @@
         startNodeId: 'b1_p_stand',
         nodes: {
           b1_p_stand: {
+            id: 'dt_power_no_throttle_b1_p_stand',
             type: 'question',
             stepLabel: 'Bước 1 • Chữ P & Chân chống điện',
             title: 'Kiểm tra chế độ khóa P (Parking) và Chân chống cạnh',
@@ -250,6 +258,7 @@
             no: 'b2_brake_cutoff'
           },
           b2_brake_cutoff: {
+            id: 'dt_power_no_throttle_b2_brake_cutoff',
             type: 'question',
             stepLabel: 'Bước 2 • Công tắc ngắt phanh',
             title: 'Kiểm tra đèn hậu & Rút thử giắc ngắt phanh',
@@ -265,6 +274,7 @@
             no: 'b3_throttle_5v'
           },
           b3_throttle_5v: {
+            id: 'dt_power_no_throttle_b3_throttle_5v',
             type: 'question',
             stepLabel: 'Bước 3 • Đo nguồn 5V tay ga',
             title: 'Đo nguồn +5V cấp từ IC ra giắc 3 dây tay ga',
@@ -280,6 +290,7 @@
             no: 'b3b_ic_5v_unplugged'
           },
           b3b_ic_5v_unplugged: {
+            id: 'dt_power_no_throttle_b3b_ic_5v_unplugged',
             type: 'question',
             stepLabel: 'Bước 3B • Tách chập nguồn 5V',
             title: 'Rút giắc Tay ga & Mắt Hall để kiểm tra nguồn 5V gốc của IC',
@@ -295,6 +306,7 @@
             no: 'b_end_ic_no_5v'
           },
           b4_throttle_signal: {
+            id: 'dt_power_no_throttle_b4_throttle_signal',
             type: 'question',
             stepLabel: 'Bước 4 • Đo tín hiệu tay ga',
             title: 'Đo dây tín hiệu tay ga (0.8V – 4.2V) khi vặn ga',
@@ -310,6 +322,7 @@
             no: 'b_end_throttle_dead'
           },
           b5_hall_sensor: {
+            id: 'dt_power_no_throttle_b5_hall_sensor',
             type: 'question',
             stepLabel: 'Bước 5 • Đo 5 dây mắt Hall động cơ',
             title: 'Kiểm tra nguồn 5V và 3 dây tín hiệu Mắt Hall khi quay bánh',
@@ -325,6 +338,7 @@
             no: 'b_end_hall_dead'
           },
           b6_phase_check: {
+            id: 'dt_power_no_throttle_b6_phase_check',
             type: 'question',
             stepLabel: 'Bước 6 • Đo thông mạch 3 dây pha',
             title: 'Tắt khóa, rút 3 dây pha đo cuộn dây động cơ',
@@ -451,6 +465,7 @@
         startNodeId: 'c1_wheel_heavy',
         nodes: {
           c1_wheel_heavy: {
+            id: 'dt_jerky_or_heavy_c1_wheel_heavy',
             type: 'question',
             stepLabel: 'Bước 1 • Thử quay bánh khi đã tắt khóa',
             title: 'Kiểm tra độ nặng / khựng của bánh sau lúc tắt điện',
@@ -466,6 +481,7 @@
             no: 'c3_phase_continuity'
           },
           c2_unplug_3phase: {
+            id: 'dt_jerky_or_heavy_c2_unplug_3phase',
             type: 'question',
             stepLabel: 'Bước 2 • Phép thử vàng rút 3 dây pha',
             title: 'Tháo rời 3 dây pha to (Vàng, Xanh lá, Xanh dương) khỏi IC',
@@ -481,6 +497,7 @@
             no: 'c2b_mech_or_motor_short'
           },
           c2b_mech_or_motor_short: {
+            id: 'dt_jerky_or_heavy_c2b_mech_or_motor_short',
             type: 'question',
             stepLabel: 'Bước 2B • Tách kẹt cơ khí vs chập cuộn dây động cơ',
             title: 'Kiểm tra phanh cơ & đo chạm 3 dây pha phía động cơ',
@@ -496,6 +513,7 @@
             no: 'c_end_motor_short_or_bearing'
           },
           c3_phase_continuity: {
+            id: 'dt_jerky_or_heavy_c3_phase_continuity',
             type: 'question',
             stepLabel: 'Bước 3 • Đo thông mạch 3 dây pha & kiểm tra mô-ve',
             title: 'Đo 3 cặp dây pha động cơ và soi hộp chia pha (Đã tắt CB)',
@@ -512,6 +530,7 @@
             no: 'c_end_phase_open_or_move'
           },
           c4_hall_voltage: {
+            id: 'dt_jerky_or_heavy_c4_hall_voltage',
             type: 'question',
             stepLabel: 'Bước 4 • Đo 3 dây tín hiệu Mắt Hall khi quay bánh',
             title: 'Kiểm tra 5 dây Mắt Hall động cơ bằng VOM (Thang DC 20V)',
@@ -613,6 +632,7 @@
         startNodeId: 'd1_charger_out',
         nodes: {
           d1_charger_out: {
+            id: 'dt_charging_battery_d1_charger_out',
             type: 'question',
             stepLabel: 'Bước 1 • Kiểm tra cục sạc ngoài xe',
             title: 'Cắm cục sạc vào ổ 220V và đo điện áp đầu ra (hoặc thử sạc sống)',
@@ -629,6 +649,7 @@
             no: 'd_end_charger_fault'
           },
           d2_port_voltage: {
+            id: 'dt_charging_battery_d2_port_voltage',
             type: 'question',
             stepLabel: 'Bước 2 • Đo điện áp bình tại cổng sạc trên xe',
             title: 'Rút sạc ra và đo 2 chân (+) / (−) ngay tại ổ cắm sạc trên thân xe',
@@ -644,6 +665,7 @@
             no: 'd_end_charge_port_or_bms'
           },
           d3_load_and_balance: {
+            id: 'dt_charging_battery_d3_load_and_balance',
             type: 'question',
             stepLabel: 'Bước 3 • Đo tải & kiểm tra lệch áp từng bình lẻ',
             title: 'Đo từng bình 12V (DC 20V) và thử kéo tải thực tế',
@@ -659,6 +681,7 @@
             no: 'd4_hot_or_drag'
           },
           d4_hot_or_drag: {
+            id: 'dt_charging_battery_d4_hot_or_drag',
             type: 'question',
             stepLabel: 'Bước 4 • Kiểm tra sạc quá áp & bó phanh cơ',
             title: 'Kiểm tra bánh quay tự do & mạch tự ngắt cục sạc',
@@ -748,6 +771,7 @@
         startNodeId: 'e1_all_or_one',
         nodes: {
           e1_all_or_one: {
+            id: 'dt_no_lights_horn_e1_all_or_one',
             type: 'question',
             stepLabel: 'Bước 1 • Khoanh vùng toàn hệ 12V hay lỗi đơn lẻ',
             title: 'Kiểm tra xem mất SẠCH cả Đèn + Còi + Xi nhan hay chỉ mất 1 món?',
@@ -763,6 +787,7 @@
             no: 'e_end_single_accessory'
           },
           e2_dcdc_input: {
+            id: 'dt_no_lights_horn_e2_dcdc_input',
             type: 'question',
             stepLabel: 'Bước 2 • Đo nguồn VÀO cục Đổi nguồn 12V',
             title: 'Tìm cục Đổi nguồn hạ áp 12V (3 dây Đỏ – Đen – Vàng) và đo đầu vào',
@@ -778,6 +803,7 @@
             no: 'e_end_dcdc_no_input'
           },
           e3_dcdc_output: {
+            id: 'dt_no_lights_horn_e3_dcdc_output',
             type: 'question',
             stepLabel: 'Bước 3 • Đo nguồn RA 12V của cục Đổi nguồn',
             title: 'Chuyển VOM sang DC 20V đo dây đầu RA (màu Vàng)',
@@ -855,6 +881,7 @@
         startNodeId: 'f1_split_symptom',
         nodes: {
           f1_split_symptom: {
+            id: 'dt_auto_run_or_cutoff_f1_split_symptom',
             type: 'question',
             stepLabel: 'Bước 1 • Phân nhánh triệu chứng (Dựng chống giữa!)',
             title: 'Xác định xe đang bị TỰ CHẠY hay CHẠY 1 ĐOẠN TỰ NGẮT?',
@@ -870,6 +897,7 @@
             no: 'f3_load_drop_test'
           },
           f2_unplug_throttle_learn: {
+            id: 'dt_auto_run_or_cutoff_f2_unplug_throttle_learn',
             type: 'question',
             stepLabel: 'Bước 2 (Tự chạy) • Kiểm tra dây học lệnh & Rút giắc tay ga',
             title: 'Tách cặp dây học lệnh và rút giắc 3 dây tay ga khỏi IC',
@@ -885,6 +913,7 @@
             no: 'f_end_ic_auto_run_fault'
           },
           f3_load_drop_test: {
+            id: 'dt_auto_run_or_cutoff_f3_load_drop_test',
             type: 'question',
             stepLabel: 'Bước 2 (Tự ngắt) • Đo sụt áp CÓ TẢI bộ bình',
             title: 'Kẹp VOM đo áp tổng khi dựng chống giữa kéo ga + rà nhẹ phanh',
@@ -900,6 +929,7 @@
             no: 'f4_heat_cb_move'
           },
           f4_heat_cb_move: {
+            id: 'dt_auto_run_or_cutoff_f4_heat_cb_move',
             type: 'question',
             stepLabel: 'Bước 3 (Tự ngắt) • Kiểm tra CB tổng, giắc nguồn mô-ve & quá nhiệt',
             title: 'Kiểm tra nhiệt độ giắc nguồn, CB tổng và độ trơn 2 bánh xe',

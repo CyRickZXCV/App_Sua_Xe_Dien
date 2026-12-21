@@ -308,7 +308,7 @@
     var nodeId = state.currentNodeId || branch.startNodeId;
     var node = branch.nodes && branch.nodes[nodeId];
     if (!node) {
-      return topNav + '<p class="p-4 text-red-600">Lỗi nút cây quyết định.</p>';
+      return topNav + '<p class="p-4 text-red-700 dark:text-red-300">Lỗi nút cây quyết định.</p>';
     }
 
     var historyTrailHtml =
@@ -396,7 +396,7 @@
           referenceNote: node.referenceNote
         })
       : '';
-    var questionGlossaryText = [node.title, node.question, node.blackProbe || '', node.redProbe || '', node.normalSpec, node.faultSpec, node.hint || ''].join(' ');
+    var questionGlossaryText = [node.title, node.question, node.safetyWarning || '', node.blackProbe || '', node.redProbe || '', node.normalSpec, node.faultSpec, node.hint || ''].join(' ');
 
     return (
       '<div class="space-y-4">' +
@@ -458,7 +458,7 @@
       return (
         '<div class="p-6 text-center rounded-2xl border border-slate-200 dark:border-vscode-border bg-white dark:bg-vscode-surface">' +
         '  <p class="font-semibold text-slate-700 dark:text-slate-200">Không tìm thấy ca bệnh khớp từ khóa.</p>' +
-        '  <button type="button" data-action="clear-issue-search" class="mt-3 min-h-[48px] px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm">Xóa tìm kiếm</button>' +
+        '  <button type="button" data-action="clear-issue-search" class="mt-3 min-h-[48px] px-4 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-semibold text-sm">Xóa tìm kiếm</button>' +
         '</div>'
       );
     }
@@ -598,7 +598,7 @@
       issue.title,
       issue.shortSymptom,
       (issue.quickCauses || []).join(' '),
-      (issue.vomChecks || []).map(function (c) { return [c.stepTitle, c.blackProbe || '', c.redProbe || '', c.probeSetup, c.action].join(' '); }).join(' '),
+      (issue.vomChecks || []).map(function (c) { return [c.stepTitle, c.safetyWarning || '', c.blackProbe || '', c.redProbe || '', c.probeSetup || '', c.normalSpec || '', c.faultSpec || '', c.action || ''].join(' '); }).join(' '),
       issue.workshopTip || ''
     ].join(' ');
 
@@ -647,11 +647,11 @@
       '      <input id="issue-search-input" type="search" value="' + esc(state.searchQuery) + '" ' +
       '        placeholder="Nhập triệu chứng: mất nguồn, khựng bánh, sạc xanh, lỗi M..." ' +
       '        class="w-full min-h-[48px] pl-4 pr-14 rounded-xl border border-slate-300 dark:border-cyan-500/25 ' +
-      '        bg-white dark:bg-[#111C33]/90 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 ' +
+      '        bg-white dark:bg-[#111C33]/90 text-slate-900 dark:text-slate-100 placeholder:text-slate-600 dark:placeholder:text-slate-400 ' +
       '        focus:outline-none focus:ring-2 focus:ring-cyan-500 text-base sm:text-sm [&::-webkit-search-cancel-button]:hidden">' +
       '      <button type="button" data-action="clear-issue-search" aria-label="Xóa tìm kiếm"' +
       (state.searchQuery ? '' : ' hidden') +
-      ' class="absolute right-0.5 top-1/2 -translate-y-1/2 min-h-[48px] min-w-[48px] rounded-xl text-slate-500 hover:text-slate-900 dark:hover:text-white flex items-center justify-center font-bold">✕</button>' +
+      ' class="absolute right-0.5 top-1/2 -translate-y-1/2 min-h-[48px] min-w-[48px] rounded-xl text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white flex items-center justify-center font-bold">✕</button>' +
       '    </div>' +
       '  </search>' +
       '  <div id="diagnoser-issues-list">' + renderIssuesListMarkup(filtered) + '</div>' +

@@ -62,6 +62,7 @@
       ],
       vomChecks: [
         {
+          id: 'chk_issue_01_no_power_do_dien_ap_tong_tai_2_coc_bo',
           stepTitle: 'Đo điện áp tổng tại 2 cọc bộ bình / giắc pin',
           vomRange: 'V⎓ DC 200V',
           probeSetup: 'Que Đỏ vào cực (+) tổng, Que Đen vào cực (-) tổng.',
@@ -74,6 +75,7 @@
           action: 'Nếu 0V: kiểm tra đứt cầu nối từng bình, đo từng bình ở thang DC 20V, hoặc kiểm tra BMS trên Pin Lithium.'
         },
         {
+          id: 'chk_issue_01_no_power_do_dien_ap_dau_ra_cua_cb_ton',
           stepTitle: 'Đo điện áp đầu RA của CB tổng và sau cầu chì',
           vomRange: 'V⎓ DC 200V',
           probeSetup: 'Que Đen giữ ở âm bình (-), Que Đỏ chấm lần lượt đầu vào và đầu ra CB.',
@@ -86,6 +88,7 @@
           action: 'Tắt CB, rút nguồn đo thông mạch chập phía IC trước; nếu không chập thì thay CB/cầu chì mới.'
         },
         {
+          id: 'chk_issue_01_no_power_do_day_vao_va_day_sau_o_khoa',
           stepTitle: 'Đo dây VÀO và dây SAU ổ khóa điện',
           vomRange: 'V⎓ DC 200V',
           probeSetup: 'Bật chìa ON. Que Đen vào Âm chung, Que Đỏ đo chân vào (Đỏ) rồi chân ra (Cam/Tím/Nâu).',
@@ -117,6 +120,7 @@
       ],
       vomChecks: [
         {
+          id: 'chk_issue_02_no_throttle_kiem_tra_chu_p_chan_chong_di',
           stepTitle: 'Kiểm tra chữ P, chân chống điện & rút thử giắc ngắt phanh',
           vomRange: 'Quan sát + Rút giắc',
           probeSetup: 'Dựng chân chống giữa, kiểm tra taplo có chữ P không, xem đèn phanh sau có sáng liên tục không.',
@@ -128,6 +132,7 @@
           action: 'Vệ sinh/thay công tắc chân chống hoặc công tắc tay phanh bên bị kẹt.'
         },
         {
+          id: 'chk_issue_02_no_throttle_do_nguon_5v_va_day_tin_hieu',
           stepTitle: 'Đo nguồn +5V và dây tín hiệu Tay ga',
           vomRange: 'V⎓ DC 20V',
           probeSetup: 'Bật khóa ON. Que Đen vào dây Đen tay ga; Que Đỏ đo dây Đỏ (+5V) rồi sang dây Xanh lá (tín hiệu) vừa đo vừa vặn ga.',
@@ -139,6 +144,7 @@
           action: 'Nếu 5V đủ mà tín hiệu không lên -> Thay tay ga. Nếu mất 5V -> Rút giắc ga & Hall xem IC còn xuất 5V không.'
         },
         {
+          id: 'chk_issue_02_no_throttle_do_3_day_tin_hieu_mat_hall_d',
           stepTitle: 'Đo 3 dây tín hiệu Mắt Hall động cơ',
           vomRange: 'V⎓ DC 20V',
           probeSetup: 'Que Đen vào dây Đen giắc 5 dây Hall; Que Đỏ đo lần lượt Vàng, Xanh lá, Xanh dương và quay thật chậm bánh sau.',
@@ -170,6 +176,7 @@
       ],
       vomChecks: [
         {
+          id: 'chk_issue_03_jerky_motor_kiem_tra_giac_hop_chia_3_day',
           stepTitle: 'Kiểm tra giắc hộp chia 3 dây pha & đo thông mạch cuộn dây',
           vomRange: 'Ω 200Ω / Thông mạch',
           probeSetup: 'Tắt CB, rút 3 dây pha khỏi IC. Kiểm tra đầu cốt có bị chảy đen không rồi đo từng cặp 3 dây pha phía động cơ.',
@@ -182,6 +189,7 @@
           action: 'Cắt bỏ đầu cốt cháy, bấm cốt mới / hàn thiếc chắc chắn. Nếu đứt pha trong trục -> Kiểm tra bó dây trục bánh.'
         },
         {
+          id: 'chk_issue_03_jerky_motor_do_3_day_tin_hieu_mat_hall_k',
           stepTitle: 'Đo 3 dây tín hiệu Mắt Hall khi quay chậm bánh sau',
           vomRange: 'V⎓ DC 20V',
           probeSetup: 'Bật khóa ON. Que Đen vào dây Đen giắc Hall; Que Đỏ lần lượt chạm Vàng / Xanh lá / Xanh dương và xoay chậm bánh.',
@@ -193,6 +201,7 @@
           action: 'Vệ sinh giắc 5 chân trước; nếu vẫn chết thì tháo động cơ thay mắt Hall hỏng.'
         },
         {
+          id: 'chk_issue_03_jerky_motor_do_kiem_mosfet_tang_cong_sua',
           stepTitle: 'Đo kiểm MOSFET tầng công suất IC (khi đã rút nguồn)',
           vomRange: 'Ω Diode / Thông mạch',
           probeSetup: 'Tắt CB, rút hết dây IC. Que Đỏ vào Âm nguồn IC, Que Đen lần lượt chạm 3 dây pha; sau đó Que Đen vào Dương nguồn IC, Que Đỏ chạm 3 dây pha.',
@@ -224,6 +233,7 @@
       ],
       vomChecks: [
         {
+          id: 'chk_issue_04_heavy_wheel_phep_thu_loai_tru_vang_rut_r',
           stepTitle: 'Phép thử loại trừ vàng: Rút rời 3 dây pha khỏi IC',
           vomRange: 'Thao tác tách dây + Quay tay',
           probeSetup: 'Tắt CB tổng. Tháo hẳn 3 dây pha (Vàng, Xanh lá, Xanh dương) khỏi hộp chia / IC rồi quay bánh sau bằng tay.',
@@ -236,6 +246,7 @@
           action: 'Nếu quay nhẹ lại: đo MOSFET IC xác nhận rồi thay IC. Nếu vẫn khựng: kiểm tra chập bó dây pha vào trục hoặc mở động cơ kiểm tra rỉ/vòng bi/phanh.'
         },
         {
+          id: 'chk_issue_04_heavy_wheel_do_chap_3_day_pha_voi_day_ng',
           stepTitle: 'Đo chập 3 dây pha với dây nguồn trên IC',
           vomRange: 'Ω Thông mạch / Diode',
           probeSetup: 'Khi đã rút sạch dây khỏi IC, đo giữa cực Dương (+)/Âm (-) của IC với từng dây pha.',
@@ -268,6 +279,7 @@
       ],
       vomChecks: [
         {
+          id: 'chk_issue_05_auto_run_dung_chan_chong_giua_kiem_tr',
           stepTitle: 'Dựng chân chống giữa & Kiểm tra dây học lệnh + Rút giắc tay ga',
           vomRange: 'An toàn cơ bản + Rút giắc',
           probeSetup: 'Dựng chắc chân chống giữa, tắt khóa. Kiểm tra xem 2 dây học lệnh có đang cắm nhau không, sau đó rút giắc 3 dây tay ga rồi bật khóa thử.',
@@ -279,6 +291,7 @@
           action: 'Nếu rút tay ga mà hết tự chạy: đo tay ga bên dưới. Nếu vẫn tự quay: kiểm tra dây tín hiệu ga có bị chập dương không, nếu không -> Hỏng IC.'
         },
         {
+          id: 'chk_issue_05_auto_run_do_dien_ap_day_tin_hieu_tay',
           stepTitle: 'Đo điện áp dây tín hiệu tay ga ở trạng thái THẢ GA',
           vomRange: 'V⎓ DC 20V',
           probeSetup: 'Cắm giắc tay ga (bánh sau đang hổng đất!), bật khóa ON. Que Đen vào dây Đen, Que Đỏ vào dây Tín hiệu tay ga (không vặn ga).',
@@ -310,6 +323,7 @@
       ],
       vomChecks: [
         {
+          id: 'chk_issue_06_charger_always_green_do_dien_ap_dau_ra_cua_cuc_sa',
           stepTitle: 'Đo điện áp đầu ra của cục sạc (chưa cắm vào xe)',
           vomRange: 'V⎓ DC 200V',
           probeSetup: 'Cắm cục sạc vào ổ điện 220V. Đặt que Đỏ vào chân (+) và que Đen vào chân (-) đầu giắc sạc (chú ý sơ đồ chân cổng 3 chấu).',
@@ -322,6 +336,7 @@
           action: 'Thử cắm một cục sạc sống đúng điện áp vào xe để đối chiếu nhanh ngay tại bàn.'
         },
         {
+          id: 'chk_issue_06_charger_always_green_do_nguoc_dien_ap_binh_tai_co',
           stepTitle: 'Đo ngược điện áp bình tại cổng sạc trên thân xe',
           vomRange: 'V⎓ DC 200V',
           probeSetup: 'Rút sạc ra. Đo trực tiếp 2 chân (+) và (-) ngay tại lỗ cắm sạc trên xe.',
@@ -354,6 +369,7 @@
       ],
       vomChecks: [
         {
+          id: 'chk_issue_07_charger_hot_no_cutoff_do_dien_ap_dau_ra_thuc_te_cu',
           stepTitle: 'Đo điện áp đầu ra thực tế của cục sạc',
           vomRange: 'V⎓ DC 200V',
           probeSetup: 'Rút sạc khỏi xe, cắm vào nguồn 220V và đo điện áp đầu ra không tải của cục sạc.',
@@ -366,6 +382,7 @@
           action: 'Nếu áp sạc vượt chuẩn -> Bắt buộc thay cục sạc mới ngay để tránh làm phồng hỏng cả bộ bình mới.'
         },
         {
+          id: 'chk_issue_07_charger_hot_no_cutoff_kiem_tra_tung_binh_ac_quy_nh',
           stepTitle: 'Kiểm tra từng bình ắc quy (nhiệt độ, độ phồng & điện áp riêng)',
           vomRange: 'V⎓ DC 20V',
           probeSetup: 'Rút sạc, để nguội bớt rồi mở cốp sờ tay kiểm tra độ phồng và đo áp từng bình 12V.',
@@ -398,6 +415,7 @@
       ],
       vomChecks: [
         {
+          id: 'chk_issue_08_no_lights_horn_do_dien_ap_dau_vao_cuc_doi_n',
           stepTitle: 'Đo điện áp đầu VÀO cục Đổi nguồn 12V (DC-DC)',
           vomRange: 'V⎓ DC 200V',
           probeSetup: 'Bật khóa ON. Que Đen vào dây Đen (Âm chung), Que Đỏ vào dây Đỏ đầu vào cục Đổi nguồn.',
@@ -409,6 +427,7 @@
           action: 'Nếu mất đầu vào: kiểm tra dây sau khóa từ ổ khóa xuống cục đổi nguồn.'
         },
         {
+          id: 'chk_issue_08_no_lights_horn_do_dien_ap_dau_ra_12v_cua_cu',
           stepTitle: 'Đo điện áp đầu RA 12V của cục Đổi nguồn',
           vomRange: 'V⎓ DC 20V',
           probeSetup: 'Giữ que Đen ở dây Đen, chuyển que Đỏ sang dây đầu RA 12V (thường màu Vàng).',
@@ -420,6 +439,7 @@
           action: 'Nếu đầu vào đủ mà đầu ra sai áp -> Thay cục Đổi nguồn 12V mới (chọn đúng dải áp 48V–72V, dòng 10A).'
         },
         {
+          id: 'chk_issue_08_no_lights_horn_kiem_tra_cau_chi_12v_do_ap_t',
           stepTitle: 'Kiểm tra cầu chì 12V & đo áp tại cùm công tắc đầu xe',
           vomRange: 'V⎓ DC 20V',
           probeSetup: 'Nếu đầu ra cục đổi nguồn vẫn đủ 12V, đo tiếp dây 12V tại giắc cùm công tắc còi/đèn ở đầu xe.',
@@ -451,6 +471,7 @@
       ],
       vomChecks: [
         {
+          id: 'chk_issue_09_power_cut_riding_do_sut_ap_co_tai_bo_binh_cho',
           stepTitle: 'Đo sụt áp CÓ TẢI bộ bình (Chống bẫy đo không tải!)',
           vomRange: 'V⎓ DC 200V',
           probeSetup: 'Dựng chân chống giữa, kẹp VOM vào 2 cực tổng bộ bình. Kéo hết ga kết hợp rà nhẹ phanh sau 3–5 giây (hoặc dùng máy đo tải chuyên dụng) và quan sát độ tụt áp.',
@@ -462,6 +483,7 @@
           action: 'Chắc chắn có bình chai! Chuyển VOM về DC 20V đo tải từng bình lẻ để chỉ cho khách thấy đúng bình tụt dưới 10V.'
         },
         {
+          id: 'chk_issue_09_power_cut_riding_kiem_tra_nhiet_do_giac_nguon',
           stepTitle: 'Kiểm tra nhiệt độ giắc nguồn, cầu nối bình và CB tổng',
           vomRange: 'Kiểm tra sụt áp + Cảm nhận nhiệt',
           probeSetup: 'Sờ kiểm tra giắc tổng, các đầu cốt bình và CB tổng sau khi chạy thử tải; đo áp trước và sau giắc nguồn khi kéo ga.',
@@ -492,6 +514,7 @@
       ],
       vomChecks: [
         {
+          id: 'chk_issue_10_error_code_m_e_doc_dung_bieu_tuong_loi_tren',
           stepTitle: 'Đọc đúng biểu tượng lỗi trên màn hình trước khi tháo xe',
           vomRange: 'Quan sát taplo',
           probeSetup: 'Bật khóa ON, ghi lại chính xác ký hiệu đang sáng/nhấp nháy (Chữ M, hình Tay ga, hình IC/ECU, dấu (!), hay số mã lỗi).',
@@ -504,6 +527,7 @@
           action: 'Khoanh vùng đúng cụm theo biểu tượng — không tháo tràn lan cả xe!'
         },
         {
+          id: 'chk_issue_10_error_code_m_e_kiem_tra_cum_loi_pho_bien_nh',
           stepTitle: 'Kiểm tra cụm lỗi phổ biến nhất: Mắt Hall (Lỗi M) hoặc Tay ga',
           vomRange: 'V⎓ DC 20V',
           probeSetup: 'Lỗi M: đo 5 dây Hall (Đỏ-Đen ~4.8V; 3 dây pha Hall nhảy 0V↔4.8V khi quay bánh). Lỗi Tay ga: đo tín hiệu thả ga ~0.8V, vặn lên 4.2V.',
@@ -516,6 +540,7 @@
           action: 'Xì khô vệ sinh giắc chống nước (hay bị mưa bắn vào gầm xe YADEA/VinFast), sau đó thay mắt Hall hoặc tay ga nếu đo hỏng.'
         },
         {
+          id: 'chk_issue_10_error_code_m_e_kiem_tra_day_truyen_du_lieu',
           stepTitle: 'Kiểm tra dây truyền dữ liệu đồng hồ & nguồn ắc quy (VinFast / YADEA)',
           vomRange: 'V⎓ DC 200V / Kiểm tra giắc',
           probeSetup: 'Kiểm tra giắc truyền tín hiệu từ IC lên mặt đồng hồ (1 dây SIF hoặc 2 dây CAN) xem có bị ô-xy hóa chân giắc không.',
@@ -547,6 +572,7 @@
       ],
       vomChecks: [
         {
+          id: 'chk_issue_11_unbalanced_cell_do_dien_ap_khong_tai_tung_bi',
           stepTitle: 'Đo điện áp không tải từng bình 12V trong bộ',
           vomRange: 'V⎓ DC 20V',
           probeSetup: 'Mở hộc bình, đo lần lượt từng bình 12V từ Bình 1 đến Bình 4/5 và ghi số ra giấy.',
@@ -558,6 +584,7 @@
           action: 'Khoanh tròn đúng bình lệch áp và chuyển sang bước đo tải xác nhận.'
         },
         {
+          id: 'chk_issue_11_unbalanced_cell_do_tai_tung_binh_keo_ga_ra_p',
           stepTitle: 'Đo tải từng bình (kéo ga + rà phanh 3–5 giây hoặc kẹp máy phóng tải)',
           vomRange: 'V⎓ DC 20V',
           probeSetup: 'Kẹp que đo trực tiếp vào 2 cực của từng bình khi dựng chống giữa kéo tải.',
@@ -587,6 +614,7 @@
       ],
       vomChecks: [
         {
+          id: 'chk_issue_12_alarm_lock_thu_mo_khoa_bang_remote_kiem',
           stepTitle: 'Thử mở khóa bằng Remote & kiểm tra pin Remote',
           vomRange: 'Thao tác Remote',
           probeSetup: 'Bấm nút Mở khóa (hình ổ khóa mở) trên remote 2 lần; quan sát đèn LED đỏ trên remote có sáng mạnh không.',
@@ -598,6 +626,7 @@
           action: 'Thay thử pin remote (pin CR2032/27A) hoặc chuyển sang bước rút cách ly hộp chống trộm.'
         },
         {
+          id: 'chk_issue_12_alarm_lock_rut_han_giac_bo_chong_trom_r',
           stepTitle: 'Rút hẳn giắc bộ chống trộm ra khỏi IC để loại trừ',
           vomRange: 'Thao tác rút giắc',
           probeSetup: 'Tắt CB, tìm cục chống trộm (thường cắm vào 2 giắc: giắc 2 dây nguồn + giắc 3 dây tín hiệu trên IC), rút cả 2 giắc ra rồi bật khóa cơ thử.',
@@ -627,6 +656,7 @@
       ],
       vomChecks: [
         {
+          id: 'chk_issue_13_reverse_3speed_do_thong_mach_cong_tac_3_toc',
           stepTitle: 'Đo thông mạch công tắc 3 tốc độ / nút R (khi tắt khóa)',
           vomRange: 'Ω Thông mạch',
           probeSetup: 'Tắt khóa, rút giắc 3 dây công tắc tốc độ (hoặc 2 dây nút R). Đo thông mạch giữa dây giữa (GND) và 2 dây hai bên khi bấm/gạt công tắc.',
@@ -638,6 +668,7 @@
           action: 'Xịt vệ sinh tiếp điểm vào cùm công tắc hoặc thay công tắc mới.'
         },
         {
+          id: 'chk_issue_13_reverse_3speed_thu_chap_tat_truc_tiep_chan',
           stepTitle: 'Thử chập tắt trực tiếp chân 3 tốc độ / số lùi tại giắc IC',
           vomRange: 'Thử trực tiếp tại IC (Chống giữa!)',
           probeSetup: 'Dựng chân chống giữa, bật khóa ON. Chạm nhẹ dây tín hiệu số lùi (hoặc tốc độ cao) với dây Đen (GND) ngay tại giắc IC rồi vặn nhẹ ga.',
@@ -668,6 +699,7 @@
       ],
       vomChecks: [
         {
+          id: 'chk_issue_14_brake_light_switch_do_thong_mach_cong_tac_tay_p',
           stepTitle: 'Đo thông mạch công tắc tay phanh trái và phải',
           vomRange: 'Ω Thông mạch',
           probeSetup: 'Tắt khóa, rút giắc 2 dây ngay dưới mỗi cùm tay phanh, đặt 2 que VOM vào 2 chân công tắc rồi bóp–thả tay phanh.',
@@ -679,6 +711,7 @@
           action: 'Tháo ốc thay công tắc phanh mới (giá rất rẻ, thay nhanh trong 5 phút) hoặc nắn lại tay phanh cong.'
         },
         {
+          id: 'chk_issue_14_brake_light_switch_kiem_tra_dien_ap_12v_toi_duo',
           stepTitle: 'Kiểm tra điện áp +12V tới đuôi đèn hậu khi bóp phanh',
           vomRange: 'V⎓ DC 20V',
           probeSetup: 'Bật khóa ON, bóp tay phanh và đo 2 dây vào đèn phanh sau.',
@@ -708,6 +741,7 @@
       ],
       vomChecks: [
         {
+          id: 'chk_issue_15_brake_drag_drain_kiem_tra_do_quay_tu_do_cua_c',
           stepTitle: 'Kiểm tra độ quay tự do của cả bánh trước và bánh sau',
           vomRange: 'Quay tay & Kiểm tra nhiệt đĩa',
           probeSetup: 'Dựng chân chống giữa, quay mạnh lần lượt bánh trước và bánh sau, lắng nghe tiếng rít má phanh và sờ nhẹ đĩa phanh sau khi chạy thử.',
@@ -719,6 +753,7 @@
           action: 'Xác định đúng bánh bị bó để vệ sinh heo dầu/má phanh — ĐỪNG vội báo khách thay bình ắc quy oan!'
         },
         {
+          id: 'chk_issue_15_brake_drag_drain_kiem_tra_lai_do_an_phanh_don',
           stepTitle: 'Kiểm tra lại độ ăn phanh & dòng không tải sau khi xả kẹt',
           vomRange: 'V⎓ DC 200V (Đo sụt áp thử)',
           probeSetup: 'Sau khi vệ sinh piston/trục cam phanh và bơm đủ hơi lốp, kéo ga không tải trên chống giữa xem áp bình có ổn định và bánh quay nhẹ không.',
@@ -749,6 +784,7 @@
       ],
       vomChecks: [
         {
+          id: 'chk_issue_16_rain_wash_glitch_tat_cb_ngay_xi_kho_toan_bo_g',
           stepTitle: 'Tắt CB ngay & Xì khô toàn bộ giắc nhạy cảm (Hall, Tay ga, Chân chống, Phanh)',
           vomRange: 'Tắt CB + Súng hơi xì khô',
           probeSetup: 'Gạt OFF CB tổng. Rút lần lượt giắc 5 dây Hall, giắc tay ga, giắc công tắc chân chống và giắc IC; soi nước đọng bên trong rồi xì hơi thật khô.',
@@ -760,6 +796,7 @@
           action: 'Xịt dung dịch vệ sinh tiếp xúc điện (RP7/xịt mạch khô nhanh) rồi cắm chắc lại từng giắc.'
         },
         {
+          id: 'chk_issue_16_rain_wash_glitch_do_kiem_ro_vo_dong_co_tin_hi',
           stepTitle: 'Đo kiểm rò vỏ động cơ & tín hiệu 5V sau khi xì khô',
           vomRange: 'Ω 200Ω & V⎓ DC 20V',
           probeSetup: 'Trước khi bật điện: đo 3 dây pha với trục bánh (phải OL). Bật điện: đo lại tín hiệu tay ga (0.8V→4.2V) và 3 dây Hall.',
@@ -791,6 +828,7 @@
       ],
       vomChecks: [
         {
+          id: 'chk_issue_17_full_bars_instant_drop_so_sanh_dien_ap_vom_khong_ta',
           stepTitle: 'So sánh điện áp VOM không tải vs có tải (Dựng chống giữa)',
           vomRange: 'V⎓ DC 200V',
           probeSetup: 'Đo áp tổng khi đứng yên, sau đó giữ que đo và vặn hết ga + rà nhẹ phanh 4 giây.',
@@ -803,6 +841,7 @@
           action: 'Đo tải từng bình 12V (DC 20V) để chỉ rõ các bình chai và tư vấn thay bộ bình mới.'
         },
         {
+          id: 'chk_issue_17_full_bars_instant_drop_kiem_tra_sut_ap_tren_day_ngu',
           stepTitle: 'Kiểm tra sụt áp trên dây nguồn chính (Cọc bình → IC)',
           vomRange: 'V⎓ DC 200V',
           probeSetup: 'Đo áp tại cọc bình và đo áp ngay tại 2 dây nguồn vào IC trong lúc đang kéo tải.',
@@ -833,6 +872,7 @@
       ],
       vomChecks: [
         {
+          id: 'chk_issue_18_melted_connector_tat_cb_cat_bo_hoan_toan_doan',
           stepTitle: 'Tắt CB, cắt bỏ hoàn toàn đoạn dây & nhựa đã bị cháy giòn',
           vomRange: 'Tắt CB + Kiểm tra lõi đồng',
           probeSetup: 'Tắt CB tổng và rút nguồn bình. Cắt lùi vào phía trong cho tới khi thấy lõi đồng sáng bóng (không còn đen xỉn/giòn gãy).',
@@ -844,6 +884,7 @@
           action: 'Cắt bỏ sạch đoạn đồng cháy xỉn; nếu dây quá ngắn cần nối thêm đoạn dây đồng chịu tải tương đương (2.5–4mm²).'
         },
         {
+          id: 'chk_issue_18_melted_connector_do_chap_3_day_pha_2_day_nguo',
           stepTitle: 'Đo chập 3 dây pha & 2 dây nguồn sau khi làm lại mối nối',
           vomRange: 'Ω Thông mạch / 200Ω',
           probeSetup: 'Trước khi bật lại CB, đo kiểm tra chắc chắn 2 dây nguồn không chập nhau và 3 dây pha không dính chạm vào nhau/vỏ.',
@@ -875,6 +916,7 @@
       ],
       vomChecks: [
         {
+          id: 'chk_issue_19_ignition_nfc_glitch_do_ap_day_vao_day_sau_o_khoa',
           stepTitle: 'Đo áp dây vào & dây sau ổ khóa khi lắc nhẹ chìa khóa',
           vomRange: 'V⎓ DC 200V',
           probeSetup: 'Bật chìa ON, kẹp que Đen vào âm chung, que Đỏ vào dây SAU ổ khóa rồi lắc nhẹ chìa khóa và bẻ cổ lái trái–phải.',
@@ -887,6 +929,7 @@
           action: 'Nếu lắc chìa bị mất áp -> Thay ổ khóa cơ mới. Nếu bẻ cổ lái bị mất áp -> Tìm dây gãy ngầm dọc cổ phốt.'
         },
         {
+          id: 'chk_issue_19_ignition_nfc_glitch_kiem_tra_nguon_cho_48v_60v_c',
           stepTitle: 'Kiểm tra nguồn chờ 48V/60V cấp vào đầu đọc NFC / Smartkey',
           vomRange: 'V⎓ DC 200V',
           probeSetup: 'Với xe mở khóa thẻ NFC (YADEA...): đo dây dương thường trực cấp tới mặt đồng hồ/hộp NFC và thử quẹt cả 2 thẻ zin (thẻ chính + thẻ phụ).',
@@ -918,6 +961,7 @@
       ],
       vomChecks: [
         {
+          id: 'chk_issue_20_motor_grinding_noise_kiem_tra_do_ro_ngang_truc_ba',
           stepTitle: 'Kiểm tra độ rơ ngang trục bánh & phân biệt tiếng kêu cơ khí vs điện',
           vomRange: 'Kiểm tra cơ khí (Tắt CB)',
           probeSetup: 'Dựng chống giữa, tắt CB. Nắm 2 mép lốp bánh sau lắc ngang trái–phải xem trục có độ rơ không, rồi quay bánh nghe tiếng rào rào/lạch cạch.',
@@ -929,6 +973,7 @@
           action: 'Rút hết giắc dây pha & Hall, tháo bánh sau mở nắp động cơ kiểm tra bên trong ngay — để chạy tiếp sẽ cạ rách cuộn dây đồng!'
         },
         {
+          id: 'chk_issue_20_motor_grinding_noise_do_cach_dien_thong_mach_3_ph',
           stepTitle: 'Đo cách điện & thông mạch 3 pha sau khi mở nắp động cơ',
           vomRange: 'Ω 200Ω / Thông mạch',
           probeSetup: 'Kiểm tra lõi cuộn dây đồng xem có bị nam châm bong ra cào xước đứt dây hay không; đo lại 3 pha với nhau và với vỏ trục.',
@@ -959,6 +1004,7 @@
       ],
       vomChecks: [
         {
+          id: 'chk_issue_21_charger_blinking_bms_thu_doi_chieu_bang_1_cuc_sac',
           stepTitle: 'Thử đối chiếu bằng 1 cục sạc chuẩn khác (đúng loại Chì / Lithium)',
           vomRange: 'V⎓ DC 200V + Thử chéo sạc',
           probeSetup: 'Đo áp đầu ra cục sạc cũ và cắm thử 1 cục sạc sống đúng chuẩn vào xe/pin xem còn hiện tượng nháy ngắt liên tục không.',
@@ -971,6 +1017,7 @@
           action: 'Nếu hỏng sạc -> Thay sạc chuẩn đúng chủng loại. Nếu lỗi ở pin -> Chuyển sang bước đo áp khối pin.'
         },
         {
+          id: 'chk_issue_21_charger_blinking_bms_do_dien_ap_thuc_te_tai_giac',
           stepTitle: 'Đo điện áp thực tế tại giắc Pin Lithium / LFP',
           vomRange: 'V⎓ DC 200V',
           probeSetup: 'Rút sạc, đo điện áp tại 2 cực giắc nguồn của khối Pin Lithium / LFP.',
@@ -1002,6 +1049,7 @@
       ],
       vomChecks: [
         {
+          id: 'chk_issue_22_yadea_vinfast_dash_icons_khoi_dong_lai_chuan_doi_chie',
           stepTitle: 'Khởi động lại chuẩn & đối chiếu biểu tượng theo Bảng tra mã lỗi',
           vomRange: 'Quan sát taplo + Reset CB',
           probeSetup: 'Thả hoàn toàn tay ga và 2 tay phanh, gạt hết chân chống cạnh. Tắt khóa + tắt CB tổng 20 giây rồi bật lại, ghi chính xác biểu tượng vẫn sáng.',
@@ -1014,6 +1062,7 @@
           action: 'Tra nhanh ý nghĩa từng biểu tượng ở Bảng mã lỗi (Tab Sơ đồ dây) để khoanh đúng cụm cần đo.'
         },
         {
+          id: 'chk_issue_22_yadea_vinfast_dash_icons_do_kiem_truc_tiep_cum_linh_k',
           stepTitle: 'Đo kiểm trực tiếp cụm linh kiện tương ứng biểu tượng báo lỗi',
           vomRange: 'V⎓ DC 20V & DC 200V',
           probeSetup: '• Báo Tay ga: đo 3 dây tay ga (thả 0.8V → kéo 4.2V).\n• Báo Động cơ/M: xì khô giắc Hall & đo 3 dây Hall nhảy 0V↔4.8V.\n• Báo Cờ lê/ECU: đo áp tải bình + vệ sinh giắc SIF/CAN.',
