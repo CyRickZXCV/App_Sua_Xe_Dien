@@ -383,6 +383,7 @@
     // QUESTION NODE (Fixed 5-second VOM Step Card + Glossary Chips!)
     var vomCardHtml = window.App.Utils && typeof window.App.Utils.renderVomStepCard === 'function'
       ? window.App.Utils.renderVomStepCard({
+          measurementId: node.id,
           title: node.title || branch.title,
           vomRange: node.vomRange,
           blackProbe: node.blackProbe,
@@ -554,6 +555,7 @@
       .map(function (chk, idx) {
         var stepCard = window.App.Utils && typeof window.App.Utils.renderVomStepCard === 'function'
           ? window.App.Utils.renderVomStepCard({
+              measurementId: chk.id,
               vomRange: chk.vomRange,
               blackProbe: chk.blackProbe,
               redProbe: chk.redProbe,
@@ -708,6 +710,12 @@
     init: function () {
       if (!containerRef || containerRef.dataset.diagnoserBound === '1') return;
       containerRef.dataset.diagnoserBound = '1';
+
+      window.addEventListener('app:measurements-updated', function () {
+        if (containerRef && (state.activeBranchId || state.activeIssueId)) {
+          renderContent();
+        }
+      });
 
       containerRef.addEventListener('change', function (e) {
         var checkbox = e.target.closest('[data-action="safety-checkbox"]');

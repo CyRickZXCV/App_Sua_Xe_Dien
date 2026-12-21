@@ -2,7 +2,7 @@
 
 File này tổng hợp toàn bộ các thông số kỹ thuật điện, quy ước màu dây/đèn và mô tả theo từng đời xe đang được gắn nhãn `confidence: 'unverified'` (**Chưa kiểm chứng — tham khảo, tùy loại**) trong ứng dụng.
 
-> **Nguyên tắc:** Không tự suy đoán hay tự sửa thông số khi chưa đo kiểm trên xe thật tại tiệm. Sau khi đo thực tế, ghi lại số đo vào bảng dưới rồi cập nhật `confidence: 'measured'`, `appliesTo`, và `source: 'Đo thực tế tại tiệm Hồng Sơn/Xuân Nguyệt (dd/mm/yyyy)'` trong file `data/*.js` tương ứng.
+> **Nguyên tắc:** Không tự suy đoán hay tự sửa thông số khi chưa đo kiểm trên xe thật tại tiệm. Thợ có thể ghi nhanh số đo trực tiếp trong app bằng nút **"Tôi đã đo thực tế"** (lưu cục bộ nhãn *"Đã đo (máy này, chờ duyệt)"*), rồi vào **Tab Nhật ký → Export số đo xác minh (JSON)** gửi chủ tiệm kiểm tra bằng `node tools/check_measurements.js <file.json>`. Sau khi chủ tiệm duyệt mới merge vào `data/*.js` (`confidence: 'measured'`, `source: 'đo tại Hồng Sơn <ngày>'`). Xem hướng dẫn chi tiết trong `tools/README.md`.
 
 ---
 

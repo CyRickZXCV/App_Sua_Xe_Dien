@@ -244,6 +244,26 @@ async function runStatesForTheme(cdp, theme) {
   })()`);
   await cdp.eval(`(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); })()`);
 
+  await check('modal_local_measurement', `(() => {
+    const btn = document.querySelector('#panel-wiring [data-action="open-measure-modal"]');
+    if (!btn) throw new Error('Local measurement button not found on Tab 2');
+    btn.click();
+    if (!document.querySelector('dialog#ev-local-measure-dialog[open]')) {
+      throw new Error('Local measurement dialog did not open');
+    }
+  })()`);
+  await check('tab2_wiring_with_pending_measurement', `(() => {
+    const form = document.getElementById('ev-local-measure-form');
+    if (!form) throw new Error('Measurement form missing');
+    form.elements.measuredValue.value = '51.8V (nghỉ 2h)';
+    form.elements.appliesTo.value = 'Xe đạp điện 48V-12Ah (mẫu kiểm thử)';
+    form.elements.technician.value = 'Thợ kiểm thử';
+    form.requestSubmit();
+    if (!document.body.innerText.includes('Đã đo (máy này, chờ duyệt)')) {
+      throw new Error('Pending local measurement label did not appear after submit');
+    }
+  })()`);
+
   // 4. Tab 3 Lessons Roadmap + ALL 10 Lesson details
   await check('tab3_lessons_roadmap', `(() => {
     document.getElementById('tab-btn-learn')?.click();

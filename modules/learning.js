@@ -509,6 +509,7 @@
         var vomHtml = sec.vomBox
           ? '<div class="mt-2">' +
             renderVomStep({
+              measurementId: sec.vomBox.id,
               title: 'Đo VOM thực tế',
               vomRange: sec.vomBox.range,
               blackProbe: sec.vomBox.blackProbe,
@@ -691,6 +692,12 @@
 
       if (!containerRef || containerRef.dataset.learningBound === '1') return;
       containerRef.dataset.learningBound = '1';
+
+      window.addEventListener('app:measurements-updated', function () {
+        if (containerRef && state.activeLessonId) {
+          renderContent();
+        }
+      });
 
       containerRef.addEventListener('click', function (e) {
         var openBtn = e.target.closest('[data-action="open-lesson"]');

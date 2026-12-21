@@ -584,6 +584,9 @@
       '      <div><dt class="inline font-bold text-amber-900 dark:text-amber-300">Vị trí hay giấu trên xe: </dt><dd class="inline text-slate-800 dark:text-slate-200">' + esc(active.location) + '</dd></div>' +
       '      <div class="p-3 rounded-lg bg-white dark:bg-[#0B1120] border border-emerald-400 dark:border-emerald-600"><dt class="inline font-bold text-emerald-800 dark:text-emerald-300">Thông số đo nhanh: </dt><dd class="inline text-slate-900 dark:text-slate-100">' + esc(active.quickSpec) + '</dd></div>' +
       '    </dl>' +
+      ((active.id && window.App.Modules && window.App.Modules.measurements && typeof window.App.Modules.measurements.renderActionBar === 'function')
+        ? window.App.Modules.measurements.renderActionBar(active.id)
+        : '') +
       '  </article>' +
       '</section>'
     );

@@ -1,7 +1,8 @@
 {
-  "name": "Sổ Tay Thợ Xe Điện — Hồng Sơn & Xuân Nguyệt",
+  "name": "Sổ Tay Thợ Xe Điện V2.9 — Hồng Sơn & Xuân Nguyệt",
   "short_name": "Thợ Xe Điện",
-  "description": "Sổ tay bắt bệnh xe điện, tra màu dây, học đo VOM và nhật ký ca bệnh dành cho thợ mới.",
+  "version": "2.9",
+  "description": "Sổ tay bắt bệnh xe điện, tra màu dây, 17 bài học đo VOM và nhật ký xác minh tại xưởng (V2.9).",
   "scope": "./",
   "start_url": "./index.html",
   "display": "standalone",

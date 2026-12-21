@@ -149,7 +149,7 @@
     try {
       var payload = {
         app: 'App_Sua_Xe_Dien',
-        version: '2.6',
+        version: '2.9',
         exportedAt: new Date().toISOString(),
         cases: state.logs
       };
@@ -371,6 +371,52 @@
       : '';
 
     var filteredLogs = getFilteredLogs();
+    var mMod = window.App.Modules && window.App.Modules.measurements;
+    var pendingMeasurements = (mMod && typeof mMod.listAll === 'function') ? mMod.listAll() : [];
+
+    var pendingMeasurementsListHtml = pendingMeasurements.length > 0
+      ? '<details class="rounded-xl border border-slate-200 dark:border-cyan-500/20 bg-slate-50 dark:bg-[#0B1120]">' +
+        '  <summary class="min-h-[48px] px-3.5 py-2.5 font-bold text-sm text-slate-800 dark:text-slate-100 cursor-pointer flex items-center justify-between gap-2">' +
+        '    <span>Xem danh sách ' + pendingMeasurements.length + ' số đo đang chờ duyệt trên máy này</span>' +
+        '    <span class="text-xs font-mono text-sky-800 dark:text-cyan-300">Mở / Thu gọn</span>' +
+        '  </summary>' +
+        '  <ul class="p-3 pt-0 space-y-2.5 border-t border-slate-200 dark:border-cyan-500/15">' +
+        pendingMeasurements.map(function (m) {
+          return (
+            '<li class="p-3 rounded-xl border border-sky-300 dark:border-sky-600/50 bg-white dark:bg-[#111C33] space-y-1.5">' +
+            '  <div class="flex items-start justify-between gap-2 flex-wrap">' +
+            '    <div class="min-w-0">' +
+            '      <span class="inline-block px-2 py-0.5 rounded-md text-xs font-extrabold bg-sky-100 text-sky-900 dark:bg-sky-900/70 dark:text-sky-100 border border-sky-300 dark:border-sky-500/60">Đã đo (máy này, chờ duyệt)</span>' +
+            '      <p class="text-sm font-extrabold text-slate-900 dark:text-white mt-1 leading-snug">' + esc(m.itemLabel || m.id) + '</p>' +
+            '      <p class="text-xs font-mono text-slate-600 dark:text-slate-400 break-all">' + esc(m.id) + '</p>' +
+            '    </div>' +
+            '    <button type="button" data-action="open-measure-modal" data-measure-id="' + esc(m.id) + '" ' +
+            '      class="min-h-[48px] px-3.5 rounded-xl border border-sky-500 dark:border-cyan-400/50 bg-sky-50 hover:bg-sky-100 dark:bg-[#182744] dark:hover:bg-[#1f3256] text-sky-900 dark:text-cyan-100 font-bold text-xs shrink-0">Sửa / Xóa</button>' +
+            '  </div>' +
+            '  <p class="text-base font-bold text-slate-900 dark:text-white">' + esc(m.measuredValue || m.value) + '</p>' +
+            '  <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300"><strong>Xe:</strong> ' + esc(m.appliesTo) + ' • <strong>Thợ:</strong> ' + esc(m.technician) + ' • <strong>Ngày:</strong> ' + esc(m.measuredDate) + '</p>' +
+            '</li>'
+          );
+        }).join('') +
+        '  </ul>' +
+        '</details>'
+      : '<p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Chưa có số đo nào trên máy này. Khi đo VOM thực tế ở Tab Bắt bệnh, Sơ đồ dây hoặc Bài học, bấm <strong>"Tôi đã đo thực tế"</strong> để ghi lại rồi quay về đây xuất file gửi chủ tiệm duyệt.</p>';
+
+    var verificationSectionHtml =
+      '<section aria-labelledby="verify-measurements-heading" class="rounded-2xl border border-sky-300 dark:border-cyan-500/30 bg-white dark:bg-[#111C33]/90 dark:backdrop-blur-md p-4 shadow-sm space-y-3">' +
+      '  <div class="flex items-start justify-between gap-3 flex-wrap">' +
+      '    <div class="min-w-0">' +
+      '      <h2 id="verify-measurements-heading" class="text-base font-extrabold text-slate-900 dark:text-white">Số đo xác minh tại tiệm (' + pendingMeasurements.length + ' chờ duyệt)</h2>' +
+      '      <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">Số đo thợ nhập chỉ lưu trên máy này (không tự ghi đè dữ liệu gốc toàn app) cho tới khi chủ tiệm duyệt.</p>' +
+      '    </div>' +
+      '    <button type="button" data-action="export-measurements-json" ' +
+      '      class="w-full sm:w-auto min-h-[48px] px-4 rounded-xl border border-sky-600 dark:border-cyan-400/60 bg-sky-700 hover:bg-sky-800 text-white font-bold text-sm flex items-center justify-center gap-2 shrink-0">' +
+      '      <i data-lucide="file-check-2" aria-hidden="true" class="w-4 h-4 shrink-0"></i>' +
+      '      <span>Export số đo xác minh (JSON)</span>' +
+      '    </button>' +
+      '  </div>' +
+      pendingMeasurementsListHtml +
+      '</section>';
 
     containerRef.innerHTML =
       '<div class="space-y-4">' +
@@ -397,6 +443,8 @@
       '      <input id="case-import-input" type="file" accept=".json,application/json" class="sr-only" aria-label="Chọn file JSON nhật ký để nhập">' +
       '    </div>' +
       '  </section>' +
+
+      verificationSectionHtml +
 
       statusHtml +
 
@@ -531,6 +579,12 @@
       if (!containerRef || containerRef.dataset.caselogBound === '1') return;
       containerRef.dataset.caselogBound = '1';
 
+      window.addEventListener('app:measurements-updated', function () {
+        if (containerRef) {
+          renderContent();
+        }
+      });
+
       containerRef.addEventListener('submit', function (e) {
         if (!e.target || e.target.id !== 'case-log-form') return;
         e.preventDefault();
@@ -602,6 +656,19 @@
 
         if (action === 'export-json') {
           exportJson();
+          return;
+        }
+
+        if (action === 'export-measurements-json') {
+          var mApi = window.App.Modules && window.App.Modules.measurements;
+          if (!mApi || typeof mApi.exportVerificationJson !== 'function') {
+            setStatus('error', 'Không tìm thấy module số đo xác minh.');
+            renderContent();
+            return;
+          }
+          var result = mApi.exportVerificationJson();
+          setStatus(result.ok ? 'success' : 'error', result.message);
+          renderContent();
           return;
         }
 

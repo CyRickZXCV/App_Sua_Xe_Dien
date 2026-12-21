@@ -13,7 +13,7 @@
 
 3. **Nguyên tắc Cô lập khi nâng cấp (Plug & Play):**
    - Khi sửa hoặc nâng cấp 1 module, KHÔNG chỉnh sửa các module không liên quan và KHÔNG phá vỡ cấu trúc điều hướng 4 Tab trong `index.html` (`Bắt bệnh` | `Sơ đồ dây` | `Học & Luyện` | `Nhật ký`).
-   - Liên kết giữa các module dùng `CustomEvent` chuẩn trên `window` (ví dụ `app:prefill-case`, `app:open-roadmap`, `app:open-ai-assistant`).
+   - Liên kết giữa các module dùng `CustomEvent` chuẩn trên `window` (ví dụ `app:prefill-case`, `app:open-roadmap`, `app:open-ai-assistant`, `app:measurements-updated`).
 
 4. **Chuẩn UI/UX cho thợ mới tại xưởng (tay dính dầu mỡ, điện thoại nhỏ 360px):**
    - Mọi phần tử tương tác (nút bấm, ô tick, tab, link bấm được) phải có chiều cao tối thiểu `48px` (`min-h-[48px]`).
@@ -28,5 +28,5 @@
 5. **An toàn cú pháp, dữ liệu & hình ảnh:**
    - Kiểm tra kỹ không để lỗi thiếu ngoặc, lỗi trùng tên biến toàn cục hoặc lỗi thoát thẻ script.
    - Mọi truy cập `localStorage` phải bọc trong `try/catch` để không làm treo app nếu dữ liệu cũ lỗi hoặc trình duyệt chặn bộ nhớ.
-   - **Độ tin cậy số liệu kỹ thuật:** Không tự bịa hoặc tự sửa thông số điện khi chưa có căn cứ đo thực tế. Mọi mục có số đo trong `data/*.js` phải khai báo `confidence` (`'measured' | 'typical' | 'unverified'`, mặc định `'unverified'`), `appliesTo`, `source`; mọi điểm chưa chắc chắn phải ghi vào `TODO_XAC_MINH.md` để xác minh tại tiệm.
+   - **Độ tin cậy số liệu kỹ thuật & Quy trình xác minh tại tiệm:** Không tự bịa hoặc tự sửa thông số điện khi chưa có căn cứ đo thực tế. Mọi mục có số đo trong `data/*.js` phải khai báo `id` ổn định & duy nhất toàn cục, cùng `confidence` (`'measured' | 'typical' | 'unverified'`, mặc định `'unverified'`), `appliesTo`, `source`; mọi điểm chưa chắc chắn phải ghi vào `TODO_XAC_MINH.md`. Trên mỗi thẻ/nhóm chỉ hiển thị tối đa **1 huy hiệu độ tin cậy tổng hợp** (bấm vào xem chi tiết; màu `measured` xanh, `typical` vàng, `unverified` xám trung tính). Số đo do thợ nhập qua nút *"Tôi đã đo thực tế"* chỉ lưu cục bộ `localStorage` (`try/catch`) với nhãn **`Đã đo (máy này, chờ duyệt)`**, KHÔNG tự đổi thành `'measured'` toàn app; chủ tiệm xuất file JSON kiểm tra bằng `tools/check_measurements.js` rồi mới duyệt merge vào `data/*.js`.
    - **Quy tắc hình minh họa kỹ thuật:** Tuyệt đối KHÔNG dùng ảnh AI sinh ra để minh họa màu dây, chân giắc, vị trí que đo hay linh kiện thật. Chỉ dùng (1) ảnh chụp thật tại xưởng quản lý trong `data/media_manifest.js` (`assets/photos/`) kèm lớp chú thích SVG từ data, hoặc (2) sơ đồ SVG đọc màu dây & thông số trực tiếp từ `data/*.js`. Khi thiếu ảnh thật, hiện khung *"Chờ ảnh thực tế — chụp theo hướng dẫn"* (không để lỗi 404). Mọi hình phải gắn huy hiệu *"Ảnh thực tế"* hoặc *"Sơ đồ minh họa (màu dây có thể khác tùy đời xe)"*.

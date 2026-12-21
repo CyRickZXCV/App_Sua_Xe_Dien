@@ -137,6 +137,13 @@
     return '';
   }
 
+  function measureBar(id, opts) {
+    if (window.App.Modules && window.App.Modules.measurements && typeof window.App.Modules.measurements.renderActionBar === 'function') {
+      return window.App.Modules.measurements.renderActionBar(id, opts);
+    }
+    return '';
+  }
+
   function renderReferenceTables(data) {
     var specs = Array.isArray(data.batteryChargerSpecs) ? data.batteryChargerSpecs : [];
     var codes = Array.isArray(data.dashboardErrorCodes) ? data.dashboardErrorCodes : [];
@@ -169,14 +176,25 @@
             '      <span class="font-mono font-extrabold text-sky-800 dark:text-cyan-300">' + esc(row.chargerOutput) + '</span>' +
             '    </div>' +
             '  </div>' +
+            measureBar(row.id) +
             '</li>'
           );
         })
         .join('');
 
-      // Desktop 5-column table (md and above)
+      // Desktop 6-column table (md and above)
       var rowsHtml = specs
         .map(function (row) {
+          var rec = window.App.Modules && window.App.Modules.measurements && typeof window.App.Modules.measurements.getById === 'function'
+            ? window.App.Modules.measurements.getById(row.id)
+            : null;
+          var cellAction = rec
+            ? '<div class="space-y-1">' +
+              '  <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-extrabold bg-sky-100 text-sky-900 dark:bg-sky-900/70 dark:text-sky-100 border border-sky-400 dark:border-sky-500/60">Đã đo (máy này, chờ duyệt)</span>' +
+              '  <div class="text-xs font-bold text-slate-900 dark:text-white">' + esc(rec.measuredValue || rec.value) + '</div>' +
+              '  <button type="button" data-action="open-measure-modal" data-measure-id="' + esc(row.id) + '" class="min-h-[48px] px-3 rounded-xl border border-sky-500 dark:border-cyan-400/50 bg-white dark:bg-[#182744] text-sky-900 dark:text-cyan-100 font-bold text-xs whitespace-nowrap">Sửa số đo</button>' +
+              '</div>'
+            : '<button type="button" data-action="open-measure-modal" data-measure-id="' + esc(row.id) + '" class="min-h-[48px] px-3 rounded-xl border border-slate-300 dark:border-cyan-500/35 bg-slate-100 hover:bg-sky-50 dark:bg-[#182744] dark:hover:bg-[#1f3256] text-slate-800 dark:text-cyan-100 font-bold text-xs whitespace-nowrap">Tôi đã đo thực tế</button>';
           return (
             '<tr class="border-t border-slate-200 dark:border-cyan-500/20">' +
             '  <th scope="row" class="py-3 px-3 text-left font-extrabold text-slate-900 dark:text-white">' +
@@ -184,9 +202,10 @@
             '    <div class="text-xs font-normal text-slate-600 dark:text-slate-300">' + esc(row.vehicles) + '</div>' +
             '  </th>' +
             '  <td class="py-3 px-2.5 text-sm text-slate-800 dark:text-slate-200 whitespace-nowrap">' + esc(row.batteryCount) + '</td>' +
-            '  <td class="py-3 px-2.5 font-mono font-extrabold text-sm text-emerald-800 dark:text-emerald-300 whitespace-nowrap">' + esc(row.fullVoltage) + '</td>' +
+            '  <td class="py-3 px-2.5 font-mono font-extrabold text-sm text-emerald-800 dark:text-emerald-300">' + esc(row.fullVoltage) + '</td>' +
             '  <td class="py-3 px-2.5 font-mono font-extrabold text-sm text-red-800 dark:text-red-300 whitespace-nowrap">' + esc(row.cutoffVoltage) + '</td>' +
             '  <td class="py-3 px-2.5 font-mono font-extrabold text-sm text-sky-800 dark:text-cyan-300 whitespace-nowrap">' + esc(row.chargerOutput) + '</td>' +
+            '  <td class="py-2.5 px-2.5">' + cellAction + '</td>' +
             '</tr>'
           );
         })
@@ -217,6 +236,7 @@
         '          <th scope="col" class="py-3 px-2.5 text-left">Áp khi đầy</th>' +
         '          <th scope="col" class="py-3 px-2.5 text-left">Áp cắt thấp</th>' +
         '          <th scope="col" class="py-3 px-2.5 text-left">Đầu ra sạc chuẩn</th>' +
+        '          <th scope="col" class="py-3 px-2.5 text-left">Đo thực tế</th>' +
         '        </tr>' +
         '      </thead>' +
         '      <tbody>' + rowsHtml + '</tbody>' +
@@ -252,6 +272,7 @@
             '  <div class="text-base text-slate-800 dark:text-slate-200 leading-relaxed"><strong class="text-amber-800 dark:text-amber-300">Ý nghĩa: </strong>' + meaningFormatted + '</div>' +
             '  <p class="text-base text-slate-900 dark:text-slate-100 leading-relaxed"><strong class="text-emerald-800 dark:text-emerald-300">Kiểm tra ngay: </strong>' + rich(c.firstCheck) + '</p>' +
             glossaryBar(codeGlossaryText) +
+            measureBar(c.id) +
             '</li>'
           );
         })
@@ -316,6 +337,7 @@
               '<span>' + rich(wire.note) + '</span>' +
               '</p>'
             : '') +
+          measureBar(wire.id) +
           '</li>'
         );
       })
@@ -498,6 +520,12 @@
     init: function () {
       if (!containerRef || containerRef.dataset.wiringBound === '1') return;
       containerRef.dataset.wiringBound = '1';
+
+      window.addEventListener('app:measurements-updated', function () {
+        if (containerRef) {
+          renderContent();
+        }
+      });
 
       containerRef.addEventListener('click', function (e) {
         var groupBtn = e.target.closest('[data-action="select-wiring-group"]');

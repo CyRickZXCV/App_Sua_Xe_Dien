@@ -1,6 +1,6 @@
 'use strict';
 
-var CACHE_NAME = 'ev-workshop-v2.8.2';
+var CACHE_NAME = 'ev-workshop-v2.9';
 var NAV_TIMEOUT_MS = 3000;
 var CORE_ASSETS = [
   './',
@@ -21,6 +21,7 @@ var CORE_ASSETS = [
   './data/quiz_data.js',
   './data/glossary.js',
   './data/media_manifest.js',
+  './modules/measurements.js',
   './modules/theme.js',
   './modules/ai_assistant.js',
   './modules/visuals.js',
