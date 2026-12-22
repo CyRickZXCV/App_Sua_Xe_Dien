@@ -78,9 +78,15 @@
     image: null, // { dataUrl, base64, mimeType, width, height, sizeKb, originalName }
     imageProcessing: false,
     loading: false,
+    networkVerifiedOnline: false,
     errorMessage: '',
     result: null // { rawText, sections, model, timestamp, usedImage, symptomSnapshot }
   };
+
+  function shouldShowOfflineHint() {
+    if (state.networkVerifiedOnline) return false;
+    return typeof navigator !== 'undefined' && navigator.onLine === false;
+  }
 
   function esc(str) {
     if (window.App.Utils && typeof window.App.Utils.escapeHtml === 'function') {
@@ -336,12 +342,8 @@
       return 'Đã hủy hoặc quá thời gian chờ mạng (60 giây). Kiểm tra sóng 4G/Wi-Fi rồi thử bấm lại nhé.';
     }
 
-    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-      return 'Thiết bị đang mất kết nối mạng. Hãy bật 4G hoặc Wi-Fi rồi thử lại.';
-    }
-
     if (!status && rawError) {
-      return 'Không kết nối được tới máy chủ Gemini (mất mạng hoặc trình duyệt chặn kết nối). Kiểm tra lại mạng 4G/Wi-Fi rồi thử lại.';
+      return 'Không kết nối được tới máy chủ Gemini (thiết bị đang mất mạng 4G/Wi-Fi hoặc đường truyền bị chặn). Hãy kiểm tra lại sóng mạng rồi bấm "Phân tích ngay" lại nhé.';
     }
 
     if (status === 400) {
@@ -542,6 +544,7 @@
       body: JSON.stringify(body),
       signal: signal
     }).then(function (response) {
+      state.networkVerifiedOnline = true;
       return response.text().then(function (rawBody) {
         var parsed = null;
         try {
@@ -778,12 +781,12 @@
         '</div>';
     }
 
-    var isOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
+    var showOfflineHint = shouldShowOfflineHint();
     var offlineBannerHtml =
-      '<div id="ai-offline-banner"' + (isOffline ? '' : ' hidden') + ' role="status" aria-live="polite" ' +
-      '  class="rounded-xl border-2 border-amber-500 bg-amber-50 dark:bg-amber-950/60 p-3.5 text-sm sm:text-base font-semibold text-amber-950 dark:text-amber-100 flex items-start gap-2.5">' +
-      '  <i data-lucide="wifi-off" aria-hidden="true" class="w-5 h-5 text-amber-700 dark:text-amber-300 shrink-0 mt-0.5"></i>' +
-      '  <span>Thiết bị đang mất mạng — tính năng AI Soi Ảnh cần kết nối 4G/Wi-Fi. Hãy dùng 4 tab offline (Bắt bệnh, Sơ đồ dây, Bài học, Nhật ký) trong lúc mất sóng.</span>' +
+      '<div id="ai-offline-banner"' + (showOfflineHint ? '' : ' hidden') + ' role="status" aria-live="polite" ' +
+      '  class="' + (showOfflineHint ? 'inline-flex' : 'hidden') + ' items-center gap-1.5 px-2.5 py-1 rounded-full border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200">' +
+      '  <i data-lucide="wifi-off" aria-hidden="true" class="w-3.5 h-3.5 shrink-0"></i>' +
+      '  <span>Trình duyệt báo offline — vẫn có thể bấm gửi thử</span>' +
       '</div>';
 
     dialog.innerHTML =
@@ -1137,6 +1140,9 @@
         if (mySeq !== requestSeq) return;
         activeAbortController = null;
         state.loading = false;
+        if (!(err && err.status) && !(err && err.friendly) && !(err && err.name === 'AbortError')) {
+          state.networkVerifiedOnline = false;
+        }
         state.errorMessage = (err && err.friendly && err.message)
           ? err.message
           : mapFriendlyApiError(err && err.status, null, err);
@@ -1443,15 +1449,31 @@
       var syncAiOfflineBanner = function () {
         var offlineEl = dialog ? dialog.querySelector('#ai-offline-banner') : null;
         if (!offlineEl) return;
-        var offline = typeof navigator !== 'undefined' && navigator.onLine === false;
-        offlineEl.hidden = !offline;
+        var show = shouldShowOfflineHint();
+        offlineEl.hidden = !show;
+        offlineEl.classList.toggle('hidden', !show);
+        offlineEl.classList.toggle('inline-flex', show);
+      };
+
+      var handleNetworkEvent = function () {
+        state.networkVerifiedOnline = false;
+        syncAiOfflineBanner();
+      };
+
+      var handleVisibilityChange = function () {
+        if (document.visibilityState !== 'visible') return;
+        if (typeof navigator !== 'undefined' && navigator.onLine !== false) {
+          state.networkVerifiedOnline = false;
+        }
+        syncAiOfflineBanner();
       };
 
       if (!openEventBound) {
         openEventBound = true;
         window.addEventListener('app:open-ai', openDialog);
-        window.addEventListener('online', syncAiOfflineBanner);
-        window.addEventListener('offline', syncAiOfflineBanner);
+        window.addEventListener('online', handleNetworkEvent);
+        window.addEventListener('offline', handleNetworkEvent);
+        document.addEventListener('visibilitychange', handleVisibilityChange);
       }
 
       if (!containerRef || containerRef.dataset.aiBound === '1') return;

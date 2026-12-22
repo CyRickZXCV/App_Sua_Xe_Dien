@@ -1,6 +1,6 @@
 'use strict';
 
-var CACHE_NAME = 'ev-workshop-v3.1';
+var CACHE_NAME = 'ev-workshop-v3.1.1';
 var LEGACY_PING_TIMEOUT_MS = 1500;
 var NAV_TIMEOUT_MS = 3000;
 var CORE_ASSETS = [
